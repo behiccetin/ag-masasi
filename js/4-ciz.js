@@ -83,6 +83,8 @@ function sekilYolu(tur,x,y,r){const nok=(k,a0,rr=r)=>Array.from({length:k},(_,i)
     case 6:{const L=[];for(let i=0;i<10;i++){const a=-Math.PI/2+i*Math.PI/5,rr=i%2?r*.6:r*1.35;L.push([x+rr*Math.cos(a),y+rr*Math.sin(a)])}return yol(L)}case 7:return yol(nok(8,Math.PI/8,r*1.08));default:return null}}
 const olcCanvas=document.createElement('canvas').getContext('2d');
 function yaziGen(m,px,kalin){olcCanvas.font=`${kalin?600:400} ${px}px "Ag Metin",Helvetica,Arial,sans-serif`;return olcCanvas.measureText(m).width}
+/* büyük sayıları eksen ve ölçekte kısa yazar: 12.582.146.055 -> "12,6 Mr" (Türkçe), "12.6B" (İngilizce) */
+function kisaSayi(v){if(!isFinite(v))return String(v);try{return new Intl.NumberFormat(S.dil,{notation:'compact',maximumFractionDigits:1}).format(v)}catch(e){return Number(v).toLocaleString(S.dil)}}
 
 /* ---------- Ağ çizimi ----------
    girdi: G (gösterilecek bağlar), P (konumlar), deger (boyut ölçüsü), grup (renk grubu dizisi ya da null), grupAd (grup -> ad), o (ayarlar) */
@@ -158,8 +160,13 @@ function aciklamaKutusu(st,sb,gruplar,grIx,o,mn,mx,wmx,n,m,wmn=1){const x=948;le
     if(gruplar.length>8){s+=`<circle cx="${x+7}" cy="${y+10}" r="6" fill="${sb?'#d0d0d0':DIGER_RENK}"/><text x="${x+20}" y="${y+14}">${esc(o.digerAd||'…')} (${gruplar.length-8})</text>`;y+=21}y+=20}
   if(o.boyutBaslik){s+=`<text x="${x}" y="${y}" font-size="13" font-weight="700">${esc(o.boyutBaslik)}</text>`;y+=12;
     /* aralık verilmişse açıklamadaki daireler aynı oranla, en çok 22 piksel yarıçapla gösterilir */const ar=gecerliAralik(o.dugumAralik,1,200);const R0=ar?ar[0]/2:st.rmin,R1=ar?ar[1]/2:st.rmax;const ol=ar&&R1>22?22/R1:1;const RM=ar?R1*ol:st.rmax;
-    [0,.25,1].forEach((t,k)=>{const r=(R0+(R1-R0)*Math.sqrt(t))*ol;const cy=y+RM;const cx=x+RM+k*(RM*2+18);const v=mn+(mx-mn)*t;
-      s+=`<circle cx="${cx}" cy="${cy}" r="${r.toFixed(1)}" fill="none" stroke="${st.soluk}" stroke-width="1"/><text x="${cx}" y="${cy+RM+15}" text-anchor="middle" fill="${st.soluk}" font-size="11">${esc(o.sayiYaz?o.sayiYaz(v):v.toFixed(2))}</text>`});y+=RM*2+44}
+    /* ölçek rakamları üst üste binmesin: daireler rakamların genişliğine göre aralanır; alana sığmazsa kısa yazım (ör. 12,6 Mr) kullanılır */
+    const lv=[0,.25,1].map(t=>mn+(mx-mn)*t);let lm=lv.map(v=>o.sayiYaz?o.sayiYaz(v):v.toFixed(2));const alan=CW-x-12;
+    let lw=Math.max(...lm.map(m=>yaziGen(m,11)));let dx=Math.max(RM*2+18,lw+12);
+    if(Math.max(RM*2,lw)+dx*2>alan){lm=lv.map(kisaSayi);lw=Math.max(...lm.map(m=>yaziGen(m,11)));dx=Math.max(RM*2+18,lw+12)}
+    const cx0=x+Math.max(RM,lw/2);
+    [0,.25,1].forEach((t,k)=>{const r=(R0+(R1-R0)*Math.sqrt(t))*ol;const cy=y+RM;const cx=cx0+k*dx;
+      s+=`<circle cx="${cx.toFixed(1)}" cy="${cy}" r="${r.toFixed(1)}" fill="none" stroke="${st.soluk}" stroke-width="1"/><text x="${cx.toFixed(1)}" y="${cy+RM+15}" text-anchor="middle" fill="${st.soluk}" font-size="11">${esc(lm[k])}</text>`});y+=RM*2+44}
   if(o.bagBaslik&&wmx>1){s+=`<text x="${x}" y="${y}" font-size="13" font-weight="700">${esc(o.bagBaslik)}</text>`;y+=16;
     const kar=gecerliAralik(o.kenarAralik,.2,40);(kar?[wmn,Math.round((wmn+wmx)/2),wmx]:[1,Math.round((1+wmx)/2),wmx]).filter((v,i,a)=>a.indexOf(v)===i).forEach((w,k)=>{s+=`<line x1="${x}" x2="${x+44}" y1="${y+k*20}" y2="${y+k*20}" stroke="${st.gri}" stroke-width="${Math.min(14,bagKalinlik(w,wmn,wmx,st,o.kenarAralik)).toFixed(2)}" stroke-linecap="round"/><text x="${x+54}" y="${y+k*20+4}" fill="${st.soluk}" font-size="11">${esc(Number.isInteger(w)?Number(w).toLocaleString(S.dil):(o.sayiYaz?o.sayiYaz(w):String(w)))}</text>`});y+=70}
   if(o.notlar)o.notlar.forEach(m=>{s+=`<text x="${x}" y="${y}" fill="${st.soluk}" font-size="11">${esc(m)}</text>`;y+=16});
@@ -177,17 +184,25 @@ function matrisSvg(G,sira,grup,o={}){const n=G.n;if(n>400)return null;const st=S
 
 /* ---------- Grafikler ---------- */
 function grafikSvg(o){/* o: {seriler:[{ad,renk,noktalar:[[x,y]],tur:'cizgi'|'nokta'|'cubuk'}], xAd, yAd, logX, logY, W, H, etiketler:[{x,y,m}] } */
-  const W=o.W||640,H=o.H||380,sol=62,sag=20,ust=o.baslik?40:18,alt=48;const st=STILLER[o.stil]||STILLER.dergi;const tum=o.seriler.flatMap(s=>s.noktalar).filter(p=>isFinite(p[0])&&isFinite(p[1])&&(!o.logX||p[0]>0)&&(!o.logY||p[1]>0));
+  const W=o.W||640,H=o.H||380,ust=o.baslik?40:18,alt=48;let sol=62,sag=20;const st=STILLER[o.stil]||STILLER.dergi;const tum=o.seriler.flatMap(s=>s.noktalar).filter(p=>isFinite(p[0])&&isFinite(p[1])&&(!o.logX||p[0]>0)&&(!o.logY||p[1]>0));
   if(!tum.length)return null;const tx=v=>o.logX?Math.log10(v):v,ty=v=>o.logY?Math.log10(v):v;let x0=Math.min(...tum.map(p=>tx(p[0]))),x1=Math.max(...tum.map(p=>tx(p[0]))),y0=Math.min(...tum.map(p=>ty(p[1]))),y1=Math.max(...tum.map(p=>ty(p[1])));
   if(o.y0!=null)y0=o.y0;if(o.y1!=null)y1=o.y1;if(o.x0!=null)x0=o.x0;if(x1===x0){x0-=1;x1+=1}if(y1===y0){y0-=1;y1+=1}const py=(y1-y0)*.06;if(o.y0==null)y0-=o.logY?0:py;if(o.y1==null)y1+=py;
-  const X=v=>sol+(tx(v)-x0)/(x1-x0)*(W-sol-sag),Y=v=>H-alt-(ty(v)-y0)/(y1-y0)*(H-alt-ust);
   const izler=(a,b,log,tam)=>{if(log){const L=[];for(let e=Math.floor(a);e<=Math.ceil(b);e++)L.push(e);return L}const ad=Math.pow(10,Math.floor(Math.log10((b-a)/5||1)));let st2=[1,2,5,10].map(k=>k*ad).find(k=>(b-a)/k<=6)||ad*10;if(tam&&st2<1)st2=1;const L=[];for(let v=Math.ceil(a/st2)*st2;v<=b+1e-9;v+=st2)L.push(+v.toPrecision(10));return L};
-  const yaz=(v,log)=>{if(log){const p=Math.pow(10,v);return p>=10000||p<0.001?'10^'+v:Number(+p.toPrecision(3)).toLocaleString(S.dil)}return Number.isInteger(v)?Number(v).toLocaleString(S.dil):(o.sayiYaz?o.sayiYaz(v):Number(v).toLocaleString(S.dil))};
+  /* eksen rakamları: 1.000.000 ve üstü kısa yazılır (12,6 Mr); kenar boşlukları rakamların gerçek genişliğine göre açılır, eksen adı rakamların üzerine binmez */
+  const buyukX=!o.logX&&Math.max(Math.abs(x0),Math.abs(x1))>=1e6,buyukY=!o.logY&&Math.max(Math.abs(y0),Math.abs(y1))>=1e6;
+  const yaz=(v,log,buyuk)=>{if(log){const p=Math.pow(10,v);return p>=10000||p<0.001?'10^'+v:Number(+p.toPrecision(3)).toLocaleString(S.dil)}if(buyuk)return kisaSayi(v);return Number.isInteger(v)?Number(v).toLocaleString(S.dil):(o.sayiYaz?o.sayiYaz(v):Number(v).toLocaleString(S.dil))};
+  const yT=izler(y0,y1,o.logY).filter(v=>{const yy=H-alt-(v-y0)/(y1-y0)*(H-alt-ust);return yy>=ust-1&&yy<=H-alt+1}),yL=yT.map(v=>yaz(v,o.logY,buyukY));const yW=Math.max(0,...yL.map(m=>yaziGen(m,11)));
+  sol=Math.max(62,Math.ceil(yW)+(o.yAd?38:14));
+  const xT=izler(x0,x1,o.logX,o.tamX),xL=xT.map(v=>yaz(v,o.logX,buyukX));const xW=Math.max(0,...xL.map(m=>yaziGen(m,11)));
+  if(xL.length)sag=Math.max(20,Math.ceil(yaziGen(xL[xL.length-1],11)/2)+6);
+  const X=v=>sol+(tx(v)-x0)/(x1-x0)*(W-sol-sag),Y=v=>H-alt-(ty(v)-y0)/(y1-y0)*(H-alt-ust);
   let s=`<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 ${W} ${H}" width="${W}" height="${H}" font-family="Ag Metin, Helvetica, Arial, sans-serif" font-size="11"><rect width="${W}" height="${H}" fill="${st.zemin}"/>`;
   if(o.baslik)s+=`<text x="${sol}" y="22" font-size="14" font-weight="700" fill="${st.yazi}">${esc(o.baslik)}</text>`;
-  izler(y0,y1,o.logY).forEach(v=>{const yy=H-alt-(v-y0)/(y1-y0)*(H-alt-ust);if(yy<ust-1||yy>H-alt+1)return;s+=`<line x1="${sol}" x2="${W-sag}" y1="${yy.toFixed(1)}" y2="${yy.toFixed(1)}" stroke="${st.gri}" stroke-opacity=".35"/><text x="${sol-6}" y="${(yy+4).toFixed(1)}" text-anchor="end" fill="${st.soluk}">${esc(yaz(v,o.logY))}</text>`});
-  izler(x0,x1,o.logX,o.tamX).forEach(v=>{const xx=sol+(v-x0)/(x1-x0)*(W-sol-sag);if(xx<sol-1||xx>W-sag+1)return;s+=`<line x1="${xx.toFixed(1)}" x2="${xx.toFixed(1)}" y1="${H-alt}" y2="${H-alt+4}" stroke="${st.soluk}"/><text x="${xx.toFixed(1)}" y="${H-alt+17}" text-anchor="middle" fill="${st.soluk}">${esc(yaz(v,o.logX))}</text>`});
-  s+=`<line x1="${sol}" x2="${W-sag}" y1="${H-alt}" y2="${H-alt}" stroke="${st.soluk}"/><text x="${(sol+W-sag)/2}" y="${H-10}" text-anchor="middle" fill="${st.yazi}" font-size="12">${esc(o.xAd||'')}</text><text transform="translate(16,${(ust+H-alt)/2}) rotate(-90)" text-anchor="middle" fill="${st.yazi}" font-size="12">${esc(o.yAd||'')}</text>`;
+  yT.forEach((v,i)=>{const yy=H-alt-(v-y0)/(y1-y0)*(H-alt-ust);s+=`<line x1="${sol}" x2="${W-sag}" y1="${yy.toFixed(1)}" y2="${yy.toFixed(1)}" stroke="${st.gri}" stroke-opacity=".35"/><text x="${sol-6}" y="${(yy+4).toFixed(1)}" text-anchor="end" fill="${st.soluk}">${esc(yL[i])}</text>`});
+  /* x rakamları birbirine değecekse biri atlanarak yazılır (çizgi işaretleri kalır) */
+  const xs=xT.map((v,i)=>[sol+(v-x0)/(x1-x0)*(W-sol-sag),xL[i]]).filter(([xx])=>xx>=sol-1&&xx<=W-sag+1);const xAr=xs.length>1?xs[1][0]-xs[0][0]:Infinity;const xAdim=Math.max(1,Math.ceil((xW+8)/xAr));
+  xs.forEach(([xx,m],i)=>{s+=`<line x1="${xx.toFixed(1)}" x2="${xx.toFixed(1)}" y1="${H-alt}" y2="${H-alt+4}" stroke="${st.soluk}"/>`;if(i%xAdim===0)s+=`<text x="${xx.toFixed(1)}" y="${H-alt+17}" text-anchor="middle" fill="${st.soluk}">${esc(m)}</text>`});
+  s+=`<line x1="${sol}" x2="${W-sag}" y1="${H-alt}" y2="${H-alt}" stroke="${st.soluk}"/><text x="${(sol+W-sag)/2}" y="${H-10}" text-anchor="middle" fill="${st.yazi}" font-size="12">${esc(o.xAd||'')}</text><text transform="translate(${Math.max(12,Math.round(sol-6-yW-14))},${(ust+H-alt)/2}) rotate(-90)" text-anchor="middle" fill="${st.yazi}" font-size="12">${esc(o.yAd||'')}</text>`;
   o.seriler.forEach((sr,k)=>{const c=sr.renk||st.palet[k%8];const N=sr.noktalar.filter(p=>isFinite(p[0])&&isFinite(p[1])&&(!o.logX||p[0]>0)&&(!o.logY||p[1]>0));
     if(sr.tur==='cizgi')s+=`<path d="M${N.map(p=>X(p[0]).toFixed(1)+','+Y(p[1]).toFixed(1)).join('L')}" fill="none" stroke="${c}" stroke-width="2" ${sr.kesik?'stroke-dasharray="5 4"':''}/>`;
     else if(sr.tur==='cubuk'){const bw=Math.max(3,(W-sol-sag)/N.length*.7);N.forEach(p=>{s+=`<rect x="${(X(p[0])-bw/2).toFixed(1)}" y="${Y(p[1]).toFixed(1)}" width="${bw.toFixed(1)}" height="${Math.max(0,H-alt-Y(p[1])).toFixed(1)}" fill="${c}" rx="2"/>`})}
