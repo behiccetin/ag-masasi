@@ -39,8 +39,11 @@ with sync_playwright() as p:
   pg.select_option('#yCpK','guclu');bekle(900);k('Güçlü parça',ev("P().cekirdek.kapsam")=='guclu',ev("[agCp().kapsam,agCp().N]"));cek('41b-yapi-guclu.png')
   ev("P().gorsel.renk='cekirdek';sekmeAc('ag')");bekle(1200);k('Ağ çekirdek-çevreye göre renklendi',ev("document.querySelectorAll('#tuval .d').length")>0);pg.screenshot(path=str(G/'42-ag-cekirdek.png'));ev("P().gorsel.renk='topluluk'");ev("islem(()=>{P().cekirdek.kapsam='hepsi';P().cekirdek.alfa=.5})")
   # --- yönlü topluluk testi
-  ev("S.testSec='mod';sekmeAc('test')");bekle(600);k('Varsayılan yönsüz',ev("$('#tmY').value")=='louvain')
-  pg.select_option('#tmP','50');pg.click('#tCalis2');son();bekle();v0=ev("agir('t:mod')");k('Özgün hesap',v0 and 'yontem' not in v0,(v0['gozlenen'],v0['ort'],v0['pUst']))
+  ev("S.testSec='mod';sekmeAc('test')");bekle(600);k('Varsayılan Gruplar sekmesiyle aynı',ev("$('#tmY').value")=='grup' and ev('modSecim().yontem')=='louvain')
+  ev("islem(()=>{P().topluluk.yontem='leiden';P().topluluk.cozunurluk=1.2})");bekle();k('Gruplardaki yöntem ve çözünürlük teste geçiyor',ev('modSecim().yontem')=='leiden' and ev('modSecim().gamma')==1.2 and 'Leiden' in ev("$('#tmY').selectedOptions[0].textContent"),ev("$('#tmY').selectedOptions[0].textContent"))
+  ev("islem(()=>{P().topluluk.yontem='infomap'})");bekle();k('Infomap uyarısı',ev('modSecim().infomap') and 'Infomap' in ev("$('#s-test').textContent"));pg.screenshot(path=str(G/'43b-infomap.png'))
+  ev("islem(()=>{P().topluluk.yontem='louvain';P().topluluk.cozunurluk=1})");bekle()
+  pg.select_option('#tmP','50');pg.click('#tCalis2');son();bekle();v0=ev("agir('t:mod')");k('Yönsüz hesap',v0 and v0['yontem']=='louvain' and v0['agirlik'] and not v0['yon'],(v0['gozlenen'],v0['ort'],v0['pUst']))
   pg.select_option('#tmY','dlouvain');bekle();pg.check('#tmA');bekle();pg.click('#tCalis2');son();bekle();v=ev("agir('t:mod')");k('Yönlü ve ağırlıklı',v['yontem']=='dlouvain' and v['agirlik'],(v['gozlenen'],v['ort'],v['z'],v['pUst']));cek('43-test.png')
   # --- rapor
   ev("sekmeAc('rapor')");bekle(800);m=ev("$('#s-rapor').textContent");k('Yöntem metni',all(x in m for x in ['Della Rossa','yönlü modülerlikle','srep01467','10.1103/PhysRevLett.100.118703']))
@@ -52,7 +55,8 @@ with sync_playwright() as p:
   # --- eski proje, yönsüz ağ, İngilizce, koyu tema
   ev("(()=>{const q=ornekProje();delete q.cekirdek;q.gorsel.grupKonum={topluluk:[{g:5},{g:'c0',x:'a',y:1}]};S.P=projeDuzelt(q);S.ver++;GORUNUM.konum=null;sekmeAc('yapi')})()");bekle(900);k('Eski ve bozuk proje açılıyor',ev("P().cekirdek.yontem")=='kesikli' and not ev("!!P().gorsel.grupKonum"))
   pg.select_option('#yCpY','yuruyus');bekle(900);k('Yönsüz ağda yürüyüş',ev("agCp().guclu")is True and ev("!$('#yCpK')"),ev("[agCp().C,agCp().nc,agCp().N]"))
-  ev("sekmeAc('test')");bekle();k('Yönsüz ağda yön kutusu yok',ev("!$('#tmY')"));pg.select_option('#dilSec','en');bekle(600);ev("sekmeAc('yapi')");bekle(600);pg.click('#temaBtn');bekle(600);cek('44-en-koyu.png')
+  ev("sekmeAc('test')");bekle();k('Yönsüz ağda yönlü seçenek yok',ev("![...$('#tmY').options].some(o=>o.value==='dlouvain')"));ev("islem(()=>{P().topluluk.yontem='leiden'})");bekle();pg.click('#tCalis2');son();bekle();v=ev("agir('t:mod')");k('Yönsüz Leiden',v['yontem']=='leiden' and v['yon'] is False and 'Yönsüz (Leiden)' in ev("$('#s-test').textContent"),(v['gozlenen'],v['pUst']))
+  ev("P().gorsel.renk='topluluk';P().gorsel.grupAd=true;P().gorsel.yerlesim='harita';P().gorsel.konum=null;S.ver++;GORUNUM.konum=null;sekmeAc('ag')");bekle(1000);k('Haritada sıkışık adlar çakışmıyor',ev("(()=>{const B=[...document.querySelectorAll('#tuval .ga')].map(e=>e.getBBox());return B.length>2&&B.every((a,i)=>B.every((b,j)=>i>=j||a.x+a.width<=b.x||b.x+b.width<=a.x||a.y+a.height*.8<=b.y||b.y+b.height*.8<=a.y))})()"));pg.screenshot(path=str(G/'46-harita.png'));ev("sekmeAc('test')");pg.select_option('#dilSec','en');bekle(600);ev("sekmeAc('yapi')");bekle(600);pg.click('#temaBtn');bekle(600);cek('44-en-koyu.png')
   e=ev("$('#s-yapi').textContent");k('İngilizce',all(x in e for x in ['Core-periphery profile','Coreness','Threshold']) and 'undefined' not in e)
   ev("YARDIM.konu='cekirdekYuruyusY';sekmeAc('yardim')");bekle(600);k('Yardım konusu',ev("$('#s-yardim').textContent.includes('Directed and weighted core-periphery')"));pg.screenshot(path=str(G/'45-yardim.png'))
   k('Hata yok',not err,err[:5]);b.close()

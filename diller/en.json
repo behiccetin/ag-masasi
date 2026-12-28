@@ -725,6 +725,10 @@
  "modCalcUndir": "Undirected (Louvain)",
  "modCalcDir": "Directed (directed Louvain)",
  "modCalcLeiden": "Directed (Leiden)",
+ "modCalcLeidenU": "Undirected (Leiden)",
+ "modAsGroups": "Same as the Groups tab: {0}",
+ "modInfomap": "Infomap is selected in the Groups tab. This test is based on modularity, so it does not test the communities found with Infomap and uses Leiden instead.",
+ "modNoteRuns": "Communities are searched with {0} runs both in the observed network and in every reference network, with resolution γ = {1}. Because the number of runs differs, Q may differ slightly from the Groups tab. It may take a few seconds.",
  "modAdLouvain": "Louvain",
  "modAdDLouvain": "directed Louvain",
  "modUseWeights": "Use tie weights",
@@ -937,7 +941,7 @@
   "cpKapsam": "<p>The method needs a directed path from every node to every other node. If your network does not have this, there are two ways.</p><p><b>Whole network:</b> the walker jumps to a random node with probability 0.15 and no node is left out. This is an adaptation.</p><p><b>Largest strongly connected part:</b> the original method is applied unchanged, but nodes outside that part are not included. The authors prepared their own directed data sets in this way.</p>",
   "cpBlokYonlu": "<p>The share of possible ties present in each block. In a directed network the row is the source and the column the target, so ties from core to periphery and from periphery to core appear separately. In a weighted network the share of each block in the total weight is also given.</p>",
   "cpCekirdeklik": "<p>The α value reached when the node entered the profile. 0 is the outermost periphery and 1 the innermost core.</p>",
-  "modHesap": "<p><b>Undirected:</b> the direction of ties is ignored (the calculation of earlier versions).</p><p><b>Directed:</b> the Leicht & Newman (2008) modularity is used. In the reference networks every node keeps both its in-degree and its out-degree. Communities are searched with directed Louvain or Leiden.</p>",
+  "modHesap": "<p>By default the method and resolution you selected in the Groups tab are used, so the community structure you report is the one tested. You can choose another calculation.</p><p><b>Undirected:</b> the direction of ties is ignored.</p><p><b>Directed:</b> the Leicht & Newman (2008) modularity is used. In the reference networks every node keeps both its in-degree and its out-degree. Communities are searched with directed Louvain or Leiden.</p>",
   "modAgirlik": "<p>When on, modularity is calculated with tie weights. In the directed calculation weights move with the source node during swapping, so every node keeps its out-strength but not its in-strength. In the undirected calculation the weights themselves are kept, but node strengths may change.</p>"
  },
  "yontem": {
@@ -994,7 +998,8 @@
   "cpKapsamHepsi": "Because the network is not strongly connected, the walker was assumed, unlike in the original method, to jump to a random node with probability {tau}.",
   "cpKapsamGuclu": "Because the network is not strongly connected, the calculation was made on the {n} nodes of its largest strongly connected part.",
   "cpYuruyusSonuc": "At the threshold α = {a}, {nc} of the {n} nodes were in the core. The density within the core was {cc} and within the periphery {pp}.",
-  "modTY": "The significance of the community structure was assessed with {q} {a1}. Communities were searched with the {yon} method {a2} {agr}, and the observed value was compared with the values found by the same method in {perm} random networks {koru} {atif}.",
+  "modTY": "The significance of the community structure was assessed with {q} {a1}. Communities were searched with the {yon} method {a2} {agr}{gam}, and the observed value was compared with the values found by the same method in {perm} random networks {koru} {atif}.",
+  "modGamma": " at resolution γ = {g}",
   "modQYonlu": "directed modularity",
   "modQYonsuz": "modularity",
   "modAgr": "using tie weights",
@@ -1601,7 +1606,7 @@
   "modTestY": {
    "g": "Tests",
    "b": "Are the communities real?",
-   "m": "<p>The Louvain method finds communities even in a random network, and modularity comes out above zero. So Q should not be read alone (Guimerà et al., 2004). The <b>significance of community structure</b> test in the Tests tab searches for communities again in random networks with the same degree sequence and compares the observed Q with them.</p><p>The test is independent of the method selected in the Groups tab. By default it treats the network as undirected and unweighted and uses Louvain. In a directed network, directed Louvain or Leiden can be chosen in the <b>Calculation</b> box. Directed modularity is then used, and the random networks keep in-degrees and out-degrees separately. In a weighted network tie weights can also be included.</p>",
+   "m": "<p>The Louvain method finds communities even in a random network, and modularity comes out above zero. So Q should not be read alone (Guimerà et al., 2004). The <b>significance of community structure</b> test in the Tests tab searches for communities again in random networks with the same degree sequence and compares the observed Q with them.</p><p>The test opens with the method and resolution selected in the Groups tab. Another method can be chosen in the <b>Calculation</b> box. Directed methods use directed modularity, and the random networks keep in-degrees and out-degrees separately. In a weighted network tie weights are used and can be switched off. Infomap is not based on modularity and cannot be tested here, so Leiden is used when it is selected.</p>",
    "git": "test"
   },
   "raporY": {

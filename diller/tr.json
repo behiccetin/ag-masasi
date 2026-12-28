@@ -725,6 +725,10 @@
  "modCalcUndir": "Yönsüz (Louvain)",
  "modCalcDir": "Yönlü (yönlü Louvain)",
  "modCalcLeiden": "Yönlü (Leiden)",
+ "modCalcLeidenU": "Yönsüz (Leiden)",
+ "modAsGroups": "Gruplar sekmesiyle aynı: {0}",
+ "modInfomap": "Gruplar sekmesinde Infomap seçili. Bu test modülerliğe dayandığı için Infomap ile bulunan toplulukları sınamaz, yerine Leiden kullanılır.",
+ "modNoteRuns": "Topluluklar gözlenen ağda da her karşılaştırma ağında da {0} koşuyla aranır, çözünürlük γ = {1}. Koşu sayısı farklı olduğu için Q, Gruplar sekmesindekinden biraz farklı çıkabilir. Hesap birkaç saniye sürebilir.",
  "modAdLouvain": "Louvain",
  "modAdDLouvain": "yönlü Louvain",
  "modUseWeights": "Bağ ağırlıklarını kullan",
@@ -937,7 +941,7 @@
   "cpKapsam": "<p>Yöntem, her düğümden her düğüme yönlü bir yol bulunmasını ister. Ağınız böyle değilse iki yol vardır.</p><p><b>Bütün ağ:</b> yürüyüşçü 0,15 olasılıkla rastgele bir düğüme atlar, hiçbir düğüm dışarıda kalmaz. Bu bir uyarlamadır.</p><p><b>En büyük güçlü bağlı parça:</b> özgün yöntem değiştirilmeden uygulanır, ancak parçanın dışındaki düğümler hesaba girmez. Yazarlar kendi yönlü veri kümelerini bu biçimde hazırlamıştır.</p>",
   "cpBlokYonlu": "<p>Her blokta olası bağların gerçekleşen oranı. Yönlü ağda satır bağın kaynağı, sütun hedefidir. Böylece çekirdekten çevreye giden bağlar ile çevreden çekirdeğe gelen bağlar ayrı görülür. Ağırlıklı ağda her bloğun toplam ağırlıktaki payı da verilir.</p>",
   "cpCekirdeklik": "<p>Düğüm profile eklendiğinde ulaşılan α değeri. 0 en dış çevreyi, 1 en içteki çekirdeği gösterir.</p>",
-  "modHesap": "<p><b>Yönsüz:</b> bağların yönü yok sayılır (önceki sürümlerdeki hesap).</p><p><b>Yönlü:</b> Leicht ve Newman (2008) modülerliği kullanılır. Karşılaştırma ağlarında her düğümün hem giriş hem çıkış derecesi korunur. Toplulukları yönlü Louvain ya da Leiden arar.</p>",
+  "modHesap": "<p>Kendiliğinden, Gruplar sekmesinde seçtiğiniz yöntem ve çözünürlük kullanılır. Böylece raporladığınız topluluk yapısı sınanır. İsterseniz başka bir hesap seçebilirsiniz.</p><p><b>Yönsüz:</b> bağların yönü yok sayılır.</p><p><b>Yönlü:</b> Leicht ve Newman (2008) modülerliği kullanılır. Karşılaştırma ağlarında her düğümün hem giriş hem çıkış derecesi korunur. Toplulukları yönlü Louvain ya da Leiden arar.</p>",
   "modAgirlik": "<p>Açıksa modülerlik bağ ağırlıklarıyla hesaplanır. Yönlü hesapta ağırlıklar takas sırasında kaynak düğümle birlikte taşınır. Böylece her düğümün çıkış gücü korunur, giriş gücü ise korunmaz. Yönsüz hesapta ağırlıkların kendisi korunur, düğümlerin gücü değişebilir.</p>"
  },
  "yontem": {
@@ -994,7 +998,8 @@
   "cpKapsamHepsi": "Ağ güçlü bağlı olmadığı için, özgün yöntemden farklı olarak, yürüyüşçünün {tau} olasılıkla rastgele bir düğüme atladığı varsayılmıştır.",
   "cpKapsamGuclu": "Ağ güçlü bağlı olmadığı için hesap, en büyük güçlü bağlı parçadaki {n} düğümle yapılmıştır.",
   "cpYuruyusSonuc": "α = {a} eşiğinde {n} düğümün {nc} tanesi çekirdekte yer almış, çekirdek içi yoğunluk {cc}, çevre içi yoğunluk {pp} olarak hesaplanmıştır.",
-  "modTY": "Topluluk yapısının anlamlılığı {q} {a1} değerlendirilmiştir. Topluluklar {agr} {yon} yöntemiyle {a2} aranmış ve gözlenen değer, {koru} {perm} rastgele ağda aynı yöntemle bulunan değerlerle karşılaştırılmıştır {atif}.",
+  "modTY": "Topluluk yapısının anlamlılığı {q} {a1} değerlendirilmiştir. Topluluklar {agr} {yon} yöntemiyle {a2}{gam} aranmış ve gözlenen değer, {koru} {perm} rastgele ağda aynı yöntemle bulunan değerlerle karşılaştırılmıştır {atif}.",
+  "modGamma": ", γ = {g} çözünürlükle",
   "modQYonlu": "yönlü modülerlikle",
   "modQYonsuz": "modülerlikle",
   "modAgr": "bağ ağırlıkları kullanılarak",
@@ -1601,7 +1606,7 @@
   "modTestY": {
    "g": "Testler",
    "b": "Topluluklar gerçek mi?",
-   "m": "<p>Louvain yöntemi rastgele bir ağda bile topluluk bulur ve modülerlik sıfırdan büyük çıkar. Bu yüzden Q değeri tek başına yorumlanmamalıdır (Guimerà vd., 2004). Testler sekmesindeki <b>topluluk yapısının anlamlılığı</b> testi, aynı derece dizisine sahip rastgele ağlarda toplulukları yeniden bulur ve gözlenen Q değerini onlarla karşılaştırır.</p><p>Test, Gruplar sekmesinde seçili yöntemden bağımsızdır. Varsayılan hesap ağı yönsüz ve ağırlıksız alır ve Louvain kullanır. Yönlü ağda <b>Hesaplama biçimi</b> kutusundan yönlü Louvain ya da Leiden seçilebilir. O zaman yönlü modülerlik kullanılır ve rastgele ağlarda giriş ve çıkış dereceleri ayrı ayrı korunur. Ağırlıklı ağda bağ ağırlıkları da hesaba katılabilir.</p>",
+   "m": "<p>Louvain yöntemi rastgele bir ağda bile topluluk bulur ve modülerlik sıfırdan büyük çıkar. Bu yüzden Q değeri tek başına yorumlanmamalıdır (Guimerà vd., 2004). Testler sekmesindeki <b>topluluk yapısının anlamlılığı</b> testi, aynı derece dizisine sahip rastgele ağlarda toplulukları yeniden bulur ve gözlenen Q değerini onlarla karşılaştırır.</p><p>Test, Gruplar sekmesinde seçili yöntem ve çözünürlükle açılır. <b>Hesaplama biçimi</b> kutusundan başka bir yöntem seçilebilir. Yönlü yöntemlerde yönlü modülerlik kullanılır ve rastgele ağlarda giriş ve çıkış dereceleri ayrı ayrı korunur. Ağırlıklı ağda bağ ağırlıkları kullanılır, istenirse kapatılabilir. Infomap modülerliğe dayanmadığı için bu testle sınanamaz, o seçiliyken Leiden kullanılır.</p>",
    "git": "test"
   },
   "raporY": {

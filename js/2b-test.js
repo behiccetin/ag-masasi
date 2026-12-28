@@ -45,15 +45,12 @@ async function asortTesti(G,deger,tur,o={}){const R=o.perm??2000,r=prng(o.tohum?
   for(let q=0;q<R;q++){const v=ix.map(i=>d0[i]);for(let i=v.length-1;i>0;i--){const j=Math.floor(r()*(i+1));[v[i],v[j]]=[v[j],v[i]]}ix.forEach((i,z)=>d2[i]=v[z]);const s=hesap(d2);if(s==null)continue;say++;top+=s;if(s>=r0-1e-12)ust++;if(s<=r0+1e-12)alt++;if(o.ilerleme&&q%200===199){o.ilerleme((q+1)/R);await bekle()}}
   return {tur,r:r0,beklenen:say?top/say:null,pUst:say?ust/say:null,pAlt:say?alt/say:null,bag:G.yonlu?uc.length:uc.length/2,perm:R}}
 /* modülerliğin anlamlılığı: aynı derece dizisine sahip rastgele ağlarda bulunan en yüksek modülerlikle karşılaştırma */
-/* o.yontem: 'louvain' (özgün: yönsüz), 'dlouvain' ya da 'leiden' (yönlü ağda Leicht-Newman yönlü modülerliği); o.agirlik: bağ ağırlıkları kullanılsın mı.
-   Yönlü ya da ağırlıklı hesapta gözlenen ağ ile rastgele ağlar aynı sayıda koşuyla aranır. */
-async function modulerlikTesti(G,o={}){const yon=G.yonlu&&(o.yontem==='dlouvain'||o.yontem==='leiden'),agr=!!(o.agirlik&&G.agirlikli);if(yon||agr)return modulerlikTestiYonlu(G,{...o,yontem:yon?o.yontem:'louvain',agirlik:agr});
-  const R=o.perm??100,r=prng(o.tohum??43);const S=new Set(),C=[];for(let i=0;i<G.n;i++)for(const [j] of G.U[i])if(i<j&&!S.has(i*G.n+j)){S.add(i*G.n+j);C.push([i,j])}if(C.length<3)return null;
-  const H=gYap(G.n,C,false);const Q0=toplulukBul(H,{tekrar:10}).Q;const L=[];
-  for(let k=0;k<R;k++){const Z=rastgeleDerece(G.n,C,false,r);L.push(toplulukBul(Z,{tekrar:3,tohum:k+1}).Q);if(o.ilerleme){o.ilerleme((k+1)/R);await bekle()}}
-  return {...dagilimOzet(Q0,L),perm:R,agirlikli:G.agirlikli,yonlu:G.yonlu}}
-async function modulerlikTestiYonlu(G,o){const R=o.perm??100,r=prng(o.tohum??43),yon=o.yontem!=='louvain',C=[];
-  if(yon)for(const e of G.E)C.push([e.s,e.t,o.agirlik?e.w:1]);else for(let i=0;i<G.n;i++)for(const [j,w] of G.U[i])if(i<j)C.push([i,j,o.agirlik?w:1]);if(C.length<3)return null;
-  const kos=5,ara=(H,t)=>{H.agirlikli=o.agirlik;return toplulukBul(H,{tekrar:kos,yontem:o.yontem,tohum:t}).Q};const Q0=ara(gYap(G.n,C,yon),7),L=[];
+/* o.yontem: 'louvain' (yönsüz), 'dlouvain' (yalnız yönlü ağda) ya da 'leiden' (yönlü ağda yönlü modülerlik); o.agirlik: bağ ağırlıkları kullanılsın mı;
+   o.gamma: çözünürlük. Gözlenen ağ ile rastgele ağlar aynı sayıda koşuyla aranır; 1.4.1 öncesinde yönsüz hesap gözlenen ağda 10, rastgele ağlarda 3 koşu yapıyordu
+   ve bu, p değerini küçültüyordu. */
+const MODTEST_KOSU=10;
+async function modulerlikTesti(G,o={}){const R=o.perm??100,r=prng(o.tohum??43),gamma=o.gamma??1,yontem=o.yontem==='leiden'||(o.yontem==='dlouvain'&&G.yonlu)?o.yontem:'louvain',yon=G.yonlu&&yontem!=='louvain',agirlik=!!(o.agirlik&&G.agirlikli),C=[];
+  if(yon)for(const e of G.E)C.push([e.s,e.t,agirlik?e.w:1]);else for(let i=0;i<G.n;i++)for(const [j,w] of G.U[i])if(i<j)C.push([i,j,agirlik?w:1]);if(C.length<3)return null;
+  const ara=(H,t)=>{H.agirlikli=agirlik;return toplulukBul(H,{tekrar:MODTEST_KOSU,yontem,gamma,tohum:t}).Q};const Q0=ara(gYap(G.n,C,yon),7),L=[];
   for(let k=0;k<R;k++){L.push(ara(rastgeleDerece(G.n,C,yon,r),k+1));if(o.ilerleme){o.ilerleme((k+1)/R);await bekle()}}
-  return {...dagilimOzet(Q0,L),perm:R,agirlikli:G.agirlikli,yonlu:G.yonlu,yontem:o.yontem,agirlik:o.agirlik}}
+  return {...dagilimOzet(Q0,L),perm:R,agirlikli:G.agirlikli,yonlu:G.yonlu,yontem,agirlik,gamma,yon}}
