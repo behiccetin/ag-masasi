@@ -1,18 +1,19 @@
 /* ====================== EK İSTATİSTİK TESTLERİ ======================
    Koşullu tek biçimli çizge testi (Anderson, Butts ve Carley, 1999), düğüm düzeyinde permütasyon testi,
    asortativite testi (Newman, 2003) ve modülerliğin anlamlılığı (Guimerà, Sales-Pardo ve Amaral, 2004). */
-function gYap(n,ciftler,yonlu){const E=ciftler.map(([s,t])=>({s,t,w:1}));const out=Array.from({length:n},()=>[]),inn=Array.from({length:n},()=>[]),Um=Array.from({length:n},()=>new Map());
-  for(const e of E){out[e.s].push([e.t,1]);inn[e.t].push([e.s,1]);Um[e.s].set(e.t,1);Um[e.t].set(e.s,1);if(!yonlu){out[e.t].push([e.s,1]);inn[e.s].push([e.t,1])}}
+function gYap(n,ciftler,yonlu){const E=ciftler.map(([s,t,w])=>({s,t,w:w||1}));const out=Array.from({length:n},()=>[]),inn=Array.from({length:n},()=>[]),Um=Array.from({length:n},()=>new Map());
+  for(const e of E){out[e.s].push([e.t,e.w]);inn[e.t].push([e.s,e.w]);Um[e.s].set(e.t,e.w);Um[e.t].set(e.s,e.w);if(!yonlu){out[e.t].push([e.s,e.w]);inn[e.s].push([e.t,e.w])}}
   return {n,m:E.length,E,out,inn,U:Um.map(m=>[...m.entries()]),Um,yonlu,agirlikli:false}}
 const ikiliCift=G=>G.E.map(e=>[e.s,e.t]);
 /* yoğunluğu koruyan rastgele ağ: aynı düğüm ve bağ sayısı */
 function rastgeleUm(n,m,yonlu,r){const N=yonlu?n*(n-1):n*(n-1)/2;const kod=k=>{if(yonlu){const i=Math.floor(k/(n-1));let j=k%(n-1);if(j>=i)j++;return [i,j]}let i=0,kal=k;while(kal>=n-1-i){kal-=n-1-i;i++}return [i,i+1+kal]};
   const sec=new Set();if(m>N/2){const dis=new Set();while(dis.size<N-m)dis.add(Math.floor(r()*N));for(let k=0;k<N;k++)if(!dis.has(k))sec.add(k)}else while(sec.size<m)sec.add(Math.floor(r()*N));
   return gYap(n,[...sec].map(kod),yonlu)}
-/* dereceleri koruyan rastgele ağ: çift kenar takası (Maslov ve Sneppen, 2002) */
+/* dereceleri koruyan rastgele ağ: çift kenar takası (Maslov ve Sneppen, 2002).
+   Çiftin üçüncü öğesi ağırlıktır (yoksa 1) ve kaynakla birlikte taşınır; yönlü ağda giriş ve çıkış dereceleri ile çıkış güçleri korunur, giriş güçleri korunmaz. */
 function rastgeleDerece(n,ciftler,yonlu,r,tur=10){const E=ciftler.map(c=>c.slice()),m=E.length;if(m<2)return gYap(n,E,yonlu);const an=(a,b)=>yonlu||a<b?a*n+b:b*n+a;const S=new Set(E.map(([a,b])=>an(a,b)));
   for(let k=0;k<tur*m;k++){const x=Math.floor(r()*m),y=Math.floor(r()*m);if(x===y)continue;let [a,b]=E[x],[c,d]=E[y];if(!yonlu&&r()<.5)[c,d]=[d,c];
-    if(a===d||c===b||a===c||b===d)continue;if(S.has(an(a,d))||S.has(an(c,b)))continue;S.delete(an(a,b));S.delete(an(c,d));S.add(an(a,d));S.add(an(c,b));E[x]=[a,d];E[y]=[c,b]}
+    if(a===d||c===b||a===c||b===d)continue;if(S.has(an(a,d))||S.has(an(c,b)))continue;S.delete(an(a,b));S.delete(an(c,d));S.add(an(a,d));S.add(an(c,b));E[x]=[a,d,E[x][2]];E[y]=[c,b,E[y][2]]}
   return gYap(n,E,yonlu)}
 function dereceMerkezilesmesi(G){const n=G.n;if(n<3)return null;const d=G.U.map(L=>L.length),mx=Math.max(...d);return topla(d.map(x=>mx-x))/((n-1)*(n-2))}
 const CUG_OLCU=[{k:'gecislilik',f:G=>kumelenme(G).gecislilik},{k:'ortKumelenme',f:G=>kumelenme(G).ortalama},{k:'karsiliklilik',f:G=>karsiliklilik(G),yonlu:1},{k:'merkDerece',f:dereceMerkezilesmesi,dereceSabit:1},{k:'dereceUyumu',f:G=>dereceUyumu(G)}];
@@ -44,7 +45,15 @@ async function asortTesti(G,deger,tur,o={}){const R=o.perm??2000,r=prng(o.tohum?
   for(let q=0;q<R;q++){const v=ix.map(i=>d0[i]);for(let i=v.length-1;i>0;i--){const j=Math.floor(r()*(i+1));[v[i],v[j]]=[v[j],v[i]]}ix.forEach((i,z)=>d2[i]=v[z]);const s=hesap(d2);if(s==null)continue;say++;top+=s;if(s>=r0-1e-12)ust++;if(s<=r0+1e-12)alt++;if(o.ilerleme&&q%200===199){o.ilerleme((q+1)/R);await bekle()}}
   return {tur,r:r0,beklenen:say?top/say:null,pUst:say?ust/say:null,pAlt:say?alt/say:null,bag:G.yonlu?uc.length:uc.length/2,perm:R}}
 /* modülerliğin anlamlılığı: aynı derece dizisine sahip rastgele ağlarda bulunan en yüksek modülerlikle karşılaştırma */
-async function modulerlikTesti(G,o={}){const R=o.perm??100,r=prng(o.tohum??43);const S=new Set(),C=[];for(let i=0;i<G.n;i++)for(const [j] of G.U[i])if(i<j&&!S.has(i*G.n+j)){S.add(i*G.n+j);C.push([i,j])}if(C.length<3)return null;
+/* o.yontem: 'louvain' (özgün: yönsüz), 'dlouvain' ya da 'leiden' (yönlü ağda Leicht-Newman yönlü modülerliği); o.agirlik: bağ ağırlıkları kullanılsın mı.
+   Yönlü ya da ağırlıklı hesapta gözlenen ağ ile rastgele ağlar aynı sayıda koşuyla aranır. */
+async function modulerlikTesti(G,o={}){const yon=G.yonlu&&(o.yontem==='dlouvain'||o.yontem==='leiden'),agr=!!(o.agirlik&&G.agirlikli);if(yon||agr)return modulerlikTestiYonlu(G,{...o,yontem:yon?o.yontem:'louvain',agirlik:agr});
+  const R=o.perm??100,r=prng(o.tohum??43);const S=new Set(),C=[];for(let i=0;i<G.n;i++)for(const [j] of G.U[i])if(i<j&&!S.has(i*G.n+j)){S.add(i*G.n+j);C.push([i,j])}if(C.length<3)return null;
   const H=gYap(G.n,C,false);const Q0=toplulukBul(H,{tekrar:10}).Q;const L=[];
   for(let k=0;k<R;k++){const Z=rastgeleDerece(G.n,C,false,r);L.push(toplulukBul(Z,{tekrar:3,tohum:k+1}).Q);if(o.ilerleme){o.ilerleme((k+1)/R);await bekle()}}
   return {...dagilimOzet(Q0,L),perm:R,agirlikli:G.agirlikli,yonlu:G.yonlu}}
+async function modulerlikTestiYonlu(G,o){const R=o.perm??100,r=prng(o.tohum??43),yon=o.yontem!=='louvain',C=[];
+  if(yon)for(const e of G.E)C.push([e.s,e.t,o.agirlik?e.w:1]);else for(let i=0;i<G.n;i++)for(const [j,w] of G.U[i])if(i<j)C.push([i,j,o.agirlik?w:1]);if(C.length<3)return null;
+  const kos=5,ara=(H,t)=>{H.agirlikli=o.agirlik;return toplulukBul(H,{tekrar:kos,yontem:o.yontem,tohum:t}).Q};const Q0=ara(gYap(G.n,C,yon),7),L=[];
+  for(let k=0;k<R;k++){L.push(ara(rastgeleDerece(G.n,C,yon,r),k+1));if(o.ilerleme){o.ilerleme((k+1)/R);await bekle()}}
+  return {...dagilimOzet(Q0,L),perm:R,agirlikli:G.agirlikli,yonlu:G.yonlu,yontem:o.yontem,agirlik:o.agirlik}}

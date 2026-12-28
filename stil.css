@@ -110,6 +110,7 @@
 #tuval svg{width:100%;height:100%;display:block}
 #tuval.surukle{cursor:grabbing}
 #tuval svg .d{cursor:pointer}
+#tuval svg .ga[data-g]{cursor:move}
 #tuval svg.vurgu .h,#tuval svg.vurgu .e,#tuval svg.vurgu .d,#tuval svg.vurgu .et,#tuval svg.vurgu .ga{opacity:.07;transition:opacity .12s}
 #tuval svg.vurgu .on{opacity:1!important}
 #tuval svg .bul{stroke:#1f2421;stroke-width:3}

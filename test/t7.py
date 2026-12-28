@@ -1,0 +1,59 @@
+"""1.4.0: yürüyüş profili, yönlü topluluk testi ve sürüklenebilen grup adları (tarayıcıda)."""
+from playwright.sync_api import sync_playwright
+import pathlib,zipfile,openpyxl
+u='file://'+str(pathlib.Path('dist/ag-masasi.html').resolve());G=pathlib.Path('test/ekran');G.mkdir(exist_ok=True);I=pathlib.Path('test/indir');I.mkdir(exist_ok=True);ok=[]
+def k(ad,x,ek=''):print(('TAMAM ' if x else 'HATA  ')+ad+(' '+str(ek)[:300] if ek!='' else ''));ok.append(bool(x))
+TAM="document.querySelector('.h-screen').style.height='auto';document.querySelector('#ana').style.overflow='visible'"
+GERI="document.querySelector('.h-screen').style.height='';document.querySelector('#ana').style.overflow=''"
+with sync_playwright() as p:
+  b=p.chromium.launch();c=b.new_context(viewport={'width':1440,'height':900},locale='tr-TR',accept_downloads=True);pg=c.new_page();err=[]
+  pg.on('pageerror',lambda e:err.append(str(e)));pg.on('console',lambda m:m.type=='error' and err.append(m.text))
+  pg.goto(u);pg.wait_for_timeout(1800);ev=pg.evaluate
+  def son():
+    for _ in range(600):
+      pg.wait_for_timeout(200)
+      if not ev("QAP_CALISIYOR"):return
+  def bekle(ms=500):pg.wait_for_timeout(ms)
+  def cek(ad):ev(TAM);pg.screenshot(path=str(G/ad),full_page=True);ev(GERI)
+  # --- grup adı sürükleme
+  ev("S.P=ornekProje();P().gorsel.renk='topluluk';S.ver++;GORUNUM.konum=null;kaydet();sekmeAc('ag')");bekle(1200)
+  n=ev("document.querySelectorAll('#tuval .ga[data-g]').length");k('Grup adları var',n>=2,n)
+  yer=lambda g:ev(f"(()=>{{const e=document.querySelector('#tuval .ga[data-g=\"{g}\"]');return e&&[+e.getAttribute('x'),+e.getAttribute('y')]}})()")
+  def tasi(g,dx,dy):
+    q=pg.locator(f'#tuval .ga[data-g="{g}"]').bounding_box();x,y=q['x']+q['width']/2,q['y']+q['height']/2;pg.mouse.move(x,y);pg.mouse.down();pg.mouse.move(x+dx,y+dy,steps=6);pg.mouse.up();bekle(300)
+  g=ev("document.querySelector('#tuval .ga[data-g]').dataset.g");a0=yer(g);dug=ev("JSON.stringify(GORUNUM.konum.x)");tasi(g,90,50);a1=yer(g);olc=ev("$('#tuval svg').getScreenCTM().a")
+  k('Ad fareyle birlikte taşındı',abs((a1[0]-a0[0])*olc-90)<3 and abs((a1[1]-a0[1])*olc-50)<3,(a0,a1));k('Düğümler yerinde kaldı',ev("JSON.stringify(GORUNUM.konum.x)")==dug)
+  pg.screenshot(path=str(G/'40-grupad.png'))
+  ev("GORUNUM.donusum={k:2,x:-300,y:-200};agCiz()");bekle();a=yer(g);tasi(g,40,30);a2=yer(g);k('Yakınlaştırılmışken de doğru taşınıyor',abs((a2[0]-a[0])*olc*2-40)<3,(a,a2));ev("GORUNUM.donusum={k:1,x:0,y:0};agCiz()")
+  ev("(()=>{GORUNUM.konum.x=GORUNUM.konum.x.map(v=>v+20);agCiz()})()");k('Ad grubuyla birlikte kayıyor',abs(yer(g)[0]-a2[0]-20)<.5);ev("(()=>{GORUNUM.konum.x=GORUNUM.konum.x.map(v=>v-20);agCiz()})()")
+  k('SVG çıktısında aynı yer',ev(f"agDisaSvg().includes('x=\"{a2[0]:.1f}\" y=\"{a2[1]:.1f}\" text-anchor=\"middle\"')"))
+  k('Oturum dosyasından geri geliyor',ev("(()=>{const m=JSON.stringify(oturumVerisi());S.P=bosProje();S.ver++;GORUNUM.konum=null;return oturumYukle(m)})()"));bekle(800);z=yer(g);k('Yer korunmuş',z and abs(z[0]-a2[0])<.6 and abs(z[1]-a2[1])<.6,(a2,z))
+  ev("P().gorsel.sb=true;agCiz()");k('Siyah beyazda da korunuyor',abs(yer(g)[0]-a2[0])<.6);ev("P().gorsel.sb=false;agCiz()")
+  pg.click('#gGaS');bekle();k('Yerine al düğmesi',abs(yer(g)[0]-a0[0])<.6 and not ev("!!P().gorsel.grupKonum") and not ev("!!$('#gGaS')"),(a0,yer(g)))
+  q=pg.locator(f'#tuval .ga[data-g="{g}"]').bounding_box();pg.mouse.click(q['x']+5,q['y']+5);bekle(200);k('Sürüklemeden tıklama bir şey bozmuyor',not ev("!!P().gorsel.grupKonum"))
+  tasi(g,-60,10);pg.click('#gYeni');bekle(1500);k('Yeniden yerleştirince adlar sıfırlanıyor',not ev("!!P().gorsel.grupKonum"))
+  # --- çekirdek-çevre
+  ev("S.P=ornekGemi();S.ver++;GORUNUM.konum=null;kaydet();sekmeAc('yapi')");bekle(1500);k('Varsayılan kesikli model',ev("agCp().uyum")is not None and not ev("!!agCp().yontem"))
+  pg.select_option('#yCpY','yuruyus');bekle(1200);r=ev("(()=>{const C=agCp();return {C:C.C,nc:C.nc,N:C.N,g:C.guclu,k:C.kapsam,ar:C.Caralik,core:C.sira.slice().reverse().slice(0,8).map(i=>agG().ad[i]+' '+C.deger[i].toFixed(2)),yog:C.yogunluk,pay:C.pay}})()");k('Yürüyüş profili (gemi, yönlü ve ağırlıklı)',0<r['C']<=1 and r['k']=='hepsi',r);cek('41-yapi.png')
+  ev("(()=>{const e=$('#yCpA');e.value='0.3';e.dispatchEvent(new Event('input'));e.dispatchEvent(new Event('change'))})()");bekle(900);k('Eşik değişti',ev("agCp().esik")==0.3 and ev("agCp().nc")>=r['nc'],ev("agCp().nc"))
+  pg.select_option('#yCpK','guclu');bekle(900);k('Güçlü parça',ev("P().cekirdek.kapsam")=='guclu',ev("[agCp().kapsam,agCp().N]"));cek('41b-yapi-guclu.png')
+  ev("P().gorsel.renk='cekirdek';sekmeAc('ag')");bekle(1200);k('Ağ çekirdek-çevreye göre renklendi',ev("document.querySelectorAll('#tuval .d').length")>0);pg.screenshot(path=str(G/'42-ag-cekirdek.png'));ev("P().gorsel.renk='topluluk'");ev("islem(()=>{P().cekirdek.kapsam='hepsi';P().cekirdek.alfa=.5})")
+  # --- yönlü topluluk testi
+  ev("S.testSec='mod';sekmeAc('test')");bekle(600);k('Varsayılan yönsüz',ev("$('#tmY').value")=='louvain')
+  pg.select_option('#tmP','50');pg.click('#tCalis2');son();bekle();v0=ev("agir('t:mod')");k('Özgün hesap',v0 and 'yontem' not in v0,(v0['gozlenen'],v0['ort'],v0['pUst']))
+  pg.select_option('#tmY','dlouvain');bekle();pg.check('#tmA');bekle();pg.click('#tCalis2');son();bekle();v=ev("agir('t:mod')");k('Yönlü ve ağırlıklı',v['yontem']=='dlouvain' and v['agirlik'],(v['gozlenen'],v['ort'],v['z'],v['pUst']));cek('43-test.png')
+  # --- rapor
+  ev("sekmeAc('rapor')");bekle(800);m=ev("$('#s-rapor').textContent");k('Yöntem metni',all(x in m for x in ['Della Rossa','yönlü modülerlikle','srep01467','10.1103/PhysRevLett.100.118703']))
+  print(ev("yontemMetni().par.filter(x=>/yürüyüş|anlamlılığı/.test(x)).join('\\n')"))
+  with pg.expect_download() as d:pg.click('#rWord')
+  d.value.save_as(str(I/'y.docx'));doc=zipfile.ZipFile(I/'y.docx').read('word/document.xml').decode();k('Word',all(x in doc for x in ['Çekirdek-çevre profili','Çekirdeklik','Della Rossa']) and 'undefined' not in doc and 'NaN' not in doc)
+  with pg.expect_download() as d:pg.click('#rXlsx')
+  d.value.save_as(str(I/'y.xlsx'));wb=openpyxl.load_workbook(I/'y.xlsx');k('Excel',any('Çekirdek' in s for s in wb.sheetnames),wb.sheetnames)
+  # --- eski proje, yönsüz ağ, İngilizce, koyu tema
+  ev("(()=>{const q=ornekProje();delete q.cekirdek;q.gorsel.grupKonum={topluluk:[{g:5},{g:'c0',x:'a',y:1}]};S.P=projeDuzelt(q);S.ver++;GORUNUM.konum=null;sekmeAc('yapi')})()");bekle(900);k('Eski ve bozuk proje açılıyor',ev("P().cekirdek.yontem")=='kesikli' and not ev("!!P().gorsel.grupKonum"))
+  pg.select_option('#yCpY','yuruyus');bekle(900);k('Yönsüz ağda yürüyüş',ev("agCp().guclu")is True and ev("!$('#yCpK')"),ev("[agCp().C,agCp().nc,agCp().N]"))
+  ev("sekmeAc('test')");bekle();k('Yönsüz ağda yön kutusu yok',ev("!$('#tmY')"));pg.select_option('#dilSec','en');bekle(600);ev("sekmeAc('yapi')");bekle(600);pg.click('#temaBtn');bekle(600);cek('44-en-koyu.png')
+  e=ev("$('#s-yapi').textContent");k('İngilizce',all(x in e for x in ['Core-periphery profile','Coreness','Threshold']) and 'undefined' not in e)
+  ev("YARDIM.konu='cekirdekYuruyusY';sekmeAc('yardim')");bekle(600);k('Yardım konusu',ev("$('#s-yardim').textContent.includes('Directed and weighted core-periphery')"));pg.screenshot(path=str(G/'45-yardim.png'))
+  k('Hata yok',not err,err[:5]);b.close()
+print(sum(ok),'/',len(ok))

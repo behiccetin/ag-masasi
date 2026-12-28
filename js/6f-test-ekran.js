@@ -2,7 +2,11 @@
    Beş test: QAP/MRQAP, rastgele ağla karşılaştırma (CUG), özellik ve konum, asortativite, topluluk yapısının anlamlılığı.
    Her testin formülü MathML ile yazılır; tarayıcı dışında bir kitaplık gerekmez. */
 const TEST_SEC=['qap','cug','dugum','asort','mod'];
-const TA={cug:{model:'um',perm:500},dugum:{y:'',x:'',perm:2000},asort:{x:'',perm:2000},mod:{perm:100}};
+const TA={cug:{model:'um',perm:500},dugum:{y:'',x:'',perm:2000},asort:{x:'',perm:2000},mod:{perm:100,yontem:'louvain',agirlik:false}};
+/* topluluk testinde geçerli seçim: yönlü yöntem yalnız yönlü ağda, ağırlık yalnız ağırlıklı ağda */
+const modSecim=(G=agG())=>({yontem:G&&G.yonlu&&['dlouvain','leiden'].includes(TA.mod.yontem)?TA.mod.yontem:'louvain',agirlik:!!(G&&G.agirlikli&&TA.mod.agirlik)});
+const modAd=V=>t(V.yontem==='dlouvain'?'modCalcDir':V.yontem==='leiden'?'modCalcLeiden':'modCalcUndir')+', '+t(V.agirlik?'weightedShort':'unweightedShort');
+const modNull=V=>t(V.yontem&&V.yontem!=='louvain'?(V.agirlik?'nullDegDirW':'nullDegDir'):(V.agirlik?'nullDegW':'nullDeg'));
 /* MathML yardımcıları */
 const M={i:v=>`<mi>${v}</mi>`,n:v=>`<mn>${v}</mn>`,o:v=>`<mo>${v}</mo>`,tx:v=>`<mtext>${esc(v)}</mtext>`,r:(...a)=>`<mrow>${a.join('')}</mrow>`,
   fr:(a,b)=>`<mfrac>${a}${b}</mfrac>`,sub:(a,b)=>`<msub>${a}${b}</msub>`,sup:(a,b)=>`<msup>${a}${b}</msup>`,ss:(a,b,c)=>`<msubsup>${a}${b}${c}</msubsup>`,
@@ -21,6 +25,8 @@ function formul(k){const {i,n,o,tx,r,fr,sub,sup,kok,top,bar,par,kos,say}=M;const
   if(k==='asort')return mat(i('r'),o('='),fr(r(top(i('i')),sub(i('e'),r(i('i'),i('i'))),o('−'),top(i('i')),sub(i('a'),i('i')),sub(i('b'),i('i'))),r(n(1),o('−'),top(i('i')),sub(i('a'),i('i')),sub(i('b'),i('i')))))
     +mat(sub(i('a'),i('i')),o('='),top(i('j')),sub(i('e'),ij),o(','),sub(i('b'),i('j')),o('='),top(i('i')),sub(i('e'),ij));
   if(k==='mod')return mat(i('Q'),o('='),fr(n(1),r(n(2),i('m'))),top(ij),kos(r(sub(i('A'),ij),o('−'),fr(r(sub(i('k'),i('i')),sub(i('k'),i('j'))),r(n(2),i('m'))))),i('δ'),par(r(sub(i('c'),i('i')),o(','),sub(i('c'),i('j')))))
+    +mat(i('z'),o('='),fr(r(i('Q'),o('−'),sub(bar(i('Q')),tx(t('fRand')))),sub(i('σ'),tx(t('fRand')))),o(','),sub(i('p'),o('≥')),o('='),fr(say(r(sup(i('Q'),o('*')),o('≥'),i('Q'))),R));
+  if(k==='modYonlu')return mat(i('Q'),o('='),fr(n(1),i('m')),top(ij),kos(r(sub(i('A'),ij),o('−'),fr(r(M.ss(i('k'),i('i'),tx(t('fOut'))),M.ss(i('k'),i('j'),tx(t('fIn')))),i('m')))),i('δ'),par(r(sub(i('c'),i('i')),o(','),sub(i('c'),i('j')))))
     +mat(i('z'),o('='),fr(r(i('Q'),o('−'),sub(bar(i('Q')),tx(t('fRand')))),sub(i('σ'),tx(t('fRand')))),o(','),sub(i('p'),o('≥')),o('='),fr(say(r(sup(i('Q'),o('*')),o('≥'),i('Q'))),R));
   return ''}
 function formulKutu(k){return `<details class="border border-base-300 rounded-box bg-base-200/40" open><summary class="cursor-pointer px-4 py-2 font-semibold flex items-center gap-1">${esc(t('formula'))}</summary>
@@ -66,11 +72,13 @@ function asortPanel(){const a=TA.asort,X=ozAdaylar(['kat','sayi']);if(!X.some(x=
     $('#tCalis2').onclick=()=>testCalistir('asort',async il=>{const p=P(),o=p.ozellikler.find(z=>z.k===TA.asort.x);if(!o)return null;const d=p.dugumler.map(z=>o.tur==='sayi'?sayiOku(z.oz[o.k]):z.oz[o.k]);const v=await asortTesti(agG(),d,o.tur,{perm:TA.asort.perm,ilerleme:il});return v&&{...v,xAd:o.ad}})}}}
 function asortYorum(V){if(V.pUst!=null&&V.pUst<0.05)return t('asortPos',V.xAd,sayi(V.r,3),pMetin(V.pUst));if(V.pAlt!=null&&V.pAlt<0.05)return t('asortNeg',V.xAd,sayi(V.r,3),pMetin(V.pAlt));return t('asortNone',V.xAd,sayi(V.r,3))}
 /* ---------- topluluk yapısının anlamlılığı ---------- */
-function modPanel(){const G=agG(),a=TA.mod,V=agir('t:mod');
-  const sol=`${permSec('tmP',[50,100,200],a.perm)}${calisBtn(false)}<p class="text-xs text-base-content/65">${esc(t('modNote'))}</p>`;
+function modPanel(){const G=agG(),a=TA.mod,V=agir('t:mod'),s=modSecim(G),ozgun=s.yontem==='louvain'&&!s.agirlik;
+  const sol=`${G.yonlu?`<label class="block"><span class="flex items-center gap-1 font-semibold">${esc(t('modCalc'))}${ip('modHesap')}</span><select class="select select-sm w-full mt-1" id="tmY">${[['louvain','modCalcUndir'],['dlouvain','modCalcDir'],['leiden','modCalcLeiden']].map(([k,x])=>`<option value="${k}" ${k===s.yontem?'selected':''}>${esc(t(x))}</option>`).join('')}</select></label>`:''}
+    ${G.agirlikli?`<label class="flex items-center gap-2"><input type="checkbox" class="checkbox checkbox-sm" id="tmA" ${s.agirlik?'checked':''}>${esc(t('modUseWeights'))}${ip('modAgirlik')}</label>`:''}
+    ${permSec('tmP',[50,100,200],a.perm)}${calisBtn(false)}<p class="text-xs text-base-content/65">${esc(t(ozgun?'modNote':'modNoteDir'))}</p>`;
   const sag=V?`<div class="overflow-x-auto"><table class="stablo"><thead><tr><th></th><th class="n">${esc(t('observed'))}</th><th class="n">${esc(t('randMean'))}</th><th class="n">${esc(t('sdShort'))}</th><th class="n">z</th><th class="n">p (≥)</th></tr></thead><tbody><tr><td>${esc(t('modularity'))} Q</td><td class="n font-semibold">${sayi(V.gozlenen,3)}</td><td class="n">${sayi(V.ort,3)}</td><td class="n">${sayi(V.sd,3)}</td><td class="n">${V.z==null?'-':sayi(V.z,2)}</td><td class="n">${pYaz(V.pUst)}</td></tr></tbody></table></div>
-    <p class="text-sm text-base-content/70 mt-2">${esc(t('nullDeg'))}; ${esc(t('permutations'))}: ${sayi(V.R)}</p><p class="text-sm text-base-content/75 max-w-3xl">${esc(modYorum(V))}</p>`:intro('mod');void G;
-  return {sol,sag,bagla:()=>{$('#tmP').onchange=e=>{TA.mod.perm=+e.target.value};$('#tCalis2').onclick=()=>testCalistir('mod',il=>modulerlikTesti(agG(),{...TA.mod,ilerleme:il}))}}}
+    <p class="text-sm text-base-content/70 mt-2">${V.yontem?`<b>${esc(modAd(V))}</b>. `:''}${esc(modNull(V))}. ${esc(t('permutations'))}: ${sayi(V.R)}</p><p class="text-sm text-base-content/75 max-w-3xl">${esc(modYorum(V))}</p>`:intro('mod');
+  return {sol,sag,bagla:()=>{$('#tmP').onchange=e=>{TA.mod.perm=+e.target.value};const y=$('#tmY');if(y)y.onchange=()=>{TA.mod.yontem=y.value;ciz()};const w=$('#tmA');if(w)w.onchange=()=>{TA.mod.agirlik=w.checked;ciz()};$('#tCalis2').onclick=()=>testCalistir('mod',il=>modulerlikTesti(agG(),{perm:TA.mod.perm,...modSecim(),ilerleme:il}))}}}
 function modYorum(V){return t(V.pUst<0.05?'modSig':'modNone',sayi(V.gozlenen,3),sayi(V.ort,3),V.z==null?'-':sayi(V.z,2),pMetin(V.pUst))}
 const intro=k=>`<div class="text-sm text-base-content/70 space-y-3 max-w-2xl">${ga('testGiris',k)||''}</div>`;
 /* ---------- sekme ---------- */
@@ -80,5 +88,5 @@ function cizTest(){const p=P();const k=$('#s-test');if(!p.dugumler.length||!p.il
     <div class="flex flex-wrap gap-1" role="tablist">${TEST_SEC.map(x=>`<button role="tab" class="btn btn-sm ${x===s?'btn-primary':'btn-ghost border-base-300'}" aria-selected="${x===s}" data-tsec="${x}"><span>${esc(t('test_'+x))}</span></button>`).join('')}</div>
     <p class="text-sm text-base-content/75 max-w-3xl -mt-2">${esc(t('testQ_'+s))}</p>
     <section class="grid lg:grid-cols-[22rem_minmax(0,1fr)] gap-8"><div class="space-y-4 text-sm">${P_.sol}<progress class="progress progress-primary w-full ${QAP_CALISIYOR?'':'hidden'}" id="tIl" value="0" max="1"></progress></div>
-      <div class="space-y-6 min-w-0">${formulKutu(s)}${P_.sag}</div></section></div>`;
+      <div class="space-y-6 min-w-0">${formulKutu(s==='mod'&&modSecim().yontem!=='louvain'?'modYonlu':s)}${P_.sag}</div></section></div>`;
   bagla();P_.bagla();$$('[data-tsec]').forEach(b=>b.onclick=()=>{S.testSec=b.dataset.tsec;ciz()})}

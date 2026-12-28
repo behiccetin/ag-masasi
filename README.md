@@ -12,13 +12,13 @@ A free, install-free, browser-based tool for social network analysis. It reads e
 
 **Ağ ölçüleri / Network measures (14):** yoğunluk, ortalama derece, bileşenler, ortalama uzaklık, çap, geçişlilik, ortalama kümelenme, karşılıklılık, derece uyumu, Freeman merkezileşmesi.
 
-**Gruplar ve yapı / Groups and structure:** topluluklar (Louvain, yönlü Louvain/Leicht-Newman, Leiden, Infomap; çözünürlük, çok koşu, kararlılık), NMI, E-I endeksi ve permütasyon testi, kategorik ve sayısal uyum, Borgatti-Everett çekirdek-çevre modeli, kesme noktaları ve köprüler, triad ve diad sayımı, küçük dünya σ, hedefli ve rastgele düğüm kaybında dayanıklılık (R endeksi), eşitsizlik süzgeciyle omurga.
+**Gruplar ve yapı / Groups and structure:** topluluklar (Louvain, yönlü Louvain/Leicht-Newman, Leiden, Infomap; çözünürlük, çok koşu, kararlılık), NMI, E-I endeksi ve permütasyon testi, kategorik ve sayısal uyum, Borgatti-Everett çekirdek-çevre modeli, yönlü ve ağırlıklı ağlar için rastgele yürüyüşe dayalı çekirdek-çevre profili (Della Rossa, Dercole ve Piccardi, 2013), kesme noktaları ve köprüler, triad ve diad sayımı, küçük dünya σ, hedefli ve rastgele düğüm kaybında dayanıklılık (R endeksi), eşitsizlik süzgeciyle omurga.
 
-**Testler / Tests:** QAP korelasyonu, çift yarı kısmi permütasyonlu MRQAP, rastgele ağlarla karşılaştırma (koşullu tek biçimli çizge testi; yoğunluğu ya da derece dizisini koruyan), düğüm düzeyinde permütasyon testi (F ve η², Pearson r), asortativite testi (Newman), modülerliğin anlamlılığı (derece dizisini koruyan rastgele ağlarla). Her testin formülü arayüzde gösterilir.
+**Testler / Tests:** QAP korelasyonu, çift yarı kısmi permütasyonlu MRQAP, rastgele ağlarla karşılaştırma (koşullu tek biçimli çizge testi; yoğunluğu ya da derece dizisini koruyan), düğüm düzeyinde permütasyon testi (F ve η², Pearson r), asortativite testi (Newman), modülerliğin anlamlılığı (derece dizisini koruyan rastgele ağlarla, yönsüz ya da yönlü, ağırlıksız ya da ağırlıklı). Her testin formülü arayüzde gösterilir.
 
 ## Çizim / Drawing
 
-ForceAtlas2 ailesinden LinLog kuvvet yerleşimi (büyük ağlarda Barnes-Hut), çakışmayan etiket yerleşimi, grup alanları, renk körlüğüne uygun palet, siyah-beyaz baskı için şekiller, dergi, sunum, poster ve koyu biçemler, 600 dpi PNG, SVG ve etkileşimli HTML.
+ForceAtlas2 ailesinden LinLog kuvvet yerleşimi (büyük ağlarda Barnes-Hut), çakışmayan etiket yerleşimi, grup alanları, sürüklenerek taşınabilen grup adları, renk körlüğüne uygun palet, siyah-beyaz baskı için şekiller, dergi, sunum, poster ve koyu biçemler, 600 dpi PNG, SVG ve etkileşimli HTML.
 
 ## Ağ üzerinde düzenleme ve kaydetme / Editing on the network and saving
 
@@ -77,7 +77,7 @@ Web sürümü de verileri yalnızca tarayıcınızda tutar. / The web version al
 
 Ağ Masası'nı kullandıysanız lütfen kaynak gösterin. Araçtaki **Atıf** penceresi APA, İSNAD ve BibTeX biçimlerini verir.
 
-Çetin, B., & Filiz, T. (2026). *Ağ Masası (Ag Masasi)* (Sürüm 1.3.2) [Bilgisayar yazılımı]. Zenodo. https://doi.org/10.5281/zenodo.25008127
+Çetin, B., & Filiz, T. (2026). *Ağ Masası (Ag Masasi)* (Sürüm 1.4.0) [Bilgisayar yazılımı]. Zenodo. https://doi.org/10.5281/zenodo.24262475
 
 Bütün sürümler için / For all versions: https://doi.org/10.5281/zenodo.24262475 (en yeni sürümü açar / resolves to the latest). Sürüm / Version 1.0.0: https://doi.org/10.5281/zenodo.24262476; 1.1.0: https://doi.org/10.5281/zenodo.24288366
 

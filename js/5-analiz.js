@@ -5,7 +5,7 @@ function ob(anahtar,fn){if(OB.ver!==S.ver){OB.ver=S.ver;OB.d={}}if(!(anahtar in 
 const agG=()=>ob('G',()=>{const p=P();return p.aktif?agKur(p):null});
 const agOlc=()=>ob('olc',()=>{const G=agG();return G&&G.n?olcumler(G,{yolAgirlik:P().yolAgirlik}):null});
 const agTop=()=>ob('top',()=>{const G=agG();if(!G||!G.m)return null;const o=P().topluluk;return toplulukBul(G,{gamma:o.cozunurluk,tekrar:o.tekrar,yontem:o.yontem})});
-const agCp=()=>ob('cp',()=>{const G=agG();return G?cekirdekCevre(G,{cpYoksay:P().cekirdek.cpYoksay}):null});
+const agCp=()=>ob('cp',()=>{const G=agG();const c=P().cekirdek;return !G?null:c.yontem==='yuruyus'?cekirdekYuruyus(G,{alfa:c.alfa,kapsam:c.kapsam}):cekirdekCevre(G,{cpYoksay:c.cpYoksay})});
 const agEi=k=>ob('ei:'+k,()=>{const G=agG(),p=P();if(!G||!k)return null;return eiEndeksi(G,p.dugumler.map(d=>d.oz[k]??null))});
 const agUyum=k=>ob('uy:'+k,()=>{const G=agG(),p=P();if(!G||!k)return null;const o=p.ozellikler.find(x=>x.k===k);if(!o)return null;const v=p.dugumler.map(d=>o.tur==='sayi'?sayiOku(d.oz[k]):(d.oz[k]??null));
   if(o.tur==='sayi'){const x=[],y=[];G.E.forEach(e=>{const a=v[e.s],b=v[e.t];if(a==null||b==null)return;x.push(a);y.push(b);if(!G.yonlu){x.push(b);y.push(a)}});return {tur:'sayi',r:x.length>2?korelasyon(x,y):null}}
@@ -28,9 +28,11 @@ const olcuAd=k=>tAlt('olcu',k)||k;
 function olcuDeger(k){const R=agOlc();if(!R)return null;return R.D[k]||null}
 
 /* ---------- Renk ve boyut kaynakları ---------- */
+/* çekirdek 'a', çevre 'b'; yürüyüş profilinde hesaba katılmayan düğüm null */
+const cpGrup=C=>C.cekirdek.map(c=>c==null?null:c?'a':'b');
 function renkGrubu(kaynak=P().gorsel.renk){const p=P(),G=agG();if(!G)return null;
   if(kaynak==='topluluk'){const T=agTop();if(!T)return null;return {grup:T.c.map(c=>'c'+c),ad:g=>toplulukAd(+g.slice(1)),baslik:t('colorCommunity')}}
-  if(kaynak==='cekirdek'){const C=agCp();if(!C)return null;return {grup:C.cekirdek.map(c=>c?'a':'b'),ad:g=>g==='a'?t('core'):t('periphery'),baslik:t('colorCorePeriphery')}}
+  if(kaynak==='cekirdek'){const C=agCp();if(!C)return null;return {grup:cpGrup(C),ad:g=>g==='a'?t('core'):t('periphery'),baslik:t('colorCorePeriphery')}}
   if(kaynak==='bilesen'){const R=agOlc();if(!R)return null;return {grup:R.D.bilesen.map(c=>'k'+c),ad:g=>t('componentN',+g.slice(1)+1),baslik:t('colorComponent')}}
   if(kaynak&&kaynak.startsWith('oz:')){const k=kaynak.slice(3),o=p.ozellikler.find(x=>x.k===k);if(!o)return null;
     if(o.tur==='sayi'){/* sayısal özellik: dörde bölünen dilimler */const v=p.dugumler.map(d=>sayiOku(d.oz[k]));const s=v.filter(x=>x!=null).sort((a,b)=>a-b);if(!s.length)return null;const q=[.25,.5,.75].map(f=>s[Math.min(s.length-1,Math.floor(f*s.length))]);
@@ -70,7 +72,16 @@ function agCizimAyar(o={}){const p=P(),g=p.gorsel,G=agG();const RG=renkGrubu();c
   return {G:Gc,deger:boyutDeger(),grup:RG?RG.grup:null,ayar:{stil:g.stil,sb:g.sb,etiket:g.etiket,esik:g.esik,egri:g.egri,gri:g.gri,alan:g.alan&&!!RG&&!RG.sirali&&g.yerlesim!=='harita',gad:g.gad&&!!RG&&!RG.sirali,aciklama:g.aciklama,ok:g.ok,
     renkBaslik:RG?RG.baslik:null,grupAd:RG?RG.ad:null,digerAd:t('other'),boyutBaslik:g.boyut==='esit'?null:boyutAd(),bagBaslik:G.agirlikli?t('legendWeight'):null,sayiYaz:v=>sayi(v,Math.abs(v)<10?2:0),
     harita:GORUNUM.konum&&GORUNUM.konum.harita?GORUNUM.konum.katman:null,bayrak:g.bayrak&&COG.d?bayraklar(G,g.yerlesim==='harita'?g.harita.eslesme:'ad'):null,
-    notlar:[t('legendNodes',sayi(G.n),sayi(Gc.E.length))].concat(om?[t('legendBackbone',sayi(om.length),sayi(G.m))]:[]),ozelRenk:(g.renkler||{})[g.renk]||null,dugumOzel:dugumOzelDizi(G),grupSira:katmanRenkSira(g,G),olcek:g.olcek||1,dugumAralik:g.dugumAralik||null,kenarAralik:g.kenarAralik||null,kenarOzel:kenarOzelDizi(Gc),okBicim:g.okBicim||null,okBoy:g.okBoy||1,okYer:g.okYer||null,okTers:!!g.okTers,bagCizgi:g.bagCizgi||null,bagRenk:g.bagRenk||null,altBilgi:g.imzaAcik?(S.dil==='tr'?'Ağ Masası (Çetin ve Filiz, 2026)':'Ağ Masası (Çetin & Filiz, 2026)'):null,baslik:o.baslik,ipucuBaslik:o.ipucu,...o}}}
+    notlar:[t('legendNodes',sayi(G.n),sayi(Gc.E.length))].concat(om?[t('legendBackbone',sayi(om.length),sayi(G.m))]:[]),ozelRenk:(g.renkler||{})[g.renk]||null,grupKonum:grupKonumlari(g.renk),dugumOzel:dugumOzelDizi(G),grupSira:katmanRenkSira(g,G),olcek:g.olcek||1,dugumAralik:g.dugumAralik||null,kenarAralik:g.kenarAralik||null,kenarOzel:kenarOzelDizi(Gc),okBicim:g.okBicim||null,okBoy:g.okBoy||1,okYer:g.okYer||null,okTers:!!g.okTers,bagCizgi:g.bagCizgi||null,bagRenk:g.bagRenk||null,altBilgi:g.imzaAcik?(S.dil==='tr'?'Ağ Masası (Çetin ve Filiz, 2026)':'Ağ Masası (Çetin & Filiz, 2026)'):null,baslik:o.baslik,ipucuBaslik:o.ipucu,...o}}}
+
+/* ---------- Elle taşınan grup adları ----------
+   gorsel.grupKonum = {renk kaynağı: [{g, x, y, uye}]}; x ve y, adın grubun merkezine (üst kenarına) göre kaymasıdır, düğümler taşınınca ad da gelir.
+   Topluluk numaraları yeniden bölmede değişebildiği için topluluklar üyeleriyle (Jaccard ≥ 0,5) eşleştirilir. */
+function grupKonumlari(kaynak=P().gorsel.renk){const L=(P().gorsel.grupKonum||{})[kaynak];if(!L||!L.length)return null;const m=new Map();
+  if(kaynak!=='topluluk'){L.forEach(x=>m.set(x.g,[x.x,x.y]));return m}
+  const T=agTop();if(!T)return null;for(let c=0;c<T.k;c++){const U=toplulukUyeleri(c);let en=null,es=0;for(const x of L){const j=jaccard(U,x.uye||[]);if(j>es){es=j;en=x}}if(es>=.5)m.set('c'+c,[en.x,en.y])}return m.size?m:null}
+function grupKonumKoy(grup,x,y){const g=P().gorsel,k=g.renk;const K=g.grupKonum=g.grupKonum||{};const e={g:grup,x:+x.toFixed(1),y:+y.toFixed(1)};let L=K[k]||[];
+  if(k==='topluluk'){e.uye=toplulukUyeleri(+grup.slice(1));L=L.filter(z=>jaccard(e.uye,z.uye||[])<.5)}else L=L.filter(z=>z.g!==grup);L.push(e);K[k]=L}
 
 /* ---------- Topluluk adları: üyelere bağlı tutulur ----------
    p.topluluk.adlar = [{ad, uye:[düğüm kimlikleri]}]. Yeni bölmede üyeleri Jaccard ≥ 0,5 örtüşen topluluk aynı adı alır. */

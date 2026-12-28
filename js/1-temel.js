@@ -1,7 +1,7 @@
 /* Ağ Masası · Öğr. Gör. Dr. Behiç ÇETİN, Dr. Taner FİLİZ · MIT Lisansı */
 
 /* ====================== DURUM ====================== */
-const SURUM='1.3.2';
+const SURUM='1.4.0';
 const KAYIT='agMasasi.v1';
 const S={P:null,dil:'tr',sekme:'giris',kilit:false,kaydedildi:false,sonuc:null,ver:0};
 const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)];
@@ -40,7 +40,7 @@ addEventListener('scroll',()=>ipAcik&&ipKapat(),true);
    Özellikler düğüm başına {anahtar: değer} olarak tutulur; tür 'kat' (kategorik) ya da 'sayi'. */
 const GORSEL_VARSAYILAN={stil:'dergi',sb:false,boyut:'arasindalik',renk:'topluluk',etiket:14,esik:0,egri:true,gri:true,alan:true,gad:true,aciklama:true,yerlesim:'kuvvet',tohum:1,konum:null,ok:true,bayrak:false,imzaAcik:true,renkler:{},harita:{tur:'dunya',kita:'Europe',ulke:'TUR',eslesme:'ad',enlem:'',boylam:'',geo:null,geoAlan:''}};
 function bosProje(){return {tur:'ag-masasi',v:1,ad:t('untitled'),yonlu:false,agirlikli:true,yolAgirlik:false,dugumler:[],ozellikler:[],iliskiler:[],aktif:null,
-  gorsel:{...GORSEL_VARSAYILAN,harita:{...GORSEL_VARSAYILAN.harita}},topluluk:{cozunurluk:1,tekrar:30,adlar:[],yontem:'louvain'},cekirdek:{cpYoksay:true},ei:{oz:null},qap:{bagimli:null,bagimsiz:[],perm:1000},omurga:{acik:false,alfa:0.05},
+  gorsel:{...GORSEL_VARSAYILAN,harita:{...GORSEL_VARSAYILAN.harita}},topluluk:{cozunurluk:1,tekrar:30,adlar:[],yontem:'louvain'},cekirdek:{cpYoksay:true,yontem:'kesikli',alfa:0.5,kapsam:'hepsi'},ei:{oz:null},qap:{bagimli:null,bagimsiz:[],perm:1000},omurga:{acik:false,alfa:0.05},
   ondalik:3,not:'',gunluk:[],olusturma:new Date().toISOString(),rev:0}}
 const P=()=>S.P;
 function projeDuzelt(p){const b=bosProje();p.v=1;p.ad=p.ad||b.ad;p.yonlu=!!p.yonlu;p.agirlikli=p.agirlikli!==false;p.yolAgirlik=!!p.yolAgirlik;
@@ -55,9 +55,11 @@ function projeDuzelt(p){const b=bosProje();p.v=1;p.ad=p.ad||b.ad;p.yonlu=!!p.yon
   {const g=p.gorsel;if(!['acik','dar'].includes(g.okBicim))delete g.okBicim;if(![.6,1.6,2.2].includes(g.okBoy))delete g.okBoy;if(g.okYer!=='orta')delete g.okYer;if(g.okTers!==true)delete g.okTers;if(!['kesik','nokta'].includes(g.bagCizgi))delete g.bagCizgi;if(!/^#[0-9a-f]{6}$/i.test(g.bagRenk||''))delete g.bagRenk}
   for(const [k,en,ust] of [['dugumAralik',1,200],['kenarAralik',.2,40]]){const a=p.gorsel[k];if(!(Array.isArray(a)&&a.length===2&&a.every(x=>typeof x==='number'&&isFinite(x)&&x>=en&&x<=ust)&&a[0]<=a[1]))delete p.gorsel[k]}
   if(p.gorsel.kenar&&typeof p.gorsel.kenar==='object'){const rel=new Set(p.iliskiler.map(r=>r.id)),K={};for(const [ka,x] of Object.entries(p.gorsel.kenar)){const [r,c]=ka.split('|');const u=(c||'').split(/[>~]/);if(!rel.has(r)||u.length!==2||!ids.has(u[0])||!ids.has(u[1])||!x||typeof x!=='object')continue;const y={};if(/^#[0-9a-f]{6}$/i.test(x.renk||''))y.renk=x.renk;if(typeof x.kalinlik==='number'&&x.kalinlik>=.2&&x.kalinlik<=40)y.kalinlik=x.kalinlik;if(x.cizgi==='kesik'||x.cizgi==='nokta')y.cizgi=x.cizgi;if(Object.keys(y).length)K[ka]=y}if(Object.keys(K).length)p.gorsel.kenar=K;else delete p.gorsel.kenar}else delete p.gorsel.kenar;
+  {const K=p.gorsel.grupKonum,Y={};if(K&&typeof K==='object')for(const [k,L] of Object.entries(K)){if(!Array.isArray(L))continue;const T=L.filter(x=>x&&typeof x.g==='string'&&[x.x,x.y].every(v=>typeof v==='number'&&isFinite(v)&&Math.abs(v)<5000)).map(x=>({g:x.g,x:x.x,y:x.y,...(Array.isArray(x.uye)?{uye:x.uye.map(String)}:{})}));if(T.length)Y[k]=T}if(Object.keys(Y).length)p.gorsel.grupKonum=Y;else delete p.gorsel.grupKonum}
   if(p.gorsel.katman&&typeof p.gorsel.katman==='object'){const k=p.gorsel.katman;p.gorsel.katman={oz:typeof k.oz==='string'?k.oz:'',sira:Array.isArray(k.sira)?k.sira.filter(x=>typeof x==='string'&&x.trim()).map(x=>x.trim()):[],yon:k.yon==='dikey'?'dikey':'yatay'}}else delete p.gorsel.katman;
   if(p.gorsel.dugum&&typeof p.gorsel.dugum==='object'){const D={};for(const [id,x] of Object.entries(p.gorsel.dugum))if(ids.has(id)&&x&&typeof x==='object'){const y={};if(/^#[0-9a-f]{6}$/i.test(x.renk||''))y.renk=x.renk;if(typeof x.boyut==='number'&&x.boyut>=0.25&&x.boyut<=4&&x.boyut!==1)y.boyut=x.boyut;if(x.etiket==='goster'||x.etiket==='gizle')y.etiket=x.etiket;if(Object.keys(y).length)D[id]=y}if(Object.keys(D).length)p.gorsel.dugum=D;else delete p.gorsel.dugum}else delete p.gorsel.dugum;
   for(const k of ['topluluk','cekirdek','ei','qap','omurga'])p[k]=Object.assign({},b[k],p[k]||{});
+  {const c=p.cekirdek;if(c.yontem!=='yuruyus')c.yontem='kesikli';if(!(typeof c.alfa==='number'&&c.alfa>=0&&c.alfa<1))c.alfa=.5;if(c.kapsam!=='guclu')c.kapsam='hepsi'}
   p.qap.bagimsiz=Array.isArray(p.qap.bagimsiz)?p.qap.bagimsiz:[];p.topluluk.adlar=(Array.isArray(p.topluluk.adlar)?p.topluluk.adlar:[]).filter(x=>x&&typeof x.ad==='string'&&Array.isArray(x.uye));
   p.ondalik=Math.min(6,Math.max(2,+p.ondalik||3));p.gunluk=Array.isArray(p.gunluk)?p.gunluk:[];p.rev=p.rev||0;return p}
 function gunlukEkle(m){P().gunluk.push({t:new Date().toISOString(),m})}
