@@ -59,5 +59,12 @@ with sync_playwright() as p:
   ev("P().gorsel.renk='topluluk';P().gorsel.grupAd=true;P().gorsel.yerlesim='harita';P().gorsel.konum=null;S.ver++;GORUNUM.konum=null;sekmeAc('ag')");bekle(1000);k('Haritada sıkışık adlar çakışmıyor',ev("(()=>{const B=[...document.querySelectorAll('#tuval .ga')].map(e=>e.getBBox());return B.length>2&&B.every((a,i)=>B.every((b,j)=>i>=j||a.x+a.width<=b.x||b.x+b.width<=a.x||a.y+a.height*.8<=b.y||b.y+b.height*.8<=a.y))})()"));pg.screenshot(path=str(G/'46-harita.png'));ev("sekmeAc('test')");pg.select_option('#dilSec','en');bekle(600);ev("sekmeAc('yapi')");bekle(600);pg.click('#temaBtn');bekle(600);cek('44-en-koyu.png')
   e=ev("$('#s-yapi').textContent");k('İngilizce',all(x in e for x in ['Core-periphery profile','Coreness','Threshold']) and 'undefined' not in e)
   ev("YARDIM.konu='cekirdekYuruyusY';sekmeAc('yardim')");bekle(600);k('Yardım konusu',ev("$('#s-yardim').textContent.includes('Directed and weighted core-periphery')"));pg.screenshot(path=str(G/'45-yardim.png'))
+  # --- p değerleri: eski sürümle kaydedilmiş sonuçlar yeni kurala çevrilir
+  ev('''(()=>{S.P=ornekGemi();S.ver++;const j=JSON.parse(JSON.stringify(oturumVerisi()));j.surum='1.4.1';j.sonuclar={'t:mod':{gozlenen:.5,ort:.3,sd:.01,z:20,pUst:0,pAlt:1,R:100,perm:100,yontem:'leiden',agirlik:true,gamma:1,yon:true},
+    't:cug':{model:'um',perm:500,n:9,m:9,satir:[{k:'gecislilik',gozlenen:1,ort:.5,sd:.1,z:5,pUst:0.004,pAlt:1,R:500}]},qap:{bagimli:'a',adlar:['b'],perm:1000,tek:[{ad:'b',r:{r:.5,pUst:0,pAlt:1,p:0,perm:1000,hucre:90}}],mr:{b:[1,2],beta:[.4],p:agmKodla(Float64Array.from([0])),R2:.2,N:90,perm:1000}}};window._e=JSON.stringify(j);j.surum=SURUM;window._y=JSON.stringify(j)})()''')
+  oku="[agir('t:mod').pUst,agir('t:mod').pAlt,agir('t:cug').satir[0].pUst,agir('qap').tek[0].r.p,agir('qap').mr.p[0]]"
+  ev("oturumYukle(_e)");v=ev(oku);k('Eski sonuçlar çevrildi',all(abs(x-y)<1e-12 for x,y in zip(v,[1/101,1,3/501,1/1001,1/1001])),v)
+  m=ev("yontemMetni().par.join(' ')");k('Yöntem metninde p kuralı ve değer','(b + 1) / (R + 1)' in m and '0.010' in m or '0,010' in m);k('Kaynakçada Phipson ve Smyth',ev("kaynakcaListesi(yontemMetni().kay).some(x=>x.includes('Phipson'))"))
+  ev("oturumYukle(_y)");v=ev(oku);k('Yeni sürümün sonuçları değişmiyor',v==[0,1,0.004,0,0],v)
   k('Hata yok',not err,err[:5]);b.close()
 print(sum(ok),'/',len(ok))

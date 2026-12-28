@@ -17,20 +17,21 @@ const M={i:v=>`<mi>${v}</mi>`,n:v=>`<mn>${v}</mn>`,o:v=>`<mo>${v}</mo>`,tx:v=>`<
   par:a=>`<mrow><mo>(</mo>${a}<mo>)</mo></mrow>`,kos:a=>`<mrow><mo>[</mo>${a}<mo>]</mo></mrow>`,say:a=>`<mrow><mo>#</mo><mo>{</mo>${a}<mo>}</mo></mrow>`};
 const mat=(...a)=>`<math display="block">${M.r(...a)}</math>`;
 function formul(k){const {i,n,o,tx,r,fr,sub,sup,kok,top,bar,par,kos,say}=M;const ij=r(i('i'),i('j'));const R=i('R');
-  const pdef=(s)=>r(sub(i('p'),o('≥')),o('='),fr(r(say(r(s,i('*'),o('≥'),s))),R));
+  const arti=x=>r(x,o('+'),n(1)),R1=r(R,o('+'),n(1));
+  const pdef=(s)=>r(sub(i('p'),o('≥')),o('='),fr(arti(say(r(s,i('*'),o('≥'),s))),R1));
   if(k==='qap')return mat(i('r'),o('='),fr(r(top(ij),par(r(sub(i('x'),ij),o('−'),bar(i('x')))),par(r(sub(i('y'),ij),o('−'),bar(i('y'))))),kok(r(top(ij),sup(par(r(sub(i('x'),ij),o('−'),bar(i('x')))),n(2)),top(ij),sup(par(r(sub(i('y'),ij),o('−'),bar(i('y')))),n(2))))))
-    +mat(sub(i('y'),ij),o('→'),sub(i('y'),r(i('π'),par(i('i')),i('π'),par(i('j')))),o(','),i('p'),o('='),fr(say(r(o('|'),sup(i('r'),i('π')),o('|'),o('≥'),o('|'),i('r'),o('|'))),R))
+    +mat(sub(i('y'),ij),o('→'),sub(i('y'),r(i('π'),par(i('i')),i('π'),par(i('j')))),o(','),i('p'),o('='),fr(arti(say(r(o('|'),sup(i('r'),i('π')),o('|'),o('≥'),o('|'),i('r'),o('|')))),R1))
     +mat(sub(i('y'),ij),o('='),sub(i('b'),n(0)),o('+'),top(i('k')),sub(i('b'),i('k')),sub(i('x'),r(i('k'),i('i'),i('j'))),o('+'),sub(i('e'),ij),o(','),sub(i('β'),i('k')),o('='),sub(i('b'),i('k')),fr(sub(i('s'),sub(i('x'),i('k'))),sub(i('s'),i('y'))));
-  if(k==='cug')return mat(sub(i('p'),o('≥')),o('='),fr(say(r(i('s'),par(sup(i('G'),o('*'))),o('≥'),i('s'),par(i('G')))),R),o(','),i('z'),o('='),fr(r(i('s'),par(i('G')),o('−'),bar(i('s'))),sub(i('σ'),i('s'))))
+  if(k==='cug')return mat(sub(i('p'),o('≥')),o('='),fr(arti(say(r(i('s'),par(sup(i('G'),o('*'))),o('≥'),i('s'),par(i('G'))))),R1),o(','),i('z'),o('='),fr(r(i('s'),par(i('G')),o('−'),bar(i('s'))),sub(i('σ'),i('s'))))
     +mat(i('T'),o('='),fr(r(n(3),o('×'),tx(t('fTriangles'))),tx(t('fTriples'))),o(','),sub(i('C'),i('D')),o('='),fr(r(top(i('i')),par(r(sub(i('d'),i('max')),o('−'),sub(i('d'),i('i'))))),r(par(r(i('n'),o('−'),n(1))),par(r(i('n'),o('−'),n(2))))));
   if(k==='dugum')return mat(i('F'),o('='),fr(r(sub(i('SS'),i('B')),o('/'),par(r(i('k'),o('−'),n(1)))),r(sub(i('SS'),i('W')),o('/'),par(r(i('N'),o('−'),i('k'))))),o(','),sup(i('η'),n(2)),o('='),fr(sub(i('SS'),i('B')),sub(i('SS'),i('T'))))
-    +mat(sub(i('SS'),i('B')),o('='),top(i('g')),sub(i('n'),i('g')),sup(par(r(sub(bar(i('y')),i('g')),o('−'),bar(i('y')))),n(2)),o(','),i('p'),o('='),fr(say(r(sup(i('F'),i('π')),o('≥'),i('F'))),R));
+    +mat(sub(i('SS'),i('B')),o('='),top(i('g')),sub(i('n'),i('g')),sup(par(r(sub(bar(i('y')),i('g')),o('−'),bar(i('y')))),n(2)),o(','),i('p'),o('='),fr(arti(say(r(sup(i('F'),i('π')),o('≥'),i('F')))),R1));
   if(k==='asort')return mat(i('r'),o('='),fr(r(top(i('i')),sub(i('e'),r(i('i'),i('i'))),o('−'),top(i('i')),sub(i('a'),i('i')),sub(i('b'),i('i'))),r(n(1),o('−'),top(i('i')),sub(i('a'),i('i')),sub(i('b'),i('i')))))
     +mat(sub(i('a'),i('i')),o('='),top(i('j')),sub(i('e'),ij),o(','),sub(i('b'),i('j')),o('='),top(i('i')),sub(i('e'),ij));
   if(k==='mod')return mat(i('Q'),o('='),fr(n(1),r(n(2),i('m'))),top(ij),kos(r(sub(i('A'),ij),o('−'),fr(r(sub(i('k'),i('i')),sub(i('k'),i('j'))),r(n(2),i('m'))))),i('δ'),par(r(sub(i('c'),i('i')),o(','),sub(i('c'),i('j')))))
-    +mat(i('z'),o('='),fr(r(i('Q'),o('−'),sub(bar(i('Q')),tx(t('fRand')))),sub(i('σ'),tx(t('fRand')))),o(','),sub(i('p'),o('≥')),o('='),fr(say(r(sup(i('Q'),o('*')),o('≥'),i('Q'))),R));
+    +mat(i('z'),o('='),fr(r(i('Q'),o('−'),sub(bar(i('Q')),tx(t('fRand')))),sub(i('σ'),tx(t('fRand')))),o(','),sub(i('p'),o('≥')),o('='),fr(arti(say(r(sup(i('Q'),o('*')),o('≥'),i('Q')))),R1));
   if(k==='modYonlu')return mat(i('Q'),o('='),fr(n(1),i('m')),top(ij),kos(r(sub(i('A'),ij),o('−'),fr(r(M.ss(i('k'),i('i'),tx(t('fOut'))),M.ss(i('k'),i('j'),tx(t('fIn')))),i('m')))),i('δ'),par(r(sub(i('c'),i('i')),o(','),sub(i('c'),i('j')))))
-    +mat(i('z'),o('='),fr(r(i('Q'),o('−'),sub(bar(i('Q')),tx(t('fRand')))),sub(i('σ'),tx(t('fRand')))),o(','),sub(i('p'),o('≥')),o('='),fr(say(r(sup(i('Q'),o('*')),o('≥'),i('Q'))),R));
+    +mat(i('z'),o('='),fr(r(i('Q'),o('−'),sub(bar(i('Q')),tx(t('fRand')))),sub(i('σ'),tx(t('fRand')))),o(','),sub(i('p'),o('≥')),o('='),fr(arti(say(r(sup(i('Q'),o('*')),o('≥'),i('Q')))),R1));
   return ''}
 function formulKutu(k){return `<details class="border border-base-300 rounded-box bg-base-200/40" open><summary class="cursor-pointer px-4 py-2 font-semibold flex items-center gap-1">${esc(t('formula'))}</summary>
   <div class="px-4 pb-4 overflow-x-auto formul">${formul(k)}<div class="text-sm text-base-content/75 mt-3 space-y-1 max-w-3xl">${ga('formul',k)||''}</div></div></details>`}

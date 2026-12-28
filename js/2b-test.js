@@ -18,7 +18,7 @@ function rastgeleDerece(n,ciftler,yonlu,r,tur=10){const E=ciftler.map(c=>c.slice
 function dereceMerkezilesmesi(G){const n=G.n;if(n<3)return null;const d=G.U.map(L=>L.length),mx=Math.max(...d);return topla(d.map(x=>mx-x))/((n-1)*(n-2))}
 const CUG_OLCU=[{k:'gecislilik',f:G=>kumelenme(G).gecislilik},{k:'ortKumelenme',f:G=>kumelenme(G).ortalama},{k:'karsiliklilik',f:G=>karsiliklilik(G),yonlu:1},{k:'merkDerece',f:dereceMerkezilesmesi,dereceSabit:1},{k:'dereceUyumu',f:G=>dereceUyumu(G)}];
 function dagilimOzet(gz,L){const v=L.filter(x=>x!=null&&isFinite(x));if(!v.length||gz==null)return null;const m=ortala(v),sd=Math.sqrt(ortala(v.map(x=>(x-m)**2)));const e=1e-12;
-  return {gozlenen:gz,ort:m,sd,z:sd>0?(gz-m)/sd:null,pUst:v.filter(x=>x>=gz-e).length/v.length,pAlt:v.filter(x=>x<=gz+e).length/v.length,R:v.length}}
+  return {gozlenen:gz,ort:m,sd,z:sd>0?(gz-m)/sd:null,pUst:pPerm(v.filter(x=>x>=gz-e).length,v.length),pAlt:pPerm(v.filter(x=>x<=gz+e).length,v.length),R:v.length}}
 async function cugTesti(G,o={}){const R=o.perm??500,r=prng(o.tohum??31),model=o.model||'um';const C=ikiliCift(G),H=gYap(G.n,C,G.yonlu);
   const olc=CUG_OLCU.filter(x=>(!x.yonlu||G.yonlu)&&!(model==='derece'&&x.dereceSabit));const gz=olc.map(x=>x.f(H));const dag=olc.map(()=>[]);
   for(let k=0;k<R;k++){const Z=model==='derece'?rastgeleDerece(G.n,C,G.yonlu,r):rastgeleUm(G.n,C.length,G.yonlu,r);olc.forEach((x,i)=>dag[i].push(x.f(Z)));if(o.ilerleme&&k%20===19){o.ilerleme((k+1)/R);await bekle()}}
@@ -28,13 +28,13 @@ async function dugumTesti(y,x,tur,o={}){const R=o.perm??2000,r=prng(o.tohum??37)
   const Y=ix.map(i=>y[i]);let X=ix.map(i=>x[i]);const N=Y.length;
   if(tur==='sayi'){X=X.map(Number);const r0=korelasyon(Float64Array.from(Y),Float64Array.from(X));if(r0==null)return null;let ust=0,alt=0,mut=0;const xp=X.slice();
     for(let k=0;k<R;k++){for(let i=N-1;i>0;i--){const j=Math.floor(r()*(i+1));[xp[i],xp[j]]=[xp[j],xp[i]]}const v=korelasyon(Float64Array.from(Y),Float64Array.from(xp));if(v==null)continue;if(v>=r0-1e-12)ust++;if(v<=r0+1e-12)alt++;if(Math.abs(v)>=Math.abs(r0)-1e-12)mut++;if(o.ilerleme&&k%200===199){o.ilerleme((k+1)/R);await bekle()}}
-    return {tur,r:r0,r2:r0*r0,pUst:ust/R,pAlt:alt/R,p:mut/R,N,perm:R}}
+    return {tur,r:r0,r2:r0*r0,pUst:pPerm(ust,R),pAlt:pPerm(alt,R),p:pPerm(mut,R),N,perm:R}}
   const gr=[...new Set(X.map(String))];if(gr.length<2||gr.length>=N)return null;const gi=X.map(v=>gr.indexOf(String(v)));const my=ortala(Y),sst=topla(Y.map(v=>(v-my)**2));const k=gr.length;
   const F=g=>{const s=new Float64Array(k),c=new Float64Array(k);g.forEach((a,i)=>{s[a]+=Y[i];c[a]++});let ssb=0;for(let a=0;a<k;a++)if(c[a])ssb+=c[a]*(s[a]/c[a]-my)**2;const ssw=sst-ssb;return {F:ssw>0?(ssb/(k-1))/(ssw/(N-k)):Infinity,eta2:sst>0?ssb/sst:0}};
   const f0=F(gi);let say=0;const gp=gi.slice();
   for(let q=0;q<R;q++){for(let i=N-1;i>0;i--){const j=Math.floor(r()*(i+1));[gp[i],gp[j]]=[gp[j],gp[i]]}if(F(gp).F>=f0.F-1e-12)say++;if(o.ilerleme&&q%200===199){o.ilerleme((q+1)/R);await bekle()}}
   const grup=gr.map((g,a)=>{const v=Y.filter((_,i)=>gi[i]===a);const m=ortala(v);return {g,n:v.length,ort:m,sd:v.length>1?Math.sqrt(topla(v.map(z=>(z-m)**2))/(v.length-1)):null}}).sort((a,b)=>b.ort-a.ort);
-  return {tur,F:f0.F,eta2:f0.eta2,df1:k-1,df2:N-k,p:say/R,N,perm:R,grup}}
+  return {tur,F:f0.F,eta2:f0.eta2,df1:k-1,df2:N-k,p:pPerm(say,R),N,perm:R,grup}}
 /* asortativite (Newman, 2003): kategorik için e_ij karışım matrisi, sayısal için bağ uçları arasında Pearson r */
 async function asortTesti(G,deger,tur,o={}){const R=o.perm??2000,r=prng(o.tohum??41);const gec=deger.map(v=>v!=null&&v!==''&&(tur!=='sayi'||isFinite(+v)));
   const uc=[];for(const e of G.E)if(gec[e.s]&&gec[e.t]){uc.push([e.s,e.t]);if(!G.yonlu)uc.push([e.t,e.s])}if(uc.length<4)return null;
@@ -43,7 +43,7 @@ async function asortTesti(G,deger,tur,o={}){const R=o.perm??2000,r=prng(o.tohum?
       for(let i=0;i<k;i++)for(let j=0;j<k;j++){const x=e[i*k+j]/M;if(i===j)tr+=x;A[i]+=x;B[j]+=x}for(let i=0;i<k;i++)ab+=A[i]*B[i];return ab<1?(tr-ab)/(1-ab):null};hesap.v=kod}
   const d0=hesap.v,r0=hesap(d0);if(r0==null)return null;const ix=d0.map((_,i)=>i).filter(i=>gec[i]);const d2=d0.slice();let ust=0,alt=0,top=0,say=0;
   for(let q=0;q<R;q++){const v=ix.map(i=>d0[i]);for(let i=v.length-1;i>0;i--){const j=Math.floor(r()*(i+1));[v[i],v[j]]=[v[j],v[i]]}ix.forEach((i,z)=>d2[i]=v[z]);const s=hesap(d2);if(s==null)continue;say++;top+=s;if(s>=r0-1e-12)ust++;if(s<=r0+1e-12)alt++;if(o.ilerleme&&q%200===199){o.ilerleme((q+1)/R);await bekle()}}
-  return {tur,r:r0,beklenen:say?top/say:null,pUst:say?ust/say:null,pAlt:say?alt/say:null,bag:G.yonlu?uc.length:uc.length/2,perm:R}}
+  return {tur,r:r0,beklenen:say?top/say:null,pUst:say?pPerm(ust,say):null,pAlt:say?pPerm(alt,say):null,bag:G.yonlu?uc.length:uc.length/2,perm:R}}
 /* modülerliğin anlamlılığı: aynı derece dizisine sahip rastgele ağlarda bulunan en yüksek modülerlikle karşılaştırma */
 /* o.yontem: 'louvain' (yönsüz), 'dlouvain' (yalnız yönlü ağda) ya da 'leiden' (yönlü ağda yönlü modülerlik); o.agirlik: bağ ağırlıkları kullanılsın mı;
    o.gamma: çözünürlük. Gözlenen ağ ile rastgele ağlar aynı sayıda koşuyla aranır; 1.4.1 öncesinde yönsüz hesap gözlenen ağda 10, rastgele ağlarda 3 koşu yapıyordu

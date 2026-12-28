@@ -18,6 +18,11 @@ function oturumVerisi(){const G=agG(),i=GORUNUM.secili;const son={};for(const [k
 function oturumKaydet(){let m;try{m=JSON.stringify(oturumVerisi())}catch(e){console.error(e);m=JSON.stringify({tur:'ag-masasi-oturum',bicim:AGM_BICIM,surum:SURUM,kayit:new Date().toISOString(),proje:P(),arayuz:{sekme:S.sekme}})}
   indir(dosyaAd(P().ad)+AGM_UZANTI,new Blob([m],{type:'application/octet-stream'}));tost(t('sessionSaved',dosyaAd(P().ad)+AGM_UZANTI))}
 const ata=(hedef,kaynak)=>{if(kaynak&&typeof kaynak==='object')for(const k of Object.keys(hedef))if(k in kaynak&&(hedef[k]==null||kaynak[k]==null?typeof kaynak[k]!=='object'||kaynak[k]===null:typeof kaynak[k]===typeof hedef[k]))hedef[k]=kaynak[k]};
+/* 1.4.2 öncesinde kaydedilen sonuçlarda p = b / R idi; yeniden hesaplamadan (b + 1) / (R + 1) biçimine çevrilir */
+const eskiSurum=v=>{const a=String(v||'0').split('.').map(Number),h=[1,4,2];for(let i=0;i<3;i++)if((a[i]||0)!==h[i])return (a[i]||0)<h[i];return false};
+function eskiPCevir(v){if(Array.isArray(v)){v.forEach(eskiPCevir);return v}if(!v||typeof v!=='object'||ArrayBuffer.isView(v))return v;const R=v.R??v.perm,c=p=>typeof p==='number'&&p>=0&&p<=1?pPerm(Math.round(p*R),R):p;
+  if(typeof R==='number'&&R>0){for(const k of ['pUst','pAlt'])if(k in v)v[k]=c(v[k]);if(Array.isArray(v.p)||ArrayBuffer.isView(v.p))v.p=Array.from(v.p,c);else if('p' in v)v.p=c(v.p)}
+  for(const x of Object.values(v))if(x&&typeof x==='object'&&x!==v.p)eskiPCevir(x);return v}
 /* metin: dosyanın içeriği. Başarılıysa true döner. */
 function oturumYukle(metin){let j;try{j=JSON.parse(metin)}catch(e){return false}if(!j||typeof j!=='object')return false;
   if(j.tur==='ag-masasi'){/* eski proje dosyası: yalnız veri */once();S.P=projeDuzelt(j);S.ver++;GORUNUM.konum=null;GORUNUM.secili=null;kaydet();sekmeAc(P().dugumler.length?'ag':'veri');return true}
@@ -29,7 +34,7 @@ function oturumYukle(metin){let j;try{j=JSON.parse(metin)}catch(e){return false}
   GORUNUM.arama=typeof a.arama==='string'?a.arama:'';
   ata(DUGUM_PANEL,a.dugumPanel);ata(OLCU_GORUNUM,a.olcu);ata(GRUP_GORUNUM,a.grup);ata(YARDIM,a.yardim);ata(VERI,a.veri);
   if(a.test&&typeof a.test==='object')for(const k of Object.keys(TA))ata(TA[k],a.test[k]);
-  for(const k of Object.keys(AGIR))delete AGIR[k];if(j.sonuclar&&typeof j.sonuclar==='object')for(const [k,v] of Object.entries(j.sonuclar)){try{AGIR[k]={ver:S.ver,v:agmCoz(v)}}catch(e){}}
+  for(const k of Object.keys(AGIR))delete AGIR[k];if(j.sonuclar&&typeof j.sonuclar==='object')for(const [k,v] of Object.entries(j.sonuclar)){try{const x=agmCoz(v);AGIR[k]={ver:S.ver,v:eskiSurum(j.surum)&&(k==='qap'||k.startsWith('t:'))?eskiPCevir(x):x}}catch(e){}}
   const G=agG();if(a.secili!=null&&G){const i=G.ids.indexOf(String(a.secili));if(i>=0)GORUNUM.secili=i}
   kaydet();gecmisDugme();
   const sk=['giris','veri','ag','olcu','grup','yapi','test','rapor','yardim'].includes(a.sekme)?a.sekme:(P().dugumler.length?'ag':'veri');sekmeAc(sk);return true}

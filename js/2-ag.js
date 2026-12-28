@@ -153,12 +153,15 @@ function cekirdekCevre(G,o={}){const n=G.n,S=G.Um,yok=o.cpYoksay!==false,r=prng(
   const Ncc=nc*(nc-1)/2,Ncp=nc*(n-nc),Npp=(n-nc)*(n-nc-1)/2;return {cekirdek:c,uyum:en.f,nc,yogunluk:{cc:Ncc?cc/Ncc:null,cp:Ncp?cp/Ncp:null,pp:Npp?pp/Npp:null},cpYoksay:yok}}
 
 /* ====================== E-I ENDEKSİ (Krackhardt ve Stern, 1988) ve permütasyon testi ====================== */
+/* Permütasyon ve benzetim testlerinde p: gözlenen değer de olası düzenlerden biri sayılır, (b + 1) / (R + 1).
+   b / R sıfır çıkabildiği için p değerini olduğundan küçük gösterir (Phipson ve Smyth, 2010). 1.4.2'den beri bütün testlerde kullanılır. */
+const pPerm=(b,R)=>(b+1)/(R+1);
 function eiEndeksi(G,deger,o={}){const n=G.n,R=o.perm??2000,r=prng(o.tohum??13);const gecerli=deger.map(v=>v!=null&&v!=='');const kenar=G.E.filter(e=>gecerli[e.s]&&gecerli[e.t]);if(!kenar.length)return null;
   const hesap=d=>{let E=0,I=0;for(const e of kenar)d[e.s]===d[e.t]?I++:E++;return (E-I)/(E+I)};const ei=hesap(deger);
   const gruplar=[...new Set(deger.filter((v,i)=>gecerli[i]))];const grupEI=gruplar.map(g=>{let E=0,I=0;for(const e of kenar){const a=deger[e.s]===g,b=deger[e.t]===g;if(a&&b)I++;else if(a||b)E++}return {g,E,I,ei:E+I?(E-I)/(E+I):null}});
   const ix=deger.map((v,i)=>i).filter(i=>gecerli[i]);const d2=deger.slice();let kucuk=0,buyuk=0,top=0;const dag=[];
   for(let k=0;k<R;k++){const vals=ix.map(i=>deger[i]);for(let i=vals.length-1;i>0;i--){const j=Math.floor(r()*(i+1));[vals[i],vals[j]]=[vals[j],vals[i]]}ix.forEach((i,z)=>d2[i]=vals[z]);const v=hesap(d2);dag.push(v);top+=v;if(v<=ei+1e-12)kucuk++;if(v>=ei-1e-12)buyuk++}
-  return {ei,beklenen:top/R,pKucuk:kucuk/R,pBuyuk:buyuk/R,grupEI,E:kenar.filter(e=>deger[e.s]!==deger[e.t]).length,I:kenar.filter(e=>deger[e.s]===deger[e.t]).length,perm:R}}
+  return {ei,beklenen:top/R,pKucuk:pPerm(kucuk,R),pBuyuk:pPerm(buyuk,R),grupEI,E:kenar.filter(e=>deger[e.s]!==deger[e.t]).length,I:kenar.filter(e=>deger[e.s]===deger[e.t]).length,perm:R}}
 
 /* ====================== TRİAD VE DİAD SAYIMI (Batagelj ve Mrvar, 2001) ====================== */
 const TRIAD_AD=['003','012','102','021D','021U','021C','111D','111U','030T','030C','201','120D','120U','120C','210','300'];
@@ -214,7 +217,7 @@ const bekle=()=>new Promise(r=>setTimeout(r,0));
 async function qapKorelasyon(n,yonlu,Y,X,o={}){const R=o.perm??1000,r=prng(o.tohum??23),H=hucreler(n,yonlu).filter(h=>!isNaN(Y[h])&&!isNaN(X[h]));if(H.length<3)return null;
   const x=Float64Array.from(H,h=>X[h]),y=Float64Array.from(H,h=>Y[h]);const r0=korelasyon(y,x);if(r0==null)return null;let ust=0,alt=0,mut=0;const yp=new Float64Array(H.length);
   for(let k=0;k<R;k++){const s=karistir(n,r);for(let z=0;z<H.length;z++){const h=H[z],i=Math.floor(h/n),j=h%n;yp[z]=Y[s[i]*n+s[j]]}const v=korelasyon(yp,x);if(v==null)continue;if(v>=r0-1e-12)ust++;if(v<=r0+1e-12)alt++;if(Math.abs(v)>=Math.abs(r0)-1e-12)mut++;if(o.ilerleme&&k%50===49){o.ilerleme((k+1)/R);await bekle()}}
-  return {r:r0,pUst:ust/R,pAlt:alt/R,p:mut/R,perm:R,hucre:H.length}}
+  return {r:r0,pUst:pPerm(ust,R),pAlt:pPerm(alt,R),p:pPerm(mut,R),perm:R,hucre:H.length}}
 function ekk(Xs,y){/* en küçük kareler: Xs sütun dizileri (sabit ekli), normal denklemler */const p=Xs.length,N=y.length;const A=Array.from({length:p},()=>new Float64Array(p)),b=new Float64Array(p);
   for(let a=0;a<p;a++){for(let c=a;c<p;c++){let s=0;const xa=Xs[a],xc=Xs[c];for(let i=0;i<N;i++)s+=xa[i]*xc[i];A[a][c]=A[c][a]=s}let s=0;for(let i=0;i<N;i++)s+=Xs[a][i]*y[i];b[a]=s}
   const inv=tersMatris(A);if(!inv)return null;const be=inv.map(row=>row.reduce((s,v,k)=>s+v*b[k],0));let sse=0,sst=0;const my=ortala(y);for(let i=0;i<N;i++){let f=0;for(let a=0;a<p;a++)f+=be[a]*Xs[a][i];sse+=(y[i]-f)**2;sst+=(y[i]-my)**2}
@@ -228,5 +231,5 @@ async function mrqap(n,yonlu,Y,Xler,o={}){const R=o.perm??1000,r=prng(o.tohum??2
     for(let z=0;z<N;z++){let f=0;for(let a=0;a<diger.length;a++)f+=ar.b[a]*diger[a][z];res[H[z]]=xs[k][z]-f}
     const t0=tam.t[k+1];let say=0;const rp=new Float64Array(N);
     for(let q=0;q<R;q++){const s=karistir(n,r);for(let z=0;z<N;z++){const h=H[z],i=Math.floor(h/n),j=h%n;const v=res[s[i]*n+s[j]];rp[z]=isNaN(v)?0:v}
-      const f=ekk([...diger,rp],y);if(f&&Math.abs(f.t[f.t.length-1])>=Math.abs(t0)-1e-12)say++;if(o.ilerleme&&q%25===24){o.ilerleme((k*R+q+1)/(K*R));await bekle()}}p[k]=say/R}
+      const f=ekk([...diger,rp],y);if(f&&Math.abs(f.t[f.t.length-1])>=Math.abs(t0)-1e-12)say++;if(o.ilerleme&&q%25===24){o.ilerleme((k*R+q+1)/(K*R));await bekle()}}p[k]=pPerm(say,R)}
   void hucreIx;return {b:tam.b,se:tam.se,t:tam.t,beta,p,R2:tam.R2,N,perm:R}}

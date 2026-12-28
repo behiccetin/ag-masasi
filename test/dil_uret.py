@@ -11,9 +11,10 @@ D.update(D2);IPUCU.update(IPUCU2);YONTEM.update(YONTEM2)
 from dil_f import D3,IPUCU3,YONTEM3,KISA3,YARDIM3,YARDIM_SONRA
 D.update(D3);IPUCU.update(IPUCU3);YONTEM.update(YONTEM3);D['kisaltma'][0].update(KISA3[0]);D['kisaltma'][1].update(KISA3[1])
 YARDIM.update(YARDIM3)
-from dil_g import D4,IPUCU4,IPUCU_EK,FORMUL4,YONTEM4,YARDIM4,YARDIM_SONRA4,MODTEST_ESKI,MODTEST_YENI
+from dil_g import D4,IPUCU4,IPUCU_EK,FORMUL4,YONTEM4,YARDIM4,YARDIM_SONRA4,MODTEST_ESKI,MODTEST_YENI,PDEGER
 D.update(D4);IPUCU.update(IPUCU4);FORMUL.update(FORMUL4);YONTEM.update(YONTEM4);YARDIM.update(YARDIM4);YARDIM_SONRA.update(YARDIM_SONRA4)
 for k,(a,b) in IPUCU_EK.items(): IPUCU[k]=[IPUCU[k][0]+a,IPUCU[k][1]+b]
+YARDIM['pDegeri']['m']=PDEGER
 _m=YARDIM['modTestY']['m'];assert all(MODTEST_ESKI[i] in _m[i] for i in (0,1));YARDIM['modTestY']['m']=[_m[i].replace(MODTEST_ESKI[i],MODTEST_YENI[i]) for i in (0,1)]
 for yeni,once in YARDIM_SONRA.items():
     for L in YARDIM['_sira']:
