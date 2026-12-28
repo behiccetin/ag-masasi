@@ -20,8 +20,8 @@ def duragan(M):
   n=len(M);A=np.vstack([M.T-np.eye(n),np.ones(n)]);return np.linalg.lstsq(A,np.r_[np.zeros(n),1],rcond=None)[0]
 def denetle(W,r,yonlu,tau):
   """JS'nin ekleme sırası her adımda gerçekten en düşük α'yı seçmiş mi, α değerleri tanımla aynı mı?"""
-  n=len(W);M=gecis(W,tau);pi=duragan(M);F=pi[:,None]*M;g=W.sum(1)+(W.sum(0) if yonlu else 0);S=[];enb=0
-  a=lambda K:F[np.ix_(K,K)].sum()/pi[K].sum()
+  n=len(W);M=gecis(W,tau);pi=duragan(M);so=W.sum(1);v=pi*np.where(so>0,1-tau,0 if tau else 1);F=v[:,None]*np.divide(W,so[:,None],out=np.zeros_like(W),where=so[:,None]>0);g=W.sum(1)+(W.sum(0) if yonlu else 0);S=[];enb=0
+  a=lambda K:(lambda p:p/v[K].sum() if p>0 else 0.0)(F[np.ix_(K,K)].sum())  # atlama yalnız π'de
   for k,s in enumerate(r['sira']):
     kal=[h for h in range(n) if h not in S];d={h:(a(S+[h]) if S else 0.0) for h in kal};mn=min(d.values())
     es=[h for h in kal if d[h]<=mn+1e-10]
@@ -66,4 +66,8 @@ print('karate ağırlıksız',round(r[3]['C'],4),r[3]['Caralik'],'ağırlıklı'
 tamam('Karate (makale 0,709)',min(abs(x-.709) for x in r[5]['Caralik']+r[4]['Caralik']+[r[3]['C'],r[4]['C']])<.012)
 ce=[x['C'] for x in js([S(G,tekrar=1) for G in er])];cb=[x['C'] for x in js([S(G,tekrar=1) for G in ba])]
 tamam('ER ortalaması (makale 0,490)',abs(np.mean(ce)-.49)<.03,round(float(np.mean(ce)),3));tamam('BA ortalaması (makale 0,668)',abs(np.mean(cb)-.668)<.03,round(float(np.mean(cb)),3))
+# 1.4.2 hatası: çıkışı olmayan düğümden (Z) sonra ağın merkezi (M) çevreye alınıyordu
+ad='MBCDEFGHZ';h='BCDEFGH';K=[(x,'M',100) for x in h]+[('M',x,100) for x in h]+[(h[i],h[(i+1)%7],5) for i in range(7)]+[('B','Z',1)]
+z=js([{'n':9,'yonlu':True,'agirlikli':True,'E':[[ad.index(a),ad.index(b),w] for a,b,w in K],'kapsam':'hepsi'}])[0]
+tamam('merkez M çekirdekte',z['kapsam']=='hepsi' and z['sira'][-1]==0 and z['cekirdek'][0]==1 and z['nc']==1 and not z['suphe'],(z['deger'][0],round(z['C'],3)))
 print(f'{say-len(hata)} / {say}',hata[:5]);raise SystemExit(1 if hata else 0)

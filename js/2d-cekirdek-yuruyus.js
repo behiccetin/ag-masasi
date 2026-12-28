@@ -6,7 +6,9 @@
    o da eşitse rastgele). Düğümün çekirdekliği, eklendiği adımdaki α_k'dır.
    Merkezileşme: C = 1 - 2/(n-2) Σ_{k=1}^{n-1} α_k (yıldız ağda 1, tam ağda 0).
    Yöntem güçlü bağlı ağ ister. Ağ yönlü ve güçlü bağlı değilse iki seçenek vardır (makalede yoktur, aracın uyarlamasıdır):
-     'hepsi': yürüyüşçü τ olasılıkla başka bir düğüme atlar (çıkışı olmayan düğümden hep atlar); atlama matrise katılır, kendine atlama yoktur.
+     'hepsi': yürüyüşçü τ olasılıkla başka bir düğüme atlar (çıkışı olmayan düğümden hep atlar, kendine atlama yoktur). Atlama yalnız π'yi
+       bulmak için kullanılır, α'ya katılmaz: α_S = Σ_{i,j∈S} π_i (1-τ_i) m_ij / Σ_{i∈S} π_i (1-τ_i), m_ij yalnız gerçek bağlardan.
+       1.4.0-1.4.2 atlamayı α'ya da katıyordu; ağın merkezi, çıkışı olmayan bir düğümden sonra ikinci sırada çevreye alınabiliyordu.
      'guclu': yalnız en büyük güçlü bağlı parça kullanılır.
    Yalnız düğümler hesaba katılmaz. */
 const CY_TAU=0.15;
@@ -25,13 +27,13 @@ function cyDuragan(N,out,so,ta){const c=N>1?1/(N-1):0;
     let T=0,fark=0;for(let i=0;i<N;i++){q[i]=.5*(q[i]+tel)+.5*p[i];T+=q[i]}for(let i=0;i<N;i++){q[i]/=T;fark+=Math.abs(q[i]-p[i])}p=q;if(fark<1e-14)break}
   return p}
 /* tek profil: ekleme sırası ve α değerleri */
-function cyProfil(H,r){const {N,out,inn,so,ta,pi,guc}=H,c=N>1?1/(N-1):0;const bag=new Float64Array(N),ic=new Uint8Array(N),sira=[],alfa=[];let pay=0,kut=0,tel=0;
+function cyProfil(H,r){const {N,out,inn,so,ta,pi,guc}=H;const bag=new Float64Array(N),ic=new Uint8Array(N),sira=[],alfa=[];let pay=0,kut=0;
   for(let k=0;k<N;k++){let en=Infinity;const deg=new Float64Array(N);
-    if(k)for(let h=0;h<N;h++){if(ic[h])continue;const v=(pay+bag[h]+tel*c+pi[h]*ta[h]*k*c)/(kut+pi[h]);deg[h]=v;if(v<en)en=v}
+    if(k)for(let h=0;h<N;h++){if(ic[h])continue;const y=pay+bag[h],v=y>0?y/(kut+pi[h]*(1-ta[h])):0;deg[h]=v;if(v<en)en=v}
     else en=0;
     let gm=Infinity,A=[];for(let h=0;h<N;h++){if(ic[h]||deg[h]>en+1e-12)continue;const d=guc[h]-gm;if(d<-1e-9*Math.max(1,guc[h])){gm=guc[h];A=[h]}else if(d<=1e-9*Math.max(1,guc[h]))A.push(h)}
     const s=A.length>1?A[Math.floor(r()*A.length)]:A[0];
-    if(k)pay+=bag[s]+tel*c+pi[s]*ta[s]*k*c;kut+=pi[s];tel+=pi[s]*ta[s];ic[s]=1;sira.push(s);alfa.push(k?Math.min(1,pay/kut):0);
+    if(k)pay+=bag[s];kut+=pi[s]*(1-ta[s]);ic[s]=1;sira.push(s);alfa.push(k&&pay>0?Math.min(1,pay/kut):0);
     if(so[s]){const f=pi[s]*(1-ta[s])/so[s];for(const [j,w] of out[s])if(!ic[j])bag[j]+=f*w}
     for(const [i,w] of inn[s])if(!ic[i])bag[i]+=pi[i]*(1-ta[i])*w/so[i]}
   let top=0;for(let k=0;k<N-1;k++)top+=alfa[k];return {sira,alfa,C:1-2*top/(N-2)}}
@@ -44,7 +46,9 @@ function cekirdekYuruyus(G,o={}){const esik=o.alfa??0.5,r=prng(o.tohum??47);let 
   const ta=so.map(x=>tau?(x>0?tau:1):0);let pi;if(!G.yonlu){const W=topla(so);pi=Float64Array.from(so,x=>x/W)}else pi=cyDuragan(N,out,so,ta);if(!pi)return null;
   const H={N,out,inn,so,ta,pi,guc};const R=o.tekrar??(N<=300?20:N<=1000?5:1);let ana=null;const Cs=[];for(let k=0;k<R;k++){const z=cyProfil(H,r);if(!ana)ana=z;Cs.push(z.C)}
   const deger=new Array(G.n).fill(null),cek=new Array(G.n).fill(null);ana.sira.forEach((s,k)=>{deger[uye[s]]=ana.alfa[k];cek[uye[s]]=ana.alfa[k]>esik?1:0});const nc=cek.filter(x=>x===1).length;
+  /* atlamalı hesapta denetim: en çok ziyaret edilen düğümlerden (ilk 5, küçük ağda düğümlerin onda biri) sıralamanın alt yarısında kalanlar */
+  const suphe=[];if(tau){const y=new Int32Array(N);ana.sira.forEach((s,k)=>y[s]=k);[...ana.sira].sort((a,b)=>pi[b]-pi[a]).slice(0,Math.min(5,Math.max(1,Math.floor(N/10)))).forEach(s=>{if(y[s]<Math.floor(N/2))suphe.push(uye[s])})}
   /* blok yoğunlukları ve ağırlık payları: satır kaynak, sütun hedef */const say={cc:0,cp:0,pc:0,pp:0},ag={cc:0,cp:0,pc:0,pp:0};let W=0;
   for(const e of G.E){const a=cek[e.s],b=cek[e.t];if(a==null||b==null)continue;const t=G.yonlu||a===b?(a?'c':'p')+(b?'c':'p'):'cp';say[t]++;ag[t]+=e.w;W+=e.w}
   const np=N-nc,Y={cc:nc*(nc-1),cp:nc*np,pc:nc*np,pp:np*(np-1)};if(!G.yonlu){Y.cc/=2;Y.pp/=2;say.pc=say.cp;ag.pc=ag.cp}const yog={},payi={};for(const k of ['cc','cp','pc','pp']){yog[k]=Y[k]?say[k]/Y[k]:null;payi[k]=W?ag[k]/W:null}
-  return {yontem:'yuruyus',cekirdek:cek,deger,C:ana.C,Caralik:[Math.min(...Cs),Math.max(...Cs)],tekrar:R,profil:ana.alfa,sira:ana.sira.map(s=>uye[s]),nc,N,p0:ana.alfa.filter(a=>a<=1e-12).length,yogunluk:yog,pay:payi,esik,guclu,kapsam,tau,yalniz,disarida:G.n-N,yonlu:G.yonlu,agirlikli:G.agirlikli}}
+  return {yontem:'yuruyus',cekirdek:cek,deger,C:ana.C,Caralik:[Math.min(...Cs),Math.max(...Cs)],tekrar:R,profil:ana.alfa,sira:ana.sira.map(s=>uye[s]),nc,N,p0:ana.alfa.filter(a=>a<=1e-12).length,yogunluk:yog,pay:payi,esik,guclu,kapsam,tau,suphe,yalniz,disarida:G.n-N,yonlu:G.yonlu,agirlikli:G.agirlikli}}
