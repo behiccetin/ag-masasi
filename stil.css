@@ -111,6 +111,16 @@
 #tuval.surukle{cursor:grabbing}
 #tuval svg .d{cursor:pointer}
 #tuval svg .ga[data-g]{cursor:move}
+/* büyütme kutuları */
+#tuval.kutulu{overflow-y:auto}
+#tuval.kutulu svg{height:auto}
+#tuval.kutulu .ic,#tuval.kutulu .bkb{touch-action:pan-y}
+#tuval.kutuciz,#tuval.kutuciz svg *{cursor:crosshair!important}
+#kutuTaslak{fill:var(--color-primary);fill-opacity:.1;stroke:var(--color-primary);stroke-width:1.5;stroke-dasharray:6 4;pointer-events:none}
+#tuval svg .bkt{cursor:move}
+#tuval svg .bkk[data-kt="0"],#tuval svg .bkk[data-kt="2"]{cursor:nwse-resize}
+#tuval svg .bkk[data-kt="1"],#tuval svg .bkk[data-kt="3"]{cursor:nesw-resize}
+#tuval svg .bkb{cursor:text}
 #tuval svg.vurgu .h,#tuval svg.vurgu .e,#tuval svg.vurgu .d,#tuval svg.vurgu .et,#tuval svg.vurgu .ga{opacity:.07;transition:opacity .12s}
 #tuval svg.vurgu .on{opacity:1!important}
 #tuval svg .bul{stroke:#1f2421;stroke-width:3}

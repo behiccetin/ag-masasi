@@ -34,7 +34,7 @@ function izdusumYap(tur,kutu){/* kutu: [lon0,lat0,lon1,lat1] */if(tur==='esit')r
 function haritaKatmani(cokgenler,izd,alan,kutuNok){let x0=Infinity,y0=Infinity,x1=-Infinity,y1=-Infinity;const P=cokgenler.map(h=>h.map(([lo,la])=>{const [x,y]=izd(lo,la);return [x,-y]}));
   const kap=kutuNok&&kutuNok.length?kutuNok.map(([lo,la])=>{const [x,y]=izd(lo,la);return [x,-y]}):P.flat();for(const [x,y] of kap){if(x<x0)x0=x;if(x>x1)x1=x;if(y<y0)y0=y;if(y>y1)y1=y}
   const k=Math.min((alan.x1-alan.x0)/(x1-x0||1),(alan.y1-alan.y0)/(y1-y0||1));const ox=(alan.x0+alan.x1)/2-(x0+x1)/2*k,oy=(alan.y0+alan.y1)/2-(y0+y1)/2*k;
-  const don=(lo,la)=>{const [x,y]=izd(lo,la);return [x*k+ox,-y*k+oy]};const yol=P.map(h=>'M'+h.map(([x,y])=>(x*k+ox).toFixed(1)+','+(y*k+oy).toFixed(1)).join('L')+'Z').join('');return {yol,don}}
+  const don=(lo,la)=>{const [x,y]=izd(lo,la);return [x*k+ox,-y*k+oy]};const yol=P.map(h=>'M'+h.map(([x,y])=>(x*k+ox).toFixed(1)+','+(y*k+oy).toFixed(1)).join('L')+'Z').join('');return {yol,don,olc:[k,ox,oy],ust:y0*k+oy,alt:y1*k+oy}}
 /* düğümleri haritaya yerleştir: dönüş {x,y,eslesen:[bool], katman:svg yolu, eksik:[ad]} */
 function haritaYerlesim(G,h,alan){const p=P();const ad=i=>h.eslesme&&h.eslesme!=='ad'?(p.dugumler[i].oz[h.eslesme.slice(3)]??''):G.ad[i];const n=G.n;const nok=new Array(n).fill(null);let cok=[],kutuNok=[],izd;
   if(h.tur==='koord'){const la=p.dugumler.map(d=>sayiOku(d.oz[(h.enlem||'').slice(3)])),lo=p.dugumler.map(d=>sayiOku(d.oz[(h.boylam||'').slice(3)]));
@@ -56,9 +56,11 @@ function haritaYerlesim(G,h,alan){const p=P();const ad=i=>h.eslesme&&h.eslesme!=
   else if(h.tur==='ozel'&&h.geo){const F=ozelOzellikler(h.geo);const alanAd=h.geoAlan||ozelAlanBul(F,G,ad);const ix=new Map();F.forEach((f,k)=>{const x=yerKatla(f.p[alanAd]);if(x&&!ix.has(x))ix.set(x,k)});
     for(let i=0;i<n;i++){const k=ix.get(yerKatla(ad(i)));if(k!=null)nok[i]=F[k].m}cok=F.flatMap(f=>f.h);const Lo=cok.flat();const b=[Math.min(...Lo.map(x=>x[0])),Math.min(...Lo.map(x=>x[1])),Math.max(...Lo.map(x=>x[0])),Math.max(...Lo.map(x=>x[1]))];kutuNok=[[b[0],b[1]],[b[2],b[3]]];izd=izdusumYap('yerel',b)}
   if(!izd)return null;const K=haritaKatmani(cok,izd,alan,kutuNok);const x=new Array(n),y=new Array(n),eksik=[];let ek=0;
-  for(let i=0;i<n;i++){if(nok[i]){const [a,b]=K.don(nok[i][0],nok[i][1]);x[i]=a;y[i]=b}else{eksik.push(i);x[i]=alan.x0+8+(ek%14)*14;y[i]=alan.y1-4-Math.floor(ek/14)*14;ek++}}
+  /* haritada yeri bulunamayanlar: haritanın hemen altında, solda */const ekN=nok.filter(v=>!v).length,ekY=Math.min(alan.y1-4,K.alt+20+14*Math.floor(Math.max(0,ekN-1)/14));
+  for(let i=0;i<n;i++){if(nok[i]){const [a,b]=K.don(nok[i][0],nok[i][1]);x[i]=a;y[i]=b}else{eksik.push(i);x[i]=alan.x0+8+(ek%14)*14;y[i]=ekY-Math.floor(ek/14)*14;ek++}}
+  /* çakışma giderilmeden önceki gerçek yerler: büyütme kutuları bunları kullanır */const hx=x.map((v,i)=>nok[i]?v:null),hy=y.map((v,i)=>nok[i]?v:null);
   /* aynı noktadaki düğümleri biraz aç */const gor=new Map();for(let i=0;i<n;i++){if(!nok[i])continue;const k=Math.round(x[i])+','+Math.round(y[i]);const c=gor.get(k)||0;if(c){const a=c*2.4;x[i]+=Math.cos(a)*6*Math.sqrt(c);y[i]+=Math.sin(a)*6*Math.sqrt(c)}gor.set(k,c+1)}
-  return {x,y,kesisim:bagKesisim({x,y},G.E),katman:K.yol,eksik,harita:true}}
+  return {x,y,kesisim:bagKesisim({x,y},G.E),katman:K.yol,eksik,harita:true,hx,hy,olc:K.olc,sinir:[K.ust,K.alt]}}
 /* kullanıcının GeoJSON'u: çokgenler ve ağırlık merkezleri */
 function ozelOzellikler(geo){if(geo._oz)return geo._oz;const o=[];for(const f of geo.features||[]){const g=f.geometry;if(!g)continue;let H=[];if(g.type==='Polygon')H=[g.coordinates[0]];else if(g.type==='MultiPolygon')H=g.coordinates.map(p=>p[0]);else if(g.type==='Point'){o.push({p:f.properties||{},h:[],m:g.coordinates});continue}
     let A=0,cx=0,cy=0;for(const R of H)for(let i=0,j=R.length-1;i<R.length;j=i++){const c=R[j][0]*R[i][1]-R[i][0]*R[j][1];A+=c;cx+=(R[j][0]+R[i][0])*c;cy+=(R[j][1]+R[i][1])*c}const m=A?[cx/(3*A),cy/(3*A)]:H[0][0];o.push({p:f.properties||{},h:H,m})}

@@ -1,7 +1,7 @@
 /* Ağ Masası · Öğr. Gör. Dr. Behiç ÇETİN, Dr. Taner FİLİZ · MIT Lisansı */
 
 /* ====================== DURUM ====================== */
-const SURUM='1.4.3';
+const SURUM='1.5.0';
 const KAYIT='agMasasi.v1';
 const S={P:null,dil:'tr',sekme:'giris',kilit:false,kaydedildi:false,sonuc:null,ver:0};
 const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)];
@@ -58,6 +58,7 @@ function projeDuzelt(p){const b=bosProje();p.v=1;p.ad=p.ad||b.ad;p.yonlu=!!p.yon
   {const K=p.gorsel.grupKonum,Y={};if(K&&typeof K==='object')for(const [k,L] of Object.entries(K)){if(!Array.isArray(L))continue;const T=L.filter(x=>x&&typeof x.g==='string'&&[x.x,x.y].every(v=>typeof v==='number'&&isFinite(v)&&Math.abs(v)<5000)).map(x=>({g:x.g,x:x.x,y:x.y,...(Array.isArray(x.uye)?{uye:x.uye.map(String)}:{})}));if(T.length)Y[k]=T}if(Object.keys(Y).length)p.gorsel.grupKonum=Y;else delete p.gorsel.grupKonum}
   if(p.gorsel.katman&&typeof p.gorsel.katman==='object'){const k=p.gorsel.katman;p.gorsel.katman={oz:typeof k.oz==='string'?k.oz:'',sira:Array.isArray(k.sira)?k.sira.filter(x=>typeof x==='string'&&x.trim()).map(x=>x.trim()):[],yon:k.yon==='dikey'?'dikey':'yatay'}}else delete p.gorsel.katman;
   if(p.gorsel.dugum&&typeof p.gorsel.dugum==='object'){const D={};for(const [id,x] of Object.entries(p.gorsel.dugum))if(ids.has(id)&&x&&typeof x==='object'){const y={};if(/^#[0-9a-f]{6}$/i.test(x.renk||''))y.renk=x.renk;if(typeof x.boyut==='number'&&x.boyut>=0.25&&x.boyut<=4&&x.boyut!==1)y.boyut=x.boyut;if(x.etiket==='goster'||x.etiket==='gizle')y.etiket=x.etiket;if(Object.keys(y).length)D[id]=y}if(Object.keys(D).length)p.gorsel.dugum=D;else delete p.gorsel.dugum}else delete p.gorsel.dugum;
+  kutuDuzelt(p.gorsel,ids);
   for(const k of ['topluluk','cekirdek','ei','qap','omurga'])p[k]=Object.assign({},b[k],p[k]||{});
   {const c=p.cekirdek;if(c.yontem!=='yuruyus')c.yontem='kesikli';if(!(typeof c.alfa==='number'&&c.alfa>=0&&c.alfa<1))c.alfa=.5;if(c.kapsam!=='guclu')c.kapsam='hepsi'}
   p.qap.bagimsiz=Array.isArray(p.qap.bagimsiz)?p.qap.bagimsiz:[];p.topluluk.adlar=(Array.isArray(p.topluluk.adlar)?p.topluluk.adlar:[]).filter(x=>x&&typeof x.ad==='string'&&Array.isArray(x.uye));
