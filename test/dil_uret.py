@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Ağ Masası dil dosyalarını üretir: diller/tr.json ve diller/en.json. Kaynak: test/dil_a.py ... dil_g.py ([tr, en] çiftleri)."""
+"""Ağ Masası dil dosyalarını üretir: diller/tr.json ve diller/en.json. Kaynak: test/dil_a.py ... dil_h.py ([tr, en] çiftleri)."""
 import json,os,sys
 B=os.path.dirname(os.path.abspath(__file__));K=os.path.dirname(B);sys.path.insert(0,B)
 from dil_a import D
@@ -16,9 +16,13 @@ D.update(D4);IPUCU.update(IPUCU4);FORMUL.update(FORMUL4);YONTEM.update(YONTEM4);
 for k,(a,b) in IPUCU_EK.items(): IPUCU[k]=[IPUCU[k][0]+a,IPUCU[k][1]+b]
 YARDIM['pDegeri']['m']=PDEGER
 _m=YARDIM['modTestY']['m'];assert all(MODTEST_ESKI[i] in _m[i] for i in (0,1));YARDIM['modTestY']['m']=[_m[i].replace(MODTEST_ESKI[i],MODTEST_YENI[i]) for i in (0,1)]
+from dil_h import ATLAS5,ATLAS_ALT5,IPUCU5,YARDIM5,YARDIM_SONRA5,YARDIM_EK
+IPUCU.update(IPUCU5);YARDIM.update(YARDIM5);YARDIM_SONRA.update(YARDIM_SONRA5)
+for k,(a,b) in YARDIM_EK.items(): _m=YARDIM[k]['m'];YARDIM[k]['m']=[_m[0]+a,_m[1]+b]
 for yeni,once in YARDIM_SONRA.items():
     for L in YARDIM['_sira']:
         if yeni not in L: L.insert(L.index(once)+1,yeni)
+GIRIS['atlas']=[GIRIS['atlas'][i]+[ATLAS5[i]] for i in (0,1)];GIRIS['atlasAlt']=ATLAS_ALT5
 G={'olcu':OLCU,'agOlcu':AGOLCU,'ipucu':IPUCU,'yontem':YONTEM,'atif':ATIF,'giris':GIRIS,'yardim':YARDIM,'formul':FORMUL,'testGiris':TESTGIRIS}
 def cevir(v,i,yol):
     if isinstance(v,dict): return {k:cevir(x,i,yol+'.'+k) for k,x in v.items()}

@@ -981,7 +981,14 @@
   "cpBlokYonlu": "<p>Her blokta olası bağların gerçekleşen oranı. Yönlü ağda satır bağın kaynağı, sütun hedefidir. Böylece çekirdekten çevreye giden bağlar ile çevreden çekirdeğe gelen bağlar ayrı görülür. Ağırlıklı ağda her bloğun toplam ağırlıktaki payı da verilir.</p>",
   "cpCekirdeklik": "<p>Düğüm profile eklendiğinde ulaşılan α değeri. 0 en dış çevreyi, 1 en içteki çekirdeği gösterir.</p>",
   "modHesap": "<p>Kendiliğinden, Gruplar sekmesinde seçtiğiniz yöntem ve çözünürlük kullanılır. Böylece raporladığınız topluluk yapısı sınanır. İsterseniz başka bir hesap seçebilirsiniz.</p><p><b>Yönsüz:</b> bağların yönü yok sayılır.</p><p><b>Yönlü:</b> Leicht ve Newman (2008) modülerliği kullanılır. Karşılaştırma ağlarında her düğümün hem giriş hem çıkış derecesi korunur. Toplulukları yönlü Louvain ya da Leiden arar.</p>",
-  "modAgirlik": "<p>Açıksa modülerlik bağ ağırlıklarıyla hesaplanır. Yönlü hesapta ağırlıklar takas sırasında kaynak düğümle birlikte taşınır. Böylece her düğümün çıkış gücü korunur, giriş gücü ise korunmaz. Yönsüz hesapta ağırlıkların kendisi korunur, düğümlerin gücü değişebilir.</p>"
+  "modAgirlik": "<p>Açıksa modülerlik bağ ağırlıklarıyla hesaplanır. Yönlü hesapta ağırlıklar takas sırasında kaynak düğümle birlikte taşınır. Böylece her düğümün çıkış gücü korunur, giriş gücü ise korunmaz. Yönsüz hesapta ağırlıkların kendisi korunur, düğümlerin gücü değişebilir.</p>",
+  "grupAdSifir": "<p>Elle taşıdığınız bütün grup adlarını programın bulduğu yerlere geri koyar. Bir tek adı düzeltmek istiyorsanız onu yeniden sürüklemeniz yeter.</p>",
+  "kutuAna": "<p>Üstteki büyük çizimin işareti ve başlığı. İkisi de değiştirilebilir. Başlığı bütünüyle silerseniz yalnız işaret, örneğin (a) kalır.</p>",
+  "kutuBaslik": "<p><b>Otomatik başlık:</b> haritada kutudaki ülkelerin bölgesi (\"Doğu Asya\"), öteki yerleşimlerde çoğunluktaki grubun adı ya da en büyük düğüm (\"Türkiye ve çevresi\") yazılır. Kutuyu taşıyınca başlık da yenilenir.</p><p><b>Kendim yazacağım:</b> yazdığınız başlık sabit kalır, kutuyu taşısanız da değişmez. Alttaki alana doğrudan yazarsanız bu seçeneğe kendiliğinden geçilir.</p>",
+  "kutuBilgi": "<p>Kutudaki düğüm sayısı ve uzaklıkların kaç kat büyütüldüğü. Dörtgeni küçültürseniz büyütme artar.</p><p><b>Sığmayan ad</b> varsa dörtgeni biraz daraltın ya da ikinci bir kutu ekleyin. Haritada düğümler gerçek yerlerine göre sayılır. Ana haritada bayraklar üst üste binmesin diye yana itildiği için, dörtgenin biraz dışında görünen bir ülke de kutuda çıkabilir.</p>",
+  "kutuDagildi": "<p>Harita dışındaki yerleşimlerde kutu, içindeki düğümleri izler. Düğümler çizimin yarısından fazlasına yayıldıysa büyütmenin anlamı kalmaz, kutu gösterilmez. Kutu silinmez, düğümler yeniden bir araya gelince geri döner.</p>",
+  "cpBuyukluk": "<p>Çekirdekliği eşikten büyük ya da eşit olan düğümlerin sayısı. Sağdaki sayı hesaba katılan bütün düğümlerdir. Eşiği yükseltirseniz çekirdek küçülür.</p>",
+  "cpDikkat": "<p>Bu uyarı, ağda çok uğranan bir düğüm çekirdek yerine çevreye yakın sıralandığında çıkar. Yöntem \"bu düğüm ne kadar önemli\" sorusunu değil, \"bu düğümler kendi aralarında ne kadar bağlı\" sorusunu yanıtlar. Bağlarını hep zayıf düğümlerle kuran bir merkez bu nedenle geride kalabilir.</p><p>Makalede yazmadan önce Ölçüler sekmesindeki PageRank sırasına bakın ve güçlü bağlı parça seçeneğiyle hesabı yineleyin.</p>"
  },
  "yontem": {
   "baslik": "Yöntem bölümü taslağı",
@@ -1079,7 +1086,7 @@
   "devam": "Kaldığınız yer:",
   "devamBtn": "Ağa dönün",
   "atlasBaslik": "Ağ atlası",
-  "atlasAlt": "Aynı araçla bulunabilecek altı temel yapı. Her şekil kurgusal bir ağdan, araçtaki yöntemin kendisiyle hesaplanıp çizildi. Şekle tıklayınca büyür; altyazıdaki bağlantı ilgili sekmeye götürür.",
+  "atlasAlt": "Aynı araçla bulunabilecek altı temel yapı ve bir çizim örneği. Şekiller, araçtaki yöntemlerin kendisiyle hesaplanıp çizildi. Haritalar gerçek gemi söküm verisini, ötekiler kurgusal ağları gösterir. Şekle tıklayınca büyür, altyazıdaki bağlantı ilgili sekmeye götürür.",
   "atlas": [
    [
     "topluluk",
@@ -1123,6 +1130,14 @@
     "Topluluklar ağı, topluluklara göre sıralanmış komşuluk matrisi olarak. Köşegendeki koyu kareler grup içi yoğunluğu, dağınık noktalar gruplar arası bağları gösterir.",
     "grup",
     "matrisGorunum"
+   ],
+   [
+    "buyutme",
+    "Büyütme kutusu",
+    "Sıkışık bir yer dörtgenle seçilir ve aynı şeklin altında yakından gösterilir. Burada gemi söküm ağının Avrupa ve Asya bölümleri büyütülmüştür. Daire ve bağ ölçeği üç bölümde de aynıdır. (a), (b), (c) işaretlerini ve başlıkları değiştirebilirsiniz. Kutu her yerleşimde kullanılabilir.",
+    "ag",
+    "buyutmeY",
+    "filiz2026"
    ]
   ],
   "akisBaslik": "Bir analiz, baştan sona",
@@ -1461,7 +1476,7 @@
   "haritaY": {
    "g": "Çizim",
    "b": "Harita üzerinde ağ ve bayraklar",
-   "m": "<p>Ticaret, göç, ulaşım ya da işbirliği ağlarında düğümlerin coğrafi konumu anlamın bir parçasıdır. Ağ sekmesinde yerleşim olarak <b>Harita üzerinde</b> seçildiğinde düğümler haritadaki yerlerine konur ve bağlar harita üstünde çizilir.</p><ul><li><b>Dünya ve kıtalar:</b> düğümler ülkelerdir; ISO kodu (TUR, TR) ya da Türkçe veya İngilizce adla tanınır (\"ABD\", \"USA\", \"Türkiye\", \"Turkey\" aynı ülke sayılır).</li><li><b>Bir ülkenin bölgeleri:</b> bütün ülkelerin il, eyalet ya da bölgeleri gömülüdür. Türkiye'de iller adıyla ya da plaka numarasıyla (06, 6, TR-06) eşleşir.</li><li><b>Enlem ve boylam:</b> şehir, ilçe, liman ya da fabrika gibi her ölçekteki noktalar için iki sayısal özellik seçilir; arka plana ülke sınırları çizilir.</li><li><b>Kendi haritam:</b> ilçe, mahalle ya da istatistik bölgesi sınırları içeren herhangi bir GeoJSON dosyası yüklenir; bölge adının bulunduğu alan kendiliğinden bulunur.</li></ul><p>Düğümler ülke ise <b>bayrakla</b> gösterilebilir; renk grubu bayrağın çevresindeki halkaya yansır. Haritalar Natural Earth (kamu malı), bayraklar flag-icons (MIT lisansı) kaynaklıdır ve dosyaya gömülüdür; internet gerekmez.</p>",
+   "m": "<p>Ticaret, göç, ulaşım ya da işbirliği ağlarında düğümlerin coğrafi konumu anlamın bir parçasıdır. Ağ sekmesinde yerleşim olarak <b>Harita üzerinde</b> seçildiğinde düğümler haritadaki yerlerine konur ve bağlar harita üstünde çizilir.</p><ul><li><b>Dünya ve kıtalar:</b> düğümler ülkelerdir; ISO kodu (TUR, TR) ya da Türkçe veya İngilizce adla tanınır (\"ABD\", \"USA\", \"Türkiye\", \"Turkey\" aynı ülke sayılır).</li><li><b>Bir ülkenin bölgeleri:</b> bütün ülkelerin il, eyalet ya da bölgeleri gömülüdür. Türkiye'de iller adıyla ya da plaka numarasıyla (06, 6, TR-06) eşleşir.</li><li><b>Enlem ve boylam:</b> şehir, ilçe, liman ya da fabrika gibi her ölçekteki noktalar için iki sayısal özellik seçilir; arka plana ülke sınırları çizilir.</li><li><b>Kendi haritam:</b> ilçe, mahalle ya da istatistik bölgesi sınırları içeren herhangi bir GeoJSON dosyası yüklenir; bölge adının bulunduğu alan kendiliğinden bulunur.</li></ul><p>Düğümler ülke ise <b>bayrakla</b> gösterilebilir; renk grubu bayrağın çevresindeki halkaya yansır. Haritalar Natural Earth (kamu malı), bayraklar flag-icons (MIT lisansı) kaynaklıdır ve dosyaya gömülüdür; internet gerekmez.</p><p>Haritada yeri bulunamayan düğümler haritanın altında, solda gösterilir ve adları sağdaki panelde listelenir. Adı düzeltince yerine geçer.</p><p>Avrupa gibi sıkışık yerleri okunur yapmak için <b>Büyütme kutusu</b> konusuna bakın.</p>",
    "s": "harita",
    "git": "ag"
   },
@@ -1475,7 +1490,7 @@
   "etiketY": {
    "g": "Çizim",
    "b": "Etiketler",
-   "m": "<p>Ağ şekillerini okunmaz yapan en büyük etken üst üste binen etiketlerdir. Ağ Masası etiketleri en büyük düğümden başlayarak yerleştirir: her etiket için düğümün sağı, solu, üstü ve altı denenir; etiket başka bir etiketle ya da düğümle çakışmıyorsa yazılır, hiçbir yer uygun değilse gizlenir.</p><p>Gizlenen etiketlerin sayısı kalite panelinde görünür. Ekranda düğümün üzerine gelince adı görünür; seçtiğiniz düğümün etiketi her zaman yazılır. Etiketlerin beyaz bir kenarlığı vardır, böylece bağların üstünde de okunur.</p><p>Dergi şekillerinde 10-20 etiket genellikle yeter; geri kalan düğümler tabloda verilebilir.</p>",
+   "m": "<p>Ağ şekillerini okunmaz yapan en büyük etken üst üste binen etiketlerdir. Ağ Masası etiketleri en büyük düğümden başlayarak yerleştirir: her etiket için düğümün sağı, solu, üstü ve altı denenir; etiket başka bir etiketle ya da düğümle çakışmıyorsa yazılır, hiçbir yer uygun değilse gizlenir.</p><p>Gizlenen etiketlerin sayısı kalite panelinde görünür. Ekranda düğümün üzerine gelince adı görünür; seçtiğiniz düğümün etiketi her zaman yazılır. Etiketlerin beyaz bir kenarlığı vardır, böylece bağların üstünde de okunur.</p><p>Dergi şekillerinde 10-20 etiket genellikle yeter; geri kalan düğümler tabloda verilebilir.</p><p>Sıkışık bir yerde adlar yine sığmıyorsa o yeri <b>büyütme kutusuna</b> alın. Kutunun içinde yakında yer bulunamayan adlar biraz uzağa yazılır ve ince bir çizgiyle düğümüne bağlanır.</p>",
    "git": "ag"
   },
   "stillerY": {
@@ -1494,7 +1509,7 @@
   "disaAktarY": {
    "g": "Çizim",
    "b": "Şekli ve veriyi dışa aktarmak",
-   "m": "<p><b>PNG</b> dosyaları 600 dpi çözünürlük bilgisiyle kaydedilir: tek sütun 8,5 cm, çift sütun 17,4 cm genişlik içindir. Bu ölçüler çoğu derginin şekil kurallarını karşılar.</p><p><b>SVG</b> vektör dosyasıdır; Inkscape, Illustrator ya da Affinity'de açıp yazıları ve renkleri düzenleyebilirsiniz. <b>Etkileşimli HTML</b>, yakınlaştırma ve komşu vurgusu içeren tek bir dosyadır; e-postayla gönderilebilir ya da bir web sayfasına konabilir.</p><p>Veri sekmesindeki dışa aktarma, ağı Gephi (GEXF, ekrandaki konum ve renklerle), Cytoscape ve igraph (GraphML), Pajek (.net) ve UCINET (DL) biçimlerinde verir.</p>",
+   "m": "<p><b>PNG</b> dosyaları 600 dpi çözünürlük bilgisiyle kaydedilir: tek sütun 8,5 cm, çift sütun 17,4 cm genişlik içindir. Bu ölçüler çoğu derginin şekil kurallarını karşılar.</p><p><b>SVG</b> vektör dosyasıdır; Inkscape, Illustrator ya da Affinity'de açıp yazıları ve renkleri düzenleyebilirsiniz. <b>Etkileşimli HTML</b>, yakınlaştırma ve komşu vurgusu içeren tek bir dosyadır; e-postayla gönderilebilir ya da bir web sayfasına konabilir.</p><p>Veri sekmesindeki dışa aktarma, ağı Gephi (GEXF, ekrandaki konum ve renklerle), Cytoscape ve igraph (GraphML), Pajek (.net) ve UCINET (DL) biçimlerinde verir.</p><p>Elle taşıdığınız grup adları ve büyütme kutuları bütün şekil dosyalarında yer alır. Büyütme kutusu olan şekil daha uzundur, genişliği aynı kalır.</p>",
    "git": "ag"
   },
   "derece": {
@@ -1646,7 +1661,7 @@
   "modTestY": {
    "g": "Testler",
    "b": "Topluluklar gerçek mi?",
-   "m": "<p>Louvain yöntemi rastgele bir ağda bile topluluk bulur ve modülerlik sıfırdan büyük çıkar. Bu yüzden Q değeri tek başına yorumlanmamalıdır (Guimerà vd., 2004). Testler sekmesindeki <b>topluluk yapısının anlamlılığı</b> testi, aynı derece dizisine sahip rastgele ağlarda toplulukları yeniden bulur ve gözlenen Q değerini onlarla karşılaştırır.</p><p>Test, Gruplar sekmesinde seçili yöntem ve çözünürlükle açılır. <b>Hesaplama biçimi</b> kutusundan başka bir yöntem seçilebilir. Yönlü yöntemlerde yönlü modülerlik kullanılır ve rastgele ağlarda giriş ve çıkış dereceleri ayrı ayrı korunur. Ağırlıklı ağda bağ ağırlıkları kullanılır, istenirse kapatılabilir. Infomap modülerliğe dayanmadığı için bu testle sınanamaz, o seçiliyken Leiden kullanılır.</p>",
+   "m": "<p>Louvain yöntemi rastgele bir ağda bile topluluk bulur ve modülerlik sıfırdan büyük çıkar. Bu yüzden Q değeri tek başına yorumlanmamalıdır (Guimerà vd., 2004). Testler sekmesindeki <b>topluluk yapısının anlamlılığı</b> testi, aynı derece dizisine sahip rastgele ağlarda toplulukları yeniden bulur ve gözlenen Q değerini onlarla karşılaştırır.</p><p>Test, Gruplar sekmesinde seçili yöntem ve çözünürlükle açılır. <b>Hesaplama biçimi</b> kutusundan başka bir yöntem seçilebilir. Yönlü yöntemlerde yönlü modülerlik kullanılır ve rastgele ağlarda giriş ve çıkış dereceleri ayrı ayrı korunur. Ağırlıklı ağda bağ ağırlıkları kullanılır, istenirse kapatılabilir. Infomap modülerliğe dayanmadığı için bu testle sınanamaz, o seçiliyken Leiden kullanılır.</p><p><b>Nasıl yapılır?</b></p><ol><li><b>Gruplar</b> sekmesinde topluluk yöntemini ve çözünürlüğü seçin.</li><li><b>Testler</b> sekmesinde <b>Topluluk yapısının anlamlılığı</b> testini açın.</li><li><b>Hesaplama biçimi</b> kutusunu olduğu gibi bırakırsanız Gruplar sekmesindeki yöntem kullanılır. Yönlü ağda yönlü bir yöntem seçin.</li><li>Bağların büyüklüğü önemliyse <b>Bağ ağırlıklarını kullan</b> kutusunu işaretli bırakın.</li><li>Permütasyon sayısını seçip <b>Testleri çalıştır</b> düğmesine basın.</li></ol><p>Gözlenen Q rastgele ağların ortalamasından büyük ve p küçükse topluluklar rastlantıyla açıklanamaz. Q rastgele ağlardan küçükse program topluluk bulmuş olsa da bunlara güvenmeyin.</p>",
    "git": "test"
   },
   "raporY": {
@@ -1669,6 +1684,7 @@
    "agAnalizi",
    "nedir",
    "ilkAdim",
+   "yeniliklerY",
    "kaydetY",
    "katmanVeriY",
    "veriHazirlama",
@@ -1682,7 +1698,10 @@
    "katmanY",
    "cakismaY",
    "haritaY",
+   "buyutmeY",
+   "panelHarfY",
    "renkBoyut",
+   "grupAdY",
    "etiketY",
    "dugumIslemY",
    "kenarIslemY",
@@ -1725,7 +1744,7 @@
   "kaydetY": {
    "g": "Başlarken",
    "b": "Kaydetmek ve kaldığınız yerden sürdürmek",
-   "m": "<p>Ağ Masası çalışmanızı bu tarayıcıda kendiliğinden saklar; ancak tarayıcı verileri silinirse ya da başka bir bilgisayarda çalışmak isterseniz bir dosyaya ihtiyacınız olur. Üst çubuktaki <b>Kaydet</b> düğmesi (ya da Ctrl+S) her şeyi tek bir <b>.agm</b> dosyasına indirir.</p><p>Dosyada yalnız veriler değil, çalışma ortamınız da bulunur: düğümler, ilişkiler, özellikler, çizim ayarları ve elle taşıdığınız düğüm konumları; açık olan sekme, yakınlaştırma ve seçili düğüm; ölçü, grup ve test sekmelerindeki seçimleriniz; düğmeyle hesaplattığınız küçük dünya, dayanıklılık, QAP ve test sonuçları; son 30 geri alma adımı.</p><p>Dosyayı <b>Dosya</b> menüsündeki <b>Proje dosyası aç</b> ile ya da sayfanın üstüne sürükleyip bırakarak açtığınızda, kaldığınız yerden sürdürürsünüz. Eski proje dosyaları (.ag.json) da açılır.</p><p>.agm dosyası düz metin (JSON) biçimindedir; verileriniz yalnız sizin bilgisayarınızda kalır, hiçbir sunucuya gönderilmez.</p>"
+   "m": "<p>Ağ Masası çalışmanızı bu tarayıcıda kendiliğinden saklar; ancak tarayıcı verileri silinirse ya da başka bir bilgisayarda çalışmak isterseniz bir dosyaya ihtiyacınız olur. Üst çubuktaki <b>Kaydet</b> düğmesi (ya da Ctrl+S) her şeyi tek bir <b>.agm</b> dosyasına indirir.</p><p>Dosyada yalnız veriler değil, çalışma ortamınız da bulunur: düğümler, ilişkiler, özellikler, çizim ayarları ve elle taşıdığınız düğüm konumları; açık olan sekme, yakınlaştırma ve seçili düğüm; ölçü, grup ve test sekmelerindeki seçimleriniz; düğmeyle hesaplattığınız küçük dünya, dayanıklılık, QAP ve test sonuçları; son 30 geri alma adımı.</p><p>Dosyayı <b>Dosya</b> menüsündeki <b>Proje dosyası aç</b> ile ya da sayfanın üstüne sürükleyip bırakarak açtığınızda, kaldığınız yerden sürdürürsünüz. Eski proje dosyaları (.ag.json) da açılır.</p><p>.agm dosyası düz metin (JSON) biçimindedir; verileriniz yalnız sizin bilgisayarınızda kalır, hiçbir sunucuya gönderilmez.</p><p>Büyütme kutuları, bölüm işaretleri ve başlıkları ile elle taşınan grup adları da .agm dosyasına kaydedilir.</p>"
   },
   "katmanY": {
    "g": "Çizim",
@@ -1750,8 +1769,30 @@
   "cekirdekYuruyusY": {
    "g": "Yapı",
    "b": "Yönlü ve ağırlıklı çekirdek-çevre",
-   "m": "<p>Ticaret ya da göç gibi ağlarda bağın yönü ve büyüklüğü önemlidir. Kesikli model bunları kullanmaz. Yapı sekmesinde yöntem olarak <b>rastgele yürüyüş</b> seçildiğinde Della Rossa, Dercole ve Piccardi'nin (2013) çekirdek-çevre profili hesaplanır.</p><p>Ağda bağları izleyerek dolaşan birini düşünün. Bağın yönünde ilerler ve ağırlığı büyük bağları daha sık seçer. Çevredeki düğümler birbirine pek bağlı olmadığı için, çevreye uğrayan yürüyüşçü hemen çekirdeğe döner. Yöntem en zayıf düğümden başlar ve her adımda, yürüyüşçünün seçilen kümede kalma olasılığını (α) en az artıran düğümü ekler. Sona kalan düğümler çekirdektir.</p><ul><li><b>Çekirdeklik:</b> düğüm eklendiğinde ulaşılan α değeri. 0 en dış çevre, 1 en içteki çekirdektir.</li><li><b>C:</b> ağın bütünü için merkezileşme. Yıldız ağda 1, tam ağda 0 çıkar.</li><li><b>Eşik:</b> çekirdek ile çevreyi ayıran α değeri. Kaydırıcıyla değiştirdiğinizde çizim, tablo ve rapor birlikte yenilenir.</li></ul><p>Yöntem güçlü bağlı bir ağ ister, yani her düğümden her düğüme yönlü bir yol olmalıdır. Ağınız böyle değilse ya rastgele atlama eklenir ya da yalnız en büyük güçlü bağlı parça kullanılır. Hangisinin kullanıldığı ekranda ve raporda yazılır.</p>",
+   "m": "<p>Ticaret ya da göç gibi ağlarda bağın yönü ve büyüklüğü önemlidir. Kesikli model bunları kullanmaz. Yapı sekmesinde yöntem olarak <b>rastgele yürüyüş</b> seçildiğinde Della Rossa, Dercole ve Piccardi'nin (2013) çekirdek-çevre profili hesaplanır.</p><p>Ağda bağları izleyerek dolaşan birini düşünün. Bağın yönünde ilerler ve ağırlığı büyük bağları daha sık seçer. Çevredeki düğümler birbirine pek bağlı olmadığı için, çevreye uğrayan yürüyüşçü hemen çekirdeğe döner. Yöntem en zayıf düğümden başlar ve her adımda, yürüyüşçünün seçilen kümede kalma olasılığını (α) en az artıran düğümü ekler. Sona kalan düğümler çekirdektir.</p><ul><li><b>Çekirdeklik:</b> düğüm eklendiğinde ulaşılan α değeri. 0 en dış çevre, 1 en içteki çekirdektir.</li><li><b>C:</b> ağın bütünü için merkezileşme. Yıldız ağda 1, tam ağda 0 çıkar.</li><li><b>Eşik:</b> çekirdek ile çevreyi ayıran α değeri. Kaydırıcıyla değiştirdiğinizde çizim, tablo ve rapor birlikte yenilenir.</li></ul><p>Yöntem güçlü bağlı bir ağ ister, yani her düğümden her düğüme yönlü bir yol olmalıdır. Ağınız böyle değilse ya rastgele atlama eklenir ya da yalnız en büyük güçlü bağlı parça kullanılır. Hangisinin kullanıldığı ekranda ve raporda yazılır.</p><p><b>Nasıl yapılır?</b></p><ol><li><b>Yapı</b> sekmesini açın.</li><li><b>Yöntem</b> kutusundan <b>Yönlü ve ağırlıklı: rastgele yürüyüş</b> seçeneğini seçin. Hesap kendiliğinden yapılır.</li><li>C değerini ve profil eğrisini okuyun. Eğri uzun süre düşük kalıp sonda dikleşiyorsa çekirdek-çevre yapısı belirgindir. Kesikli çizgi olan tam ağa yaklaşıyorsa yapı zayıftır.</li><li><b>Eşik α</b> kaydırıcısıyla çekirdeğin ne kadar dar olacağını belirleyin. Seçtiğiniz eşiği makalede yazın.</li><li>Ağ güçlü bağlı değilse <b>Güçlü bağlı olmayan ağ</b> kutusundan bütün ağı ya da yalnız en büyük güçlü bağlı parçayı seçin.</li><li>Çizimde çekirdeği renkle göstermek için Ağ sekmesinde rengi <b>Çekirdek-çevre</b> yapın.</li></ol><p>\"Dikkat\" ile başlayan bir uyarı çıkarsa, çok ziyaret edilen bir düğüm çevreye yakın sıralanmış demektir. Sonucu PageRank ile karşılaştırın.</p>",
    "git": "yapi"
+  },
+  "buyutmeY": {
+   "g": "Çizim",
+   "b": "Büyütme kutusu: sıkışık yeri yakından göstermek",
+   "s": "buyutme",
+   "sa": "Gemi söküm ağı. Dörtgenle gösterilen iki yer, aynı şeklin altında büyütülmüş olarak yeniden çizilir.",
+   "m": "<p>Avrupa gibi küçük bir alanda çok düğüm varsa adlar okunmaz. Büyütme kutusu o yeri aynı şeklin altında yakından gösterir. Böylece ikinci bir şekil hazırlamanız gerekmez.</p><p><b>Kutu eklemek</b></p><ol><li>Ağ sekmesinde çizimin üstündeki <b>Büyütme kutusu ekle</b> düğmesine basın. İmleç artı işaretine döner.</li><li>Büyütmek istediğiniz yerin bir köşesine basın, basılı tutarak karşı köşeye sürükleyin ve bırakın.</li><li>Büyütülmüş bölüm altta belirir. Vazgeçmek için çizmeden önce Esc tuşuna basın.</li></ol><p><b>Sonradan değiştirmek</b></p><ul><li><b>Taşımak:</b> dörtgeni kenarından ya da işaretinden tutup sürükleyin.</li><li><b>Boyutlandırmak:</b> köşelerdeki küçük karelerden çekin.</li><li><b>Silmek:</b> sağdaki panelde, <b>Büyütme kutuları</b> başlığının altındaki <b>Sil</b> düğmesine basın.</li><li><b>Geri almak:</b> Ctrl+Z.</li></ul><p><b>Bilmeniz gerekenler</b></p><ul><li>Bir çizimde en çok üç kutu olabilir. Çok geniş dörtgen kabul edilmez, çünkü büyütülmüş olmaz.</li><li>Daireler ve bağlar her bölümde aynı ölçektedir, yalnız aralarındaki uzaklık büyür. Bu yüzden tek açıklama kutusu yeter.</li><li>Kutudaki düğümlerin adı ana çizimde yinelenmez, altta yazılır.</li><li>Haritada kutu aynı coğrafi yerde kalır. Üst çubuktan başka bir ilişki ya da yıl seçerek aynı bölgeyi karşılaştırabilirsiniz.</li><li>Öteki yerleşimlerde düğümler yeniden dizilirse kutu, içindeki düğümleri izler.</li><li>Kutular her yerleşim için ayrı tutulur. Haritada çizdiğiniz kutu kuvvet yerleşiminde görünmez, haritaya dönünce geri gelir.</li></ul><p>Kutular .agm dosyasına kaydedilir. PNG, SVG, etkileşimli HTML ve Word raporunda da yer alır.</p>"
+  },
+  "panelHarfY": {
+   "g": "Çizim",
+   "b": "Bölüm işaretleri ve başlıkları: (a), (b), (c)",
+   "m": "<p>Büyütme kutusu eklediğinizde ana çizime (a), büyütülmüş bölümlere (b), (c), (d) işareti kendiliğinden verilir. Her derginin kuralı farklı olduğu için işaretleri de başlıkları da değiştirebilirsiniz. Ayarlar Ağ sekmesinin sağındaki panelde, <b>Büyütme kutuları</b> başlığının altındadır.</p><p><b>Bütün işaretlerin biçimini değiştirmek</b></p><p><b>İşaret biçimi</b> listesinden (a), a), a, (A), A), A, (1), 1 ya da <b>İşaret yok</b> seçin. İşaret yok seçilirse dörtgenin üstüne bölümün başlığı yazılır, böylece hangi bölümün nereye ait olduğu yine anlaşılır.</p><p><b>Tek bir işareti değiştirmek</b></p><ol><li>O bölümün sol üstündeki küçük kutuya tıklayın.</li><li>İstediğinizi yazın, örneğin <b>Panel 1</b>, ve Enter tuşuna basın. Dörtgenin üstündeki işaret de birlikte değişir.</li></ol><p>Listeden yeni bir biçim seçerseniz elle yazdığınız işaretler silinir.</p><p><b>Başlık</b></p><ul><li><b>Otomatik başlık:</b> haritada bölge adı, öteki yerleşimlerde çoğunluktaki grubun ya da en büyük düğümün adı yazılır.</li><li><b>Kendim yazacağım:</b> başlığı siz yazarsınız ve kutuyu taşısanız da değişmez.</li></ul><p>Kısa yol olarak çizimdeki başlığa tıklayın, sağdaki başlık alanı açılır.</p><p>Otomatik başlığı yayımlamadan önce okuyun. Dörtgen birkaç bölgeye yayılıyorsa ad uzun olur. Örneğin Yunanistan, Türkiye ve Mısır birlikte seçildiyse \"Doğu Akdeniz\" yazmak daha iyidir.</p>"
+  },
+  "grupAdY": {
+   "g": "Çizim",
+   "b": "Grup adlarını taşımak",
+   "m": "<p>Topluluk ve grup adları, düğümlerle çakışmayacak bir yere kendiliğinden yazılır. Beğenmediğiniz bir adı fareyle taşıyabilirsiniz.</p><ol><li>Ağ sekmesinde <b>Grup adları</b> ayarının açık olduğundan emin olun.</li><li>İmleci adın üstüne getirin. İmleç dört yönlü oka döner.</li><li>Basılı tutup istediğiniz yere sürükleyin ve bırakın. Dokunmatik ekranda parmağınızla da yapabilirsiniz.</li></ol><p>Ad grubuna bağlı kalır, düğümler taşınınca onlarla birlikte gelir. Taşıdığınız yer dosyaya kaydedilir ve PNG, SVG, HTML ve Word çıktılarında da geçerlidir.</p><p>Bütün adları ilk yerlerine döndürmek için <b>Grup adlarını yerine al</b> düğmesine basın. Bu düğme yalnız en az bir ad taşındığında görünür. <b>Yeniden yerleştir</b> düğmesi ya da başka bir yerleşim seçmek de taşınan yerleri sıfırlar.</p><p>Adın kendisini değiştirmek için Gruplar sekmesindeki topluluk listesinde adın üstüne yazın.</p>"
+  },
+  "yeniliklerY": {
+   "g": "Başlarken",
+   "b": "Son sürümlerde neler eklendi?",
+   "m": "<p>Her yeniliğin nasıl kullanıldığı kendi konusunda adım adım anlatılır. Konuya soldaki listeden ya da arama kutusundan ulaşabilirsiniz.</p><p><b>1.5</b></p><ul><li><b>Büyütme kutusu:</b> sıkışık bir yer dörtgenle seçilir, aynı şeklin altında büyütülür. Konu: Büyütme kutusu.</li><li><b>Bölüm işaretleri ve başlıkları:</b> (a), (b), (c) işaretleri ve başlıklar değiştirilebilir. Konu: Bölüm işaretleri ve başlıkları.</li><li>Haritada yeri bulunamayan düğümler haritanın hemen altında gösterilir.</li></ul><p><b>1.4</b></p><ul><li><b>Yönlü ve ağırlıklı çekirdek-çevre:</b> Della Rossa, Dercole ve Piccardi'nin (2013) rastgele yürüyüş profili. Konu: Yönlü ve ağırlıklı çekirdek-çevre.</li><li><b>Yönlü topluluk testi:</b> topluluk yapısının anlamlılığı bağların yönü ve ağırlığıyla sınanabilir. Konu: Topluluklar gerçek mi?</li><li><b>Taşınabilen grup adları:</b> Konu: Grup adlarını taşımak.</li><li><b>p değerleri:</b> bütün permütasyon testlerinde p = (b + 1) / (R + 1) kullanılır ve hiçbir zaman sıfır çıkmaz. Eski dosyalardaki p değerleri açılırken yeni kurala çevrilir. Konu: Permütasyon p değerini okumak.</li></ul><p>1.4.0 ile 1.4.2 arasındaki sürümlerde yönlü çekirdek-çevre hesabı yaptıysanız ve ağınız güçlü bağlı değilse hesabı yineleyin. O sürümlerde bazı merkez düğümler yanlışlıkla çevreye yakın sıralanabiliyordu. Hata 1.4.3 sürümünde düzeltildi.</p>"
   }
  },
  "formul": {

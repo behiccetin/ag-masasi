@@ -981,7 +981,14 @@
   "cpBlokYonlu": "<p>The share of possible ties present in each block. In a directed network the row is the source and the column the target, so ties from core to periphery and from periphery to core appear separately. In a weighted network the share of each block in the total weight is also given.</p>",
   "cpCekirdeklik": "<p>The α value reached when the node entered the profile. 0 is the outermost periphery and 1 the innermost core.</p>",
   "modHesap": "<p>By default the method and resolution you selected in the Groups tab are used, so the community structure you report is the one tested. You can choose another calculation.</p><p><b>Undirected:</b> the direction of ties is ignored.</p><p><b>Directed:</b> the Leicht & Newman (2008) modularity is used. In the reference networks every node keeps both its in-degree and its out-degree. Communities are searched with directed Louvain or Leiden.</p>",
-  "modAgirlik": "<p>When on, modularity is calculated with tie weights. In the directed calculation weights move with the source node during swapping, so every node keeps its out-strength but not its in-strength. In the undirected calculation the weights themselves are kept, but node strengths may change.</p>"
+  "modAgirlik": "<p>When on, modularity is calculated with tie weights. In the directed calculation weights move with the source node during swapping, so every node keeps its out-strength but not its in-strength. In the undirected calculation the weights themselves are kept, but node strengths may change.</p>",
+  "grupAdSifir": "<p>Puts all the group names you moved back to the places found by the program. To correct a single name, just drag it again.</p>",
+  "kutuAna": "<p>The label and title of the large drawing at the top. Both can be changed. If you clear the title, only the label, for example (a), remains.</p>",
+  "kutuBaslik": "<p><b>Automatic title:</b> on a map it is the region of the countries in the box (\"Eastern Asia\"), in other layouts the name of the majority group or the largest node (\"Türkiye and surroundings\"). It is renewed when you move the box.</p><p><b>I will write it:</b> the title you type stays the same even if you move the box. Typing directly in the field below switches to this option.</p>",
+  "kutuBilgi": "<p>The number of nodes in the box and how many times distances are magnified. A smaller rectangle gives a larger magnification.</p><p>If some <b>names did not fit</b>, make the rectangle a little smaller or add a second box. On a map nodes are counted by their real place. Flags in the main map are pushed aside so that they do not overlap, so a country seen slightly outside the rectangle may also appear in the box.</p>",
+  "kutuDagildi": "<p>In layouts other than the map a box follows the nodes inside it. If the nodes have spread over more than half of the drawing, magnifying makes no sense and the box is not shown. It is not deleted and returns when the nodes come together again.</p>",
+  "cpBuyukluk": "<p>The number of nodes whose coreness is at or above the threshold. The number on the right is all nodes in the calculation. A higher threshold gives a smaller core.</p>",
+  "cpDikkat": "<p>This warning appears when a node that is visited often is ranked near the periphery instead of the core. The method does not answer \"how important is this node\" but \"how tied are these nodes among themselves\". A hub whose ties all go to weak nodes may therefore fall behind.</p><p>Before reporting it, check the PageRank order in the Measures tab and repeat the calculation with the strongly connected part.</p>"
  },
  "yontem": {
   "baslik": "Draft method section",
@@ -1079,7 +1086,7 @@
   "devam": "Where you left off:",
   "devamBtn": "Return to the network",
   "atlasBaslik": "Network atlas",
-  "atlasAlt": "Six basic structures you can find with the tool. Each figure was computed and drawn from a fictional network with the tool's own methods. Click a figure to enlarge it; the link in the caption takes you to the tab.",
+  "atlasAlt": "Six basic structures you can find with the tool, and one drawing example. The figures were computed and drawn with the tool's own methods. The maps show real ship recycling data, the others fictional networks. Click a figure to enlarge it. The link in the caption takes you to the tab.",
   "atlas": [
    [
     "topluluk",
@@ -1123,6 +1130,14 @@
     "The communities network as an adjacency matrix sorted by community. Dark squares on the diagonal show density within groups, scattered dots the ties between groups.",
     "grup",
     "matrisGorunum"
+   ],
+   [
+    "buyutme",
+    "Magnifier box",
+    "A crowded area is selected with a rectangle and shown up close below in the same figure. Here the European and Asian parts of the ship recycling network are magnified. Circles and ties have the same scale in all three panels. You can change the labels (a), (b), (c) and the titles. Boxes can be used in every layout.",
+    "ag",
+    "buyutmeY",
+    "filiz2026"
    ]
   ],
   "akisBaslik": "One analysis, start to finish",
@@ -1461,7 +1476,7 @@
   "haritaY": {
    "g": "Drawing",
    "b": "Networks on a map and flags",
-   "m": "<p>In trade, migration, transport or collaboration networks the geographic position of nodes is part of the meaning. When <b>On a map</b> is chosen as the layout in the Network tab, nodes are placed at their locations and ties are drawn over the map.</p><ul><li><b>World and continents:</b> nodes are countries, recognised by ISO code (TUR, TR) or by Turkish or English name (\"ABD\", \"USA\", \"Türkiye\", \"Turkey\" count as the same country).</li><li><b>Regions of a country:</b> the provinces, states or regions of every country are embedded. In Türkiye provinces match by name or plate number (06, 6, TR-06).</li><li><b>Latitude and longitude:</b> for points at any scale such as cities, districts, ports or factories, two numeric attributes are chosen; country borders are drawn in the background.</li><li><b>My own map:</b> any GeoJSON file with district, neighbourhood or statistical region boundaries can be loaded; the field holding the region name is found automatically.</li></ul><p>If the nodes are countries they can be shown <b>with flags</b>; the colour group shows in the ring around the flag. Maps come from Natural Earth (public domain) and flags from flag-icons (MIT licence); both are embedded, so no internet connection is needed.</p>",
+   "m": "<p>In trade, migration, transport or collaboration networks the geographic position of nodes is part of the meaning. When <b>On a map</b> is chosen as the layout in the Network tab, nodes are placed at their locations and ties are drawn over the map.</p><ul><li><b>World and continents:</b> nodes are countries, recognised by ISO code (TUR, TR) or by Turkish or English name (\"ABD\", \"USA\", \"Türkiye\", \"Turkey\" count as the same country).</li><li><b>Regions of a country:</b> the provinces, states or regions of every country are embedded. In Türkiye provinces match by name or plate number (06, 6, TR-06).</li><li><b>Latitude and longitude:</b> for points at any scale such as cities, districts, ports or factories, two numeric attributes are chosen; country borders are drawn in the background.</li><li><b>My own map:</b> any GeoJSON file with district, neighbourhood or statistical region boundaries can be loaded; the field holding the region name is found automatically.</li></ul><p>If the nodes are countries they can be shown <b>with flags</b>; the colour group shows in the ring around the flag. Maps come from Natural Earth (public domain) and flags from flag-icons (MIT licence); both are embedded, so no internet connection is needed.</p><p>Nodes whose place is not found are shown below the map on the left and listed in the panel on the right. Correct the name and the node moves to its place.</p><p>To make crowded areas such as Europe readable, see the topic <b>Magnifier box</b>.</p>",
    "s": "harita",
    "git": "ag"
   },
@@ -1475,7 +1490,7 @@
   "etiketY": {
    "g": "Drawing",
    "b": "Labels",
-   "m": "<p>Overlapping labels are the biggest reason network figures become unreadable. Ağ Masası places labels starting from the largest node: for each label it tries the right, left, top and bottom of the node; the label is written if it does not clash with another label or node and hidden if no place fits.</p><p>The number of hidden labels appears in the quality panel. On screen the name appears when you hover over a node, and the label of the node you select is always written. Labels have a white halo so they stay readable over ties.</p><p>For journal figures 10-20 labels are usually enough; the other nodes can be given in a table.</p>",
+   "m": "<p>Overlapping labels are the biggest reason network figures become unreadable. Ağ Masası places labels starting from the largest node: for each label it tries the right, left, top and bottom of the node; the label is written if it does not clash with another label or node and hidden if no place fits.</p><p>The number of hidden labels appears in the quality panel. On screen the name appears when you hover over a node, and the label of the node you select is always written. Labels have a white halo so they stay readable over ties.</p><p>For journal figures 10-20 labels are usually enough; the other nodes can be given in a table.</p><p>If names still do not fit in a crowded area, put that area in a <b>magnifier box</b>. Inside a box, names with no room nearby are written a little further away and joined to their node with a thin line.</p>",
    "git": "ag"
   },
   "stillerY": {
@@ -1494,7 +1509,7 @@
   "disaAktarY": {
    "g": "Drawing",
    "b": "Exporting figures and data",
-   "m": "<p><b>PNG</b> files are saved with 600 dpi resolution information: single column for an 8.5 cm width, double column for 17.4 cm. These sizes meet the figure rules of most journals.</p><p><b>SVG</b> is a vector file; open it in Inkscape, Illustrator or Affinity to edit text and colours. <b>Interactive HTML</b> is a single file with zoom and neighbour highlighting that can be emailed or put on a web page.</p><p>The export on the Data tab gives the network for Gephi (GEXF, with on-screen positions and colours), Cytoscape and igraph (GraphML), Pajek (.net) and UCINET (DL).</p>",
+   "m": "<p><b>PNG</b> files are saved with 600 dpi resolution information: single column for an 8.5 cm width, double column for 17.4 cm. These sizes meet the figure rules of most journals.</p><p><b>SVG</b> is a vector file; open it in Inkscape, Illustrator or Affinity to edit text and colours. <b>Interactive HTML</b> is a single file with zoom and neighbour highlighting that can be emailed or put on a web page.</p><p>The export on the Data tab gives the network for Gephi (GEXF, with on-screen positions and colours), Cytoscape and igraph (GraphML), Pajek (.net) and UCINET (DL).</p><p>Group names you moved and magnifier boxes are included in all figure files. A figure with magnifier boxes is taller, its width stays the same.</p>",
    "git": "ag"
   },
   "derece": {
@@ -1646,7 +1661,7 @@
   "modTestY": {
    "g": "Tests",
    "b": "Are the communities real?",
-   "m": "<p>The Louvain method finds communities even in a random network, and modularity comes out above zero. So Q should not be read alone (Guimerà et al., 2004). The <b>significance of community structure</b> test in the Tests tab searches for communities again in random networks with the same degree sequence and compares the observed Q with them.</p><p>The test opens with the method and resolution selected in the Groups tab. Another method can be chosen in the <b>Calculation</b> box. Directed methods use directed modularity, and the random networks keep in-degrees and out-degrees separately. In a weighted network tie weights are used and can be switched off. Infomap is not based on modularity and cannot be tested here, so Leiden is used when it is selected.</p>",
+   "m": "<p>The Louvain method finds communities even in a random network, and modularity comes out above zero. So Q should not be read alone (Guimerà et al., 2004). The <b>significance of community structure</b> test in the Tests tab searches for communities again in random networks with the same degree sequence and compares the observed Q with them.</p><p>The test opens with the method and resolution selected in the Groups tab. Another method can be chosen in the <b>Calculation</b> box. Directed methods use directed modularity, and the random networks keep in-degrees and out-degrees separately. In a weighted network tie weights are used and can be switched off. Infomap is not based on modularity and cannot be tested here, so Leiden is used when it is selected.</p><p><b>How to do it</b></p><ol><li>Choose the community method and resolution in the <b>Groups</b> tab.</li><li>Open the test <b>Significance of community structure</b> in the <b>Tests</b> tab.</li><li>If you leave the <b>Calculation</b> box as it is, the method of the Groups tab is used. For a directed network choose a directed method.</li><li>If the size of ties matters, keep <b>Use tie weights</b> ticked.</li><li>Choose the number of permutations and press <b>Run tests</b>.</li></ol><p>If the observed Q is larger than the mean of the random networks and p is small, the communities cannot be explained by chance. If Q is smaller than in random networks, do not rely on the communities even though the program found some.</p>",
    "git": "test"
   },
   "raporY": {
@@ -1669,6 +1684,7 @@
    "agAnalizi",
    "nedir",
    "ilkAdim",
+   "yeniliklerY",
    "kaydetY",
    "katmanVeriY",
    "veriHazirlama",
@@ -1682,7 +1698,10 @@
    "katmanY",
    "cakismaY",
    "haritaY",
+   "buyutmeY",
+   "panelHarfY",
    "renkBoyut",
+   "grupAdY",
    "etiketY",
    "dugumIslemY",
    "kenarIslemY",
@@ -1725,7 +1744,7 @@
   "kaydetY": {
    "g": "Getting started",
    "b": "Saving and continuing where you left off",
-   "m": "<p>Ağ Masası keeps your work in this browser automatically, but you need a file if the browser data are cleared or you want to work on another computer. The <b>Save</b> button in the top bar (or Ctrl+S) downloads everything as a single <b>.agm</b> file.</p><p>The file holds not only the data but also your workspace: nodes, relations, attributes, drawing settings and the node positions you moved by hand; the open tab, the zoom and the selected node; your choices in the measures, groups and tests tabs; the small-world, robustness, QAP and test results you computed with a button; and the last 30 undo steps.</p><p>When you open the file with <b>Open project file</b> in the <b>File</b> menu, or by dragging it onto the page, you continue where you left off. Older project files (.ag.json) also open.</p><p>An .agm file is plain text (JSON); your data stay on your computer only and are never sent to a server.</p>"
+   "m": "<p>Ağ Masası keeps your work in this browser automatically, but you need a file if the browser data are cleared or you want to work on another computer. The <b>Save</b> button in the top bar (or Ctrl+S) downloads everything as a single <b>.agm</b> file.</p><p>The file holds not only the data but also your workspace: nodes, relations, attributes, drawing settings and the node positions you moved by hand; the open tab, the zoom and the selected node; your choices in the measures, groups and tests tabs; the small-world, robustness, QAP and test results you computed with a button; and the last 30 undo steps.</p><p>When you open the file with <b>Open project file</b> in the <b>File</b> menu, or by dragging it onto the page, you continue where you left off. Older project files (.ag.json) also open.</p><p>An .agm file is plain text (JSON); your data stay on your computer only and are never sent to a server.</p><p>Magnifier boxes, panel labels and titles, and group names you moved are also saved in the .agm file.</p>"
   },
   "katmanY": {
    "g": "Drawing",
@@ -1750,8 +1769,30 @@
   "cekirdekYuruyusY": {
    "g": "Structure",
    "b": "Directed and weighted core-periphery",
-   "m": "<p>In networks such as trade or migration the direction and size of a tie matter. The discrete model does not use them. When the <b>random walk</b> method is chosen in the Structure tab, the core-periphery profile of Della Rossa, Dercole and Piccardi (2013) is computed.</p><p>Imagine someone wandering through the network along its ties, moving in the direction of the tie and choosing heavier ties more often. Because peripheral nodes are hardly tied to each other, a walker who visits the periphery returns to the core at once. The method starts from the weakest node and at each step adds the node that least raises the probability that the walker stays in the selected set (α). The nodes left to the end are the core.</p><ul><li><b>Coreness:</b> the α value reached when the node was added. 0 is the outermost periphery and 1 the innermost core.</li><li><b>C:</b> centralisation of the whole network. It is 1 in a star and 0 in a complete network.</li><li><b>Threshold:</b> the α value separating core and periphery. When you move the slider, the drawing, the table and the report are updated together.</li></ul><p>The method needs a strongly connected network, meaning a directed path from every node to every other node. If yours is not, either random jumps are added or only the largest strongly connected part is used. The screen and the report state which one was used.</p>",
+   "m": "<p>In networks such as trade or migration the direction and size of a tie matter. The discrete model does not use them. When the <b>random walk</b> method is chosen in the Structure tab, the core-periphery profile of Della Rossa, Dercole and Piccardi (2013) is computed.</p><p>Imagine someone wandering through the network along its ties, moving in the direction of the tie and choosing heavier ties more often. Because peripheral nodes are hardly tied to each other, a walker who visits the periphery returns to the core at once. The method starts from the weakest node and at each step adds the node that least raises the probability that the walker stays in the selected set (α). The nodes left to the end are the core.</p><ul><li><b>Coreness:</b> the α value reached when the node was added. 0 is the outermost periphery and 1 the innermost core.</li><li><b>C:</b> centralisation of the whole network. It is 1 in a star and 0 in a complete network.</li><li><b>Threshold:</b> the α value separating core and periphery. When you move the slider, the drawing, the table and the report are updated together.</li></ul><p>The method needs a strongly connected network, meaning a directed path from every node to every other node. If yours is not, either random jumps are added or only the largest strongly connected part is used. The screen and the report state which one was used.</p><p><b>How to do it</b></p><ol><li>Open the <b>Structure</b> tab.</li><li>Choose <b>Directed and weighted: random walk</b> in the <b>Method</b> box. The calculation runs by itself.</li><li>Read C and the profile curve. If the curve stays low for long and rises steeply at the end, the core-periphery structure is clear. If it is close to the dashed line of the complete network, the structure is weak.</li><li>Set how small the core should be with the <b>Threshold α</b> slider. Report the threshold you choose.</li><li>If the network is not strongly connected, choose the whole network or only the largest strongly connected part in the box <b>Network that is not strongly connected</b>.</li><li>To show the core by colour, set the colour to <b>Core-periphery</b> in the Network tab.</li></ol><p>A warning that starts with \"Caution\" means that a node visited often was ranked near the periphery. Compare the result with PageRank.</p>",
    "git": "yapi"
+  },
+  "buyutmeY": {
+   "g": "Drawing",
+   "b": "Magnifier box: showing a crowded area up close",
+   "s": "buyutme",
+   "sa": "Ship recycling network. The two areas marked with rectangles are drawn again, magnified, below in the same figure.",
+   "m": "<p>When a small area such as Europe holds many nodes, names cannot be read. A magnifier box shows that area up close, below in the same figure, so you do not need a second figure.</p><p><b>Adding a box</b></p><ol><li>In the Network tab press <b>Add magnifier box</b> above the drawing. The cursor turns into a cross.</li><li>Press on one corner of the area, hold and drag to the opposite corner, then release.</li><li>The magnified panel appears below. To give up before drawing, press Esc.</li></ol><p><b>Changing it later</b></p><ul><li><b>Move:</b> drag the rectangle by its edge or label.</li><li><b>Resize:</b> pull the small squares at the corners.</li><li><b>Delete:</b> press <b>Delete</b> under <b>Magnifier boxes</b> in the panel on the right.</li><li><b>Undo:</b> Ctrl+Z.</li></ul><p><b>Good to know</b></p><ul><li>A drawing can have at most three boxes. A very large rectangle is not accepted because it would not be magnified.</li><li>Circles and ties have the same scale in every panel, only the distances grow. One legend is therefore enough.</li><li>Names of nodes in a box are written below and not repeated in the main drawing.</li><li>On a map the box stays at the same geographic place. Choose another relation or year in the top bar to compare the same region.</li><li>In other layouts the box follows the nodes inside it when they are rearranged.</li><li>Boxes are kept separately for each layout. A box drawn on the map is not shown in the force layout and returns when you go back to the map.</li></ul><p>Boxes are saved in the .agm file and included in the PNG, SVG, interactive HTML and Word outputs.</p>"
+  },
+  "panelHarfY": {
+   "g": "Drawing",
+   "b": "Panel labels and titles: (a), (b), (c)",
+   "m": "<p>When you add a magnifier box the main drawing is labelled (a) and the magnified panels (b), (c), (d) automatically. Journals have different rules, so both labels and titles can be changed. The settings are in the panel on the right of the Network tab, under <b>Magnifier boxes</b>.</p><p><b>Changing the style of all labels</b></p><p>Choose (a), a), a, (A), A), A, (1), 1 or <b>No label</b> in the <b>Label style</b> list. With no label, the panel title is written above the rectangle, so readers can still match them.</p><p><b>Changing one label</b></p><ol><li>Click the small field at the top left of that panel.</li><li>Type what you want, for example <b>Panel 1</b>, and press Enter. The label on the rectangle changes too.</li></ol><p>Choosing a new style in the list clears labels typed by hand.</p><p><b>Title</b></p><ul><li><b>Automatic title:</b> the region name on a map, the name of the majority group or the largest node in other layouts.</li><li><b>I will write it:</b> you type the title and it stays the same even if you move the box.</li></ul><p>As a shortcut, click the title in the drawing to open its field on the right.</p><p>Read the automatic title before publishing. If the rectangle covers several regions the name becomes long. For Greece, Türkiye and Egypt together, for example, \"Eastern Mediterranean\" is better.</p>"
+  },
+  "grupAdY": {
+   "g": "Drawing",
+   "b": "Moving group names",
+   "m": "<p>Community and group names are placed automatically where they do not clash with nodes. You can move a name with the mouse.</p><ol><li>In the Network tab make sure <b>Group names</b> is on.</li><li>Point at the name. The cursor turns into a four-way arrow.</li><li>Hold, drag it where you want and release. On a touch screen you can use your finger.</li></ol><p>The name stays attached to its group and follows when nodes move. The place is saved in the file and used in the PNG, SVG, HTML and Word outputs.</p><p>To return all names to their first places press <b>Put group names back</b>. The button is shown only when at least one name has been moved. Rearranging the layout or choosing another layout also resets the moved places.</p><p>To change the name itself, type over it in the community list in the Groups tab.</p>"
+  },
+  "yeniliklerY": {
+   "g": "Getting started",
+   "b": "What was added in recent versions?",
+   "m": "<p>How to use each addition is explained step by step in its own topic. Find the topic in the list on the left or with the search box.</p><p><b>1.5</b></p><ul><li><b>Magnifier box:</b> a crowded area is selected with a rectangle and magnified below in the same figure. Topic: Magnifier box.</li><li><b>Panel labels and titles:</b> the labels (a), (b), (c) and the titles can be changed. Topic: Panel labels and titles.</li><li>Nodes whose place on the map is not found are shown just below the map.</li></ul><p><b>1.4</b></p><ul><li><b>Directed and weighted core-periphery:</b> the random walk profile of Della Rossa, Dercole and Piccardi (2013). Topic: Directed and weighted core-periphery.</li><li><b>Directed community test:</b> the significance of the community structure can be tested with the direction and weight of ties. Topic: Are the communities real?</li><li><b>Movable group names:</b> Topic: Moving group names.</li><li><b>p values:</b> all permutation tests use p = (b + 1) / (R + 1), which is never zero. p values in older files are converted to the new rule when opened. Topic: Reading a permutation p value.</li></ul><p>If you ran the directed core-periphery calculation in versions 1.4.0 to 1.4.2 and your network is not strongly connected, run it again. In those versions some central nodes could wrongly be ranked near the periphery. This was corrected in version 1.4.3.</p>"
   }
  },
  "formul": {
