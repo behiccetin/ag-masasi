@@ -126,6 +126,7 @@
 #tuval svg .bkk[data-kt="1"],#tuval svg .bkk[data-kt="3"]{cursor:nesw-resize}
 #tuval svg .bkb{cursor:text}
 #tuval svg.vurgu .h,#tuval svg.vurgu .e,#tuval svg.vurgu .d,#tuval svg.vurgu .et,#tuval svg.vurgu .ga{opacity:.07;transition:opacity .12s}
+#tuval svg.vurgu .bi image{opacity:.07;transition:opacity .12s}
 #tuval svg.vurgu .on{opacity:1!important}
 #tuval svg .bul{stroke:#1f2421;stroke-width:3}
 .grafik svg{width:100%;height:auto}

@@ -1,7 +1,7 @@
 /* Ağ Masası · Öğr. Gör. Dr. Behiç ÇETİN, Dr. Taner FİLİZ · MIT Lisansı */
 
 /* ====================== DURUM ====================== */
-const SURUM='1.6.2';
+const SURUM='1.7.0';
 const KAYIT='agMasasi.v1';
 const S={P:null,dil:'tr',sekme:'giris',kilit:false,kaydedildi:false,sonuc:null,ver:0};
 const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)];
@@ -62,7 +62,7 @@ function projeDuzelt(p){const b=bosProje();p.v=1;p.ad=p.ad||b.ad;p.yonlu=!!p.yon
   for(const k of ['topluluk','cekirdek','ei','qap','omurga'])p[k]=Object.assign({},b[k],p[k]||{});
   {const c=p.cekirdek;if(c.yontem!=='yuruyus')c.yontem='kesikli';if(!(typeof c.alfa==='number'&&c.alfa>=0&&c.alfa<1))c.alfa=.5;if(c.kapsam!=='guclu')c.kapsam='hepsi'}
   p.qap.bagimsiz=Array.isArray(p.qap.bagimsiz)?p.qap.bagimsiz:[];p.topluluk.adlar=(Array.isArray(p.topluluk.adlar)?p.topluluk.adlar:[]).filter(x=>x&&typeof x.ad==='string'&&Array.isArray(x.uye));
-  karsDuzelt(p);
+  karsDuzelt(p);dgDuzelt(p);
   p.adAyri=(Array.isArray(p.adAyri)?p.adAyri:[]).filter(x=>Array.isArray(x)&&x.length===2&&ids.has(x[0])&&ids.has(x[1])&&x[0]!==x[1]);if(!p.adAyri.length)delete p.adAyri;
   p.ondalik=Math.min(6,Math.max(2,+p.ondalik||3));p.gunluk=Array.isArray(p.gunluk)?p.gunluk:[];p.rev=p.rev||0;return p}
 function gunlukEkle(m){P().gunluk.push({t:new Date().toISOString(),m})}

@@ -39,6 +39,7 @@ const VSEKIL={
   araci:()=>{const {G,araci}=VITRIN.araci();const ar=arasindalik(G,false).norm;const grup=G.ad.map((_,i)=>araci.includes(i)?'x':i<18?'a':'b');const G2={...G,ad:G.ad.map((a,i)=>araci.includes(i)?t('brokerN',araci.indexOf(i)+1):a)};
     return vitrinCiz(G2,{deger:ar,grup,alan:false,gad:false,etiket:2,zorunlu:araci,isaret:new Set(araci),tohum:3})},
   harita:()=>haritaSekil(false),buyutme:()=>kartaSigdir(haritaSekil(true)),yillar:()=>kartaSigdir(yillarSekil()),saglam:saglamSekil,
+  ...Object.fromEntries(['sankey','chord','arc','bundle','donut','hive','ego','pusula','serit','alluvial','cift'].flatMap(k=>[['dg_'+k,()=>dgOrnek(k)],['at_'+k,()=>kartaSigdir(dgOrnek(k))]])),
   matris:()=>{const {G}=VITRIN.topluluk();const T=toplulukBul(G,{tekrar:10});const d=G.U.map(L=>L.length);const sira=G.ad.map((_,i)=>i).sort((a,b)=>T.c[a]-T.c[b]||d[b]-d[a]);const m=matrisSvg(G,sira,T.c);const w=+m.match(/width="(\d+)"/)[1];
     return `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 800" width="1200" height="800"><rect width="1200" height="800" fill="#fff"/><g transform="translate(${(1200-760)/2},20) scale(${760/w})">${m.replace(/<\/?svg[^>]*>/g,'')}</g></svg>`}};
 function vSekil(k){return vitrinOb('s:'+k,()=>{try{return VSEKIL[k]()}catch(e){console.error(e);return ''}})}
@@ -110,7 +111,7 @@ function cizGiris(){const g=k=>tAlt('giris',k),p=P(),dolu=p.dugumler.length>0;co
   </div>`;
   $$('[data-garac]').forEach(b=>b.onclick=()=>{const a=b.dataset.garac;if(a==='devam'){sekmeAc('ag');return}if(a==='veri'){(async()=>{if(P().dugumler.length&&(await sor(t('startOwnQ',P().ad||''),t('newProject')))){once();S.P=bosProje();S.ver++;GORUNUM.konum=null;kaydet()}sekmeAc('veri')})();return}if(a==='atif'){atifPencere();return}ARAC[a]()});
   $$('[data-gkop]').forEach(b=>b.onclick=()=>kopyala(atifMetinleri()[b.dataset.gkop]));buyutmeBagla();seritBagla();bagla()}
-const SEKME_AD={veri:'tabData',ag:'tabNetwork',olcu:'tabMeasures',grup:'tabGroups',yapi:'tabStructure',kars:'tabCompare',test:'tabTests',rapor:'tabReport',yardim:'tabHelp'};
+const SEKME_AD={veri:'tabData',ag:'tabNetwork',diyagram:'tabDiagrams',olcu:'tabMeasures',grup:'tabGroups',yapi:'tabStructure',kars:'tabCompare',test:'tabTests',rapor:'tabReport',yardim:'tabHelp'};
 function stilSekil(s,sb){return vitrinOb('stil:'+s+sb,()=>{const p=ornekProje();const G=agKur(p,'r1');const b=p.dugumler.map(d=>d.oz.bolum);const Y=yerlesimHesap(G,'kuvvet',4,b,null,ALAN_AG);const ar=arasindalik(G,false).norm;
   const st=STILLER[s];const mn=Math.min(...ar),mx=Math.max(...ar);cakismaGider(Y,ar.map(v=>st.rmin+(st.rmax-st.rmin)*Math.sqrt(mx>mn?(v-mn)/(mx-mn):0)),ALAN_AG);
   return agSvg(G,Y,ar,b,{stil:s,sb,etiket:s==='sunum'?6:10,egri:true,gri:true,alan:true,gad:true,aciklama:true,renkBaslik:t('sampleAttrDept'),boyutBaslik:olcuAd('arasindalik'),sayiYaz:v=>sayi(v,2)}).svg})}

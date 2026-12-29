@@ -53,12 +53,12 @@ function kumelenme(G){const n=G.n,c=new Array(n).fill(0);let ucgen=0,uclu=0;cons
   for(let v=0;v<n;v++){const L=G.U[v].map(x=>x[0]),k=L.length;if(k<2)continue;let t=0;for(let a=0;a<k;a++)for(let b=a+1;b<k;b++)if(S[L[a]].has(L[b]))t++;c[v]=2*t/(k*(k-1));ucgen+=t;uclu+=k*(k-1)/2}
   return {yerel:c,ortalama:n?ortala(c):0,gecislilik:uclu?ucgen/uclu:0}}
 /* Burt: kısıtlama ve etkin büyüklük (simetrik; ağırlıklı ise karşılıklı ağırlıklar) */
-function burt(G){const n=G.n,S=G.Um,ag=(i,j)=>G.agirlikli?(S[i].get(j)||0):(S[i].has(j)?1:0);const top=G.U.map((L,i)=>L.reduce((s,[j])=>s+ag(i,j),0));
+function burt(G){const enB=[];/* düğümün en güçlü bağı bir kez hesaplanır */const n=G.n,S=G.Um,ag=(i,j)=>G.agirlikli?(S[i].get(j)||0):(S[i].has(j)?1:0);const top=G.U.map((L,i)=>L.reduce((s,[j])=>s+ag(i,j),0));
   const p=(i,j)=>top[i]?ag(i,j)/top[i]:0;const kis=[],etk=[];
   for(let u=0;u<n;u++){const N=G.U[u].map(x=>x[0]);if(!N.length){kis.push(null);etk.push(null);continue}let c=0;
     for(const v of N){let ic=p(u,v);for(const w of N)if(w!==v&&S[w].has(v))ic+=p(u,w)*p(w,v);c+=ic*ic}kis.push(c);
     if(!G.agirlikli){let t=0;for(let a=0;a<N.length;a++)for(let b=a+1;b<N.length;b++)if(S[N[a]].has(N[b]))t++;etk.push(N.length-2*t/N.length)}
-    else{let e=0;const mx=w=>Math.max(...G.U[w].map(([z])=>ag(w,z)));for(const v of N){let r=0;for(const w of N)if(w!==v)r+=p(u,w)*(mx(w)?ag(w,v)/mx(w):0);e+=1-r}etk.push(e)}}
+    else{let e=0;const mx=w=>enB[w]??(enB[w]=Math.max(...G.U[w].map(([z])=>ag(w,z))));for(const v of N){let r=0;for(const w of N)if(w!==v)r+=p(u,w)*(mx(w)?ag(w,v)/mx(w):0);e+=1-r}etk.push(e)}}
   return {kisitlama:kis,etkinBuyukluk:etk}}
 
 /* ---------- Bileşenler, kesme noktaları, köprüler ---------- */

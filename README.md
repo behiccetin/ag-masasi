@@ -26,6 +26,12 @@ A free, install-free, browser-based tool for social network analysis. It reads e
 
 ForceAtlas2 ailesinden LinLog kuvvet yerleşimi (büyük ağlarda Barnes-Hut), çakışmayan etiket yerleşimi, grup alanları, sürüklenerek taşınabilen grup adları, sıkışık yerleri aynı şeklin altında büyüten büyütme kutuları, renk körlüğüne uygun palet, siyah-beyaz baskı için şekiller, dergi, sunum, poster ve koyu biçemler, kaydedilip başka projede kullanılabilen çizim şablonları, 600 dpi PNG, SVG ve etkileşimli HTML.
 
+## Diyagramlar / Diagrams
+
+Aynı ağ on bir ayrı biçimde gösterilir: Sankey (akış diyagramı), chord diagram (kiriş diyagramı), arc diagram (yay diyagramı), hierarchical edge bundling (demetlenmiş çember), donut-chart nodes (halka düğümler), hive plot (eksenli ağ grafiği), ego network (ego ağı), Pusula (yön ve uzaklık), ribbon chart (şerit grafik), alluvial diagram (alüvyon diyagramı) ve double arc diagram (çift yay diyagramı). Her biri 600 dpi PNG ve SVG olarak iner. Yardımdaki "Hangi diyagramı seçmeliyim?" konusu soruya ve çalışma alanına göre öneri verir.
+
+The same network in eleven other forms: Sankey, chord diagram, arc diagram, hierarchical edge bundling, donut-chart nodes, hive plot, ego network, Pusula (direction and distance), ribbon chart, alluvial diagram and double arc diagram. Each downloads as 600 dpi PNG and SVG. The help topic "Which diagram should I choose?" gives suggestions by question and by field.
+
 ## Ağ üzerinde düzenleme ve kaydetme / Editing on the network and saving
 
 Ağ sekmesinde bir düğüme tıklayınca açılan kartta düğümün adı ve özellikleri düzenlenir, yalnız o düğüme özel renk, boyut ve etiket verilir, bağ eklenir ya da silinir, düğüm silinir (Delete tuşu da çalışır). Bütün değişiklikler geri alınabilir; bağ eklenip silindiğinde öteki düğümler yerinde kalır. **Kaydet** (Ctrl+S) verileri ve çalışma ortamını (açık sekme, yakınlaştırma, seçili düğüm, sekme ayarları, hesaplanmış test sonuçları, son 30 geri alma adımı) tek bir `.agm` dosyasına indirir; dosya açılınca ya da sayfaya sürüklenince kalınan yerden sürülür. Eski `.ag.json` proje dosyaları da açılır.
@@ -81,7 +87,7 @@ Web sürümü de verileri yalnızca tarayıcınızda tutar. / The web version al
 
 Ağ Masası'nı kullandıysanız lütfen kaynak gösterin. Araçtaki **Atıf** penceresi APA, İSNAD ve BibTeX biçimlerini verir.
 
-Çetin, B., & Filiz, T. (2026). *Ağ Masası (Ag Masasi)* (Sürüm 1.6.2) [Bilgisayar yazılımı]. Zenodo. https://doi.org/10.5281/zenodo.24262475
+Çetin, B., & Filiz, T. (2026). *Ağ Masası (Ag Masasi)* (Sürüm 1.7.0) [Bilgisayar yazılımı]. Zenodo. https://doi.org/10.5281/zenodo.24262475
 
 Bütün sürümler için / For all versions: https://doi.org/10.5281/zenodo.24262475 (en yeni sürümü açar / resolves to the latest). Sürüm / Version 1.0.0: https://doi.org/10.5281/zenodo.24262476; 1.1.0: https://doi.org/10.5281/zenodo.24288366, 1.5.1: https://doi.org/10.5281/zenodo.25730152, 1.6.0: https://doi.org/10.5281/zenodo.25758129
 

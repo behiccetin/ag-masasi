@@ -15,7 +15,9 @@ const ULKE_EK={KNA:['stkittsnevis','saintkittsandnevis','stkittsandnevis'],ATG:[
   HUN:['macaristan'],PRT:['portekiz'],IRL:['irlanda','irishrepublic'],CAN:['kanada'],MEX:['meksika'],BRA:['brezilya'],ARG:['arjantin'],AUS:['avustralya'],NZL:['yenizelanda'],ZAF:['guneyafrika'],IDN:['endonezya'],MYS:['malezya'],THA:['tayland'],PAK:['pakistan'],
   BGD:['banglades'],SGP:['singapur'],PHL:['filipinler'],ISR:['israil'],IRQ:['irak'],JOR:['urdun'],LBN:['lubnan'],KWT:['kuveyt'],QAT:['katar'],OMN:['umman'],YEM:['yemen'],SRB:['sirbistan'],HRV:['hirvatistan'],SVN:['slovenya'],SVK:['slovakya'],
   LTU:['litvanya'],LVA:['letonya'],EST:['estonya'],BLR:['belarus','beyazrusya'],ALB:['arnavutluk'],CYP:['kibris','guneykibris'],KOS:['kosova'],MNE:['karadag'],LUX:['luksemburg'],ISL:['izlanda'],DOM:['dominikcumhuriyeti','dominicanrep'],CAF:['ortaafrikacumhuriyeti','centralafricanrep']};
-function ulkeDizini(){const m=new Map();const ekle=(k,a3)=>{const x=yerKatla(k);if(x&&!m.has(x))m.set(x,a3)};
+/* Natural Earth açık denizdeki adaları (Maldivler, Mauritius, Seyşeller) kıtasız bırakır: kıta Birleşmiş Milletler bölgesinden alınır */
+const denizKita=u=>{if(/^Seven seas/.test(u.k||''))u.k={Africa:'Africa',Asia:'Asia',Americas:'South America',Oceania:'Oceania',Europe:'Europe'}[u.b]||u.k};
+function ulkeDizini(){COG.d.dunya.forEach(denizKita);const m=new Map();const ekle=(k,a3)=>{const x=yerKatla(k);if(x&&!m.has(x))m.set(x,a3)};
   for(const u of COG.d.dunya){ekle(u.a3,u.a3);ekle(u.a2,u.a3);ekle(u.en,u.a3);ekle(u.tr,u.a3);u.alt.forEach(a=>ekle(a,u.a3))}
   for(const [a3,L] of Object.entries(ULKE_EK))L.forEach(a=>ekle(a,a3));COG.ix=m;COG.ulke=new Map();for(const u of COG.d.dunya)if(!COG.ulke.has(u.a3))COG.ulke.set(u.a3,u)}
 const ulkeBul=ad=>COG.ix?COG.ix.get(yerKatla(ad))||null:null;

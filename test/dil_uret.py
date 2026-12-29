@@ -23,10 +23,14 @@ from dil_i import D6,IPUCU6,FORMUL6,TESTGIRIS6,YONTEM6,ATLAS6,ATLAS_ALT6,yardim6
 _c=set(D)&set(D6);assert not _c,_c
 D.update(D6);IPUCU.update(IPUCU6);FORMUL.update(FORMUL6);TESTGIRIS.update(TESTGIRIS6);YONTEM.update(YONTEM6);YARDIM.update(yardim6(YARDIM));YARDIM_SONRA.update(YARDIM_SONRA6)
 _m=YARDIM['yeniliklerY']['m'];YARDIM['yeniliklerY']['m']=[_m[i].replace('<p><b>1.5</b></p>',YENI6[i]+'<p><b>1.5</b></p>',1) for i in (0,1)];assert YENI6[0] in YARDIM['yeniliklerY']['m'][0] and YENI6[1] in YARDIM['yeniliklerY']['m'][1]
+from dil_j import D7,IPUCU7,YARDIM7,SIRA7,ATLAS7,YENI7
+_c=(set(D)&set(D7))|(set(IPUCU)&set(IPUCU7))|(set(YARDIM)&set(YARDIM7));assert not _c,_c
+D.update(D7);IPUCU.update(IPUCU7);YARDIM.update(YARDIM7);YARDIM_SONRA.update({k:(SIRA7[i-1] if i else 'disaAktarY') for i,k in enumerate(SIRA7)})
+_m=YARDIM['yeniliklerY']['m'];YARDIM['yeniliklerY']['m']=[YENI7[i]+_m[i] if _m[i].startswith('<p><b>1.6') else _m[i].replace('<p><b>1.6.2</b></p>',YENI7[i]+'<p><b>1.6.2</b></p>',1) for i in (0,1)];assert all(YENI7[i] in YARDIM['yeniliklerY']['m'][i] for i in (0,1))
 for yeni,once in YARDIM_SONRA.items():
     for L in YARDIM['_sira']:
         if yeni not in L: L.insert(L.index(once)+1,yeni)
-GIRIS['atlas']=[GIRIS['atlas'][i]+[ATLAS5[i]]+ATLAS6[i] for i in (0,1)];GIRIS['atlasAlt']=ATLAS_ALT6
+GIRIS['atlas']=[GIRIS['atlas'][i]+[ATLAS5[i]]+ATLAS6[i]+ATLAS7[i] for i in (0,1)];GIRIS['atlasAlt']=ATLAS_ALT6
 G={'olcu':OLCU,'agOlcu':AGOLCU,'ipucu':IPUCU,'yontem':YONTEM,'atif':ATIF,'giris':GIRIS,'yardim':YARDIM,'formul':FORMUL,'testGiris':TESTGIRIS}
 def cevir(v,i,yol):
     if isinstance(v,dict): return {k:cevir(x,i,yol+'.'+k) for k,x in v.items()}
