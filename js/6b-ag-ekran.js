@@ -53,7 +53,7 @@ function tuvalBagla(){const tv=$('#tuval');let sur=null;
     if(s.tur==='kutuYeni'){const g=$('#kutuTaslak');if(g)g.remove();if(e.type==='pointercancel')return;if(s.r)kutuEkle(s.r);else tost(t('boxTooSmall'),'info');return}
     if(s.tur==='kutu'){if(s.yeni){const k=P().gorsel.kutu.liste.find(x=>x.id===s.id),h=kutuDene(s.yeni,AGSVG.kutu.liste.filter(x=>x.id!==s.id));if(h){kutuYaz(k,s.r,GORUNUM.konum,agG());tost(t(h),'info')}else kutuYaz(k,kutuOran(s.yeni),GORUNUM.konum,agG());kaydet();agCiz();agAyarCiz()}return}
     if(s.panel&&s.oynadi)return;
-    if(s.tur==='dugum'&&s.oynadi){/* elle düzenlenen konumu projeye yaz (geri alma kaydı tutmadan) */const p=P(),G=agG(),Y=GORUNUM.konum;p.gorsel.konum=konumKaydi(GORUNUM.anahtar,G,Y,Y.tasi);kaydet();agCiz()}
+    if(s.tur==='dugum'&&s.oynadi){tasimaKaydet(agG().ids[s.i]);agCiz();agAyarCiz()}
     else if(s.tur==='grupAd'&&s.nx!=null){grupKonumKoy(s.g,s.nx-s.ax,s.ny-s.ay);kaydet();agCiz();agAyarCiz()}
     else if(!s.oynadi){GORUNUM.secili=s.tur==='dugum'?(GORUNUM.secili===s.i?null:s.i):null;{const E=AGSVG&&AGSVG.E,G=agG(),e=s.tur!=='dugum'&&s.kenar!=null&&E?E[s.kenar]:null;const yeni=e?{a:G.ids[e.s],b:G.ids[e.t]}:null;const ayni=yeni&&GORUNUM.seciliKenar&&GORUNUM.seciliKenar.a===yeni.a&&GORUNUM.seciliKenar.b===yeni.b;GORUNUM.seciliKenar=ayni?null:yeni}agCiz()}};
   tv.addEventListener('pointerup',bitir);tv.addEventListener('pointercancel',bitir);tv.addEventListener('pointerleave',()=>{if(!sur)vurgula(null)});
@@ -94,8 +94,9 @@ function agAyarCiz(){const p=P(),g=p.gorsel,G=agG();const ozK=p.ozellikler.filte
   const boyL=[...olcuListesi().map(o=>[o.k,olcuAd(o.k)]),...ozS.map(o=>['oz:'+o.k,o.ad]),['esit',t('sizeEqual')]];
   const wmx=Math.max(1,...G.E.map(e=>e.w));const kal=agKalite();void ozK;
   $('#aAyar').innerHTML=`<h2 class="text-lg font-bold flex items-center gap-1">${esc(t('tabNetwork'))}${ip('agSekme')}</h2>
+    ${sablonHtml()}
     <p class="ayar-baslik flex items-center gap-1">${esc(t('layout'))}${ip('yerlesim')}</p>${secim('gY',g.yerlesim,[['kuvvet',t('layoutForce')],['grup',t('layoutGroup')],['daire',t('layoutCircle')],['halka',t('layoutRings')],['katman',t('layoutLayered')],['harita',t('layoutMap')]])}${g.yerlesim==='harita'?haritaAyarHtml(secim):''}${g.yerlesim==='katman'?katmanAyarHtml(secim):''}
-    <div class="flex gap-1 mt-1.5"><button class="btn btn-xs flex-1" id="gYeni">${IK.yenile}<span>${esc(t('relayout'))}</span></button>${p.gorsel.konum?`<button class="btn btn-xs flex-1" id="gSifir">${esc(t('resetManual'))}</button>`:''}</div>
+    <div class="flex gap-1 mt-1.5"><button class="btn btn-xs flex-1" id="gYeni">${IK.yenile}<span>${esc(t('relayout'))}</span></button>${elleVar()?`<button class="btn btn-xs flex-1" id="gSifir">${esc(t('resetManual'))}</button>${ip('elleSifir')}`:''}</div>
     <p class="ayar-baslik flex items-center gap-1">${esc(t('nodeGap'))}${ip('dugumBosluk')}<span class="ml-auto rakam" id="gBoY">${sayi(g.bosluk||0)} px</span></p><input type="range" class="range range-xs range-primary w-full" id="gBo" min="0" max="40" step="2" value="${g.bosluk||0}" aria-label="${esc(t('nodeGap'))}">
     <button class="btn btn-xs w-full mt-1.5" id="gAyir" title="${esc(t('separateOverlapsTip'))}">${esc(t('separateOverlaps'))}</button>
     <p class="ayar-baslik flex items-center gap-1">${esc(t('colorBy'))}${ip('renk')}</p>${secim('gR',g.renk,renkL)}${g.sb?'':renkDuzenHtml()}
@@ -131,9 +132,9 @@ function agKalite(){const G=agG(),Y=GORUNUM.konum,g=P().gorsel;const L=[];if(!G|
   const R=agOlc();if(R&&R.A.enBuyukOran<.9)L.push(['uyari',t('qComponents',sayi(R.A.bilesenSay),yuzde(R.A.enBuyukOran))]);
   if(G.n>150&&g.etiket>30)L.push(['uyari',t('qManyLabels')]);if(G.m>G.n*6&&!P().omurga.acik&&G.agirlikli)L.push(['uyari',t('qDense')]);
   const RG=renkGrubu();if(RG){const k=new Set(RG.grup.filter(x=>x!=null)).size;if(k>8)L.push(['uyari',t('qManyGroups',sayi(k))])}if(!g.sb&&RG)L.push(['iyi',t('qPalette')]);if(!L.some(x=>x[0]==='uyari'))L.push(['iyi',t('qOk')]);return L}
-function agAyarBagla(){kutuAyarBagla();const p=P(),g=p.gorsel;const yaz=(fn,yeniYer)=>{fn();if(yeniYer)GORUNUM.konum=null;kaydet();agCiz();agAyarCiz()};
-  $('#gY').onchange=e=>yaz(()=>{g.yerlesim=e.target.value;g.konum=null;delete g.grupKonum},true);
-  $('#gYeni').onclick=()=>yaz(()=>{g.tohum=(g.tohum||1)+1;g.konum=null;delete g.grupKonum},true);{const b=$('#gGaS');if(b)b.onclick=()=>yaz(()=>{if(g.grupKonum){delete g.grupKonum[g.renk];if(!Object.keys(g.grupKonum).length)delete g.grupKonum}})}const gs=$('#gSifir');if(gs)gs.onclick=()=>yaz(()=>{g.konum=null},true);
+function agAyarBagla(){kutuAyarBagla();sablonBagla();const p=P(),g=p.gorsel;const yaz=(fn,yeniYer)=>{fn();if(yeniYer)GORUNUM.konum=null;kaydet();agCiz();agAyarCiz()};
+  $('#gY').onchange=e=>yaz(()=>{g.yerlesim=e.target.value;delete g.grupKonum},true);
+  $('#gYeni').onclick=()=>yaz(()=>{if(elleVar()||g.konum||g.grupKonum)once();konumBosalt();g.tohum=(g.tohum||1)+1;delete g.grupKonum},true);{const b=$('#gGaS');if(b)b.onclick=()=>yaz(()=>{if(g.grupKonum){delete g.grupKonum[g.renk];if(!Object.keys(g.grupKonum).length)delete g.grupKonum}})}const gs=$('#gSifir');if(gs)gs.onclick=()=>yaz(()=>{once();elleSifirla()},true);
   $('#gR').onchange=e=>yaz(()=>{g.renk=e.target.value},g.yerlesim!=='kuvvet');$('#gB').onchange=e=>yaz(()=>{g.boyut=e.target.value},g.yerlesim!=='kuvvet');
   const et=$('#gEt');et.oninput=()=>{const G=agG();g.etiket=+et.value>=Math.min(G.n,80)?G.n:+et.value;$('#gEtY').textContent=g.etiket>=G.n?t('all'):sayi(g.etiket);clearTimeout(et._z);et._z=setTimeout(()=>{kaydet();agCiz()},60)};
   $$('[data-stil]').forEach(b=>b.onclick=()=>yaz(()=>{g.stil=b.dataset.stil}));
@@ -147,7 +148,7 @@ function agAyarBagla(){kutuAyarBagla();const p=P(),g=p.gorsel;const yaz=(fn,yeni
   $('#gAyir').onclick=()=>{const Y=GORUNUM.konum,G=agG();if(!Y||!G)return;const st=STILLER[g.stil]||STILLER.dergi;const bay=g.bayrak&&COG.d?bayraklar(G,g.yerlesim==='harita'?g.harita.eslesme:'ad').some(Boolean):false;
     const r=yaricaplar(boyutDeger(),st,bay,g.dugumAralik).map((v,i)=>{const d=dugumOzelDizi(G);return v*(g.olcek||1)*(d&&d[i]&&d[i].boyut?d[i].boyut:1)});const Q={x:Y.x.slice(),y:Y.y.slice()};
     const once_=Q.x.map((v,i)=>v+','+Q.y[i]).join('|');cakismaGider(Q,r,{x0:-1e6,y0:-1e6,x1:1e6,y1:1e6},g.bosluk||0);if(Q.x.map((v,i)=>v+','+Q.y[i]).join('|')===once_){tost(t('noOverlaps'));return}
-    const an=yerlesimAnahtar(),tasi=Y.tasi;islem(()=>{GORUNUM.konum=null;g.konum=konumKaydi(an,G,Q,tasi)});tost(t('overlapsSeparated'))};
+    const an=yerlesimAnahtar(),tasi=Y.tasi;islem(()=>{GORUNUM.konum=null;const kay=konumKaydi(an,G,Q,tasi);if(Y.olc){delete kay.elle;kay.ortak=true;if(tasi)haritaElleKoy(g,Y,G,tasi,Q.x,Q.y)}konumYaz(g,kay)});tost(t('overlapsSeparated'))};
   const es=$('#gEs');if(es)es.oninput=()=>{g.esik=+es.value;$('#gEsY').textContent=sayi(g.esik,Number.isInteger(g.esik)?0:2);clearTimeout(es._z);es._z=setTimeout(()=>{kaydet();agCiz()},60)};
   const om=$('#gOm');if(om)om.onchange=()=>{p.omurga.acik=om.checked;S.ver++;yaz(()=>{})};const oa=$('#gOmA');if(oa)oa.onchange=()=>{p.omurga.alfa=+oa.value;S.ver++;yaz(()=>{})};
   $$('[data-skop]').forEach(b=>b.onclick=()=>kopyala(SEKIL_KAYNAK[b.dataset.skop]));$$('[data-png]').forEach(b=>b.onclick=()=>agPng(+b.dataset.png));$('#gSvg').onclick=()=>{indir(dosyaAd(P().ad)+'-ag.svg',new Blob([svgDisa(agDisaSvg(),false)],{type:'image/svg+xml'}));tost(t('downloaded'))};
@@ -190,8 +191,8 @@ function haritaAyarHtml(secim){const p=P(),h=p.gorsel.harita;const ozK=p.ozellik
     ${h.tur==='ozel'?`<button class="btn btn-xs btn-block" id="hGeo">${IK.ice}<span>${esc(h.geo?t('geoReplace'):t('geoLoad'))}</span></button>${h.geo?`<label class="text-xs block">${esc(t('geoField'))}${secim('hGA',h.geoAlan||'',[['',t('auto')],...[...new Set((h.geo.features||[]).flatMap(f=>Object.keys(f.properties||{})))].slice(0,60).map(k=>[k,k])])}</label>`:''}`:''}
     ${h.tur!=='koord'?`<p class="ayar-baslik flex items-center gap-1">${esc(t('mapMatch'))}${ip('haritaEslesme')}</p>${secim('hE',h.eslesme,[['ad',t('nodeName')],...ozK.map(o=>['oz:'+o.k,o.ad])])}`:''}
     ${Y?`<p class="text-xs ${eks.length?'text-warning':'text-success'}">${esc(eks.length?t('mapUnmatched',sayi(eks.length),sayi(G.n)):t('mapAllMatched'))}</p>${eks.length?`<p class="text-xs text-base-content/70 max-h-20 overflow-auto">${esc(eks.slice(0,40).map(i=>G.ad[i]).join(', '))}${eks.length>40?' …':''}</p>`:''}`:''}</div>`}
-function haritaAyarBagla(yaz){const p=P(),h=p.gorsel.harita;const deg=(id,k)=>{const e=$('#'+id);if(e)e.onchange=()=>yaz(()=>{h[k]=e.value;p.gorsel.konum=null},true)};
+function haritaAyarBagla(yaz){const p=P(),h=p.gorsel.harita;const deg=(id,k)=>{const e=$('#'+id);if(e)e.onchange=()=>yaz(()=>{h[k]=e.value},true)};
   deg('hT','tur');deg('hK','kita');deg('hU','ulke');deg('hLa','enlem');deg('hLo','boylam');deg('hE','eslesme');deg('hGA','geoAlan');
   const gb=$('#hGeo');if(gb)gb.onclick=async()=>{const f=await dosyaOku('.geojson,.json');if(!f)return;try{const j=JSON.parse(await f.text());if(j.type!=='FeatureCollection'||!Array.isArray(j.features))throw 0;
     const sade={type:'FeatureCollection',features:j.features.filter(x=>x&&x.geometry).map(x=>({type:'Feature',properties:x.properties||{},geometry:x.geometry}))};if(JSON.stringify(sade).length>15e6){tost(t('geoTooBig'),'warning');return}
-    yaz(()=>{h.geo=sade;h.geoAlan='';p.gorsel.konum=null},true);tost(t('geoLoaded',sayi(sade.features.length)))}catch(e){tost(t('geoBad'),'error')}}}
+    yaz(()=>{h.geo=sade;h.geoAlan='';haritaElleSil(p.gorsel,k=>k.startsWith('harita:ozel:'));konumSil(p.gorsel,x=>x.y==='harita')},true);tost(t('geoLoaded',sayi(sade.features.length)))}catch(e){tost(t('geoBad'),'error')}}}

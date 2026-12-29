@@ -16,9 +16,15 @@ A free, install-free, browser-based tool for social network analysis. It reads e
 
 **Testler / Tests:** QAP korelasyonu, çift yarı kısmi permütasyonlu MRQAP, rastgele ağlarla karşılaştırma (koşullu tek biçimli çizge testi; yoğunluğu ya da derece dizisini koruyan), düğüm düzeyinde permütasyon testi (F ve η², Pearson r), asortativite testi (Newman), modülerliğin anlamlılığı (derece dizisini koruyan rastgele ağlarla, yönsüz ya da yönlü, ağırlıksız ya da ağırlıklı). Her testin formülü arayüzde gösterilir.
 
+**Sonuçların sağlamlığı / Robustness of results:** bağların %5, %10 ve %20'si rastgele silinince ya da zayıf bağlar atılınca merkezilik sıralamaları, çekirdek ve topluluklar ne kadar değişiyor? How much do centrality rankings, the core and communities change when ties are missing at random or weak ties are dropped?
+
+**Karşılaştırma / Comparison:** yılların ya da başka ilişkilerin düğüm sıraları, ağ düzeyi göstergeleri, çekirdeğe giren ve çıkan düğümler, ortak yerleşimli ve ortak ölçekli yan yana şekil (en çok altı bölüm), sıra değişimi grafiği, yılların oynatılması ve tek dosyalık HTML çıktısı. Node ranks, whole-network indicators, entries to and exits from the core, a side-by-side figure with common layout and scales, a rank chart, and playback of years with a single-file HTML export.
+
+**Veri temizleme / Data cleaning:** farklı yazılmış aynı adları (iki dilde ülke adları, harf ve noktalama farkı, sözcük sırası, baş harf) bulur ve onayla birleştirir. Finds differently spelled names of the same node and merges them with your approval.
+
 ## Çizim / Drawing
 
-ForceAtlas2 ailesinden LinLog kuvvet yerleşimi (büyük ağlarda Barnes-Hut), çakışmayan etiket yerleşimi, grup alanları, sürüklenerek taşınabilen grup adları, sıkışık yerleri aynı şeklin altında büyüten büyütme kutuları, renk körlüğüne uygun palet, siyah-beyaz baskı için şekiller, dergi, sunum, poster ve koyu biçemler, 600 dpi PNG, SVG ve etkileşimli HTML.
+ForceAtlas2 ailesinden LinLog kuvvet yerleşimi (büyük ağlarda Barnes-Hut), çakışmayan etiket yerleşimi, grup alanları, sürüklenerek taşınabilen grup adları, sıkışık yerleri aynı şeklin altında büyüten büyütme kutuları, renk körlüğüne uygun palet, siyah-beyaz baskı için şekiller, dergi, sunum, poster ve koyu biçemler, kaydedilip başka projede kullanılabilen çizim şablonları, 600 dpi PNG, SVG ve etkileşimli HTML.
 
 ## Ağ üzerinde düzenleme ve kaydetme / Editing on the network and saving
 
@@ -49,11 +55,9 @@ Nodes can be placed on a world or continent map (countries), on the first-level 
 
 ## Doğrulama / Verification
 
-Ölçüler, rastgele üretilmiş 24 ağda (yönlü, yönsüz, ağırlıklı, parçalı) NetworkX 3.7 ve igraph 1.0 ile karşılaştırılmıştır: 690 karşılaştırmada fark bulunmamıştır. Ağırlıklı arasındalık, eşit uzunluktaki yolların kayan nokta hatasından etkilenmemesi için kesirli sayılarla hesaplanan uzaklıklarla denetlenmiştir. Çekirdek-çevre yerel araması, 30 ağda kaba kuvvetle bulunan en iyi çözüme ulaşmıştır. Louvain modülerliği, NetworkX'in 10 koşudaki en iyi sonucunun en fazla 0,01 altındadır.
+Hesaplar NetworkX, igraph, SciPy ve scikit-learn ile ya da tanımdan yazılan ikinci bir uygulamayla karşılaştırılmıştır. Hangi yöntemin neyle, kaç ağda sınandığı, bilinen farklar ve sınamaların nasıl yineleneceği **[DOGRULAMA.md](DOGRULAMA.md)** belgesindedir.
 
-Measures were compared with NetworkX 3.7 and igraph 1.0 on 24 random networks (directed, undirected, weighted, fragmented): no differences in 690 comparisons. The core-periphery local search reached the brute-force optimum in 30 networks.
-
-Doğrulama betikleri / Verification scripts: `test/cekirdek_dogrula.py`, `test/cp_dogrula.py`.
+The calculations were compared with NetworkX, igraph, SciPy and scikit-learn, or with an independent second implementation. **[DOGRULAMA.md](DOGRULAMA.md)** describes what was tested against what, the known differences and how to repeat the tests (English summary included).
 
 ## Kullanım / Usage
 
@@ -77,7 +81,7 @@ Web sürümü de verileri yalnızca tarayıcınızda tutar. / The web version al
 
 Ağ Masası'nı kullandıysanız lütfen kaynak gösterin. Araçtaki **Atıf** penceresi APA, İSNAD ve BibTeX biçimlerini verir.
 
-Çetin, B., & Filiz, T. (2026). *Ağ Masası (Ag Masasi)* (Sürüm 1.5.2) [Bilgisayar yazılımı]. Zenodo. https://doi.org/10.5281/zenodo.24262475
+Çetin, B., & Filiz, T. (2026). *Ağ Masası (Ag Masasi)* (Sürüm 1.6.0) [Bilgisayar yazılımı]. Zenodo. https://doi.org/10.5281/zenodo.24262475
 
 Bütün sürümler için / For all versions: https://doi.org/10.5281/zenodo.24262475 (en yeni sürümü açar / resolves to the latest). Sürüm / Version 1.0.0: https://doi.org/10.5281/zenodo.24262476; 1.1.0: https://doi.org/10.5281/zenodo.24288366, 1.5.1: https://doi.org/10.5281/zenodo.25730152
 

@@ -16,7 +16,7 @@ function iliskiSecCiz(){const p=P(),s=$('#iliskiSec');s.innerHTML=p.iliskiler.le
 function rozetler(){const p=P();const G=agG();const yalniz=G?G.U.filter(L=>!L.length).length:0;$('#rozetVeri').textContent=yalniz?sayi(yalniz):'';$('#rozetVeri').classList.toggle('hidden',!yalniz);$('#rozetVeri').title=yalniz?t('checkIsolates',sayi(yalniz)):'';iliskiSecCiz();void p}
 let cizimde=false;
 function ciz(){if(cizimde){setTimeout(ciz,0);return}cizimde=true;try{$('#projeAd').value=P().ad||'';rozetler();
-  ({giris:cizGiris,veri:cizVeri,ag:cizAg,olcu:cizOlcu,grup:cizGrup,yapi:cizYapi,test:cizTest,rapor:cizRapor,yardim:cizYardim})[S.sekme]()}
+  ({giris:cizGiris,veri:cizVeri,ag:cizAg,olcu:cizOlcu,grup:cizGrup,yapi:cizYapi,kars:cizKars,test:cizTest,rapor:cizRapor,yardim:cizYardim})[S.sekme]()}
   catch(e){console.error(e);$('#s-'+S.sekme).innerHTML=`<div class="max-w-3xl mx-auto p-8">${uyari(t('calcError'),'error')}</div>`}finally{cizimde=false}}
 /* bölüm içindeki araç düğmelerini ve sekme bağlantılarını bağla */
 function bagla(){$$('main [data-arac]').forEach(b=>{if(b._b)return;b._b=1;b.addEventListener('click',()=>ARAC[b.dataset.arac]())});$$('main [data-git]').forEach(b=>{if(b._b)return;b._b=1;b.addEventListener('click',()=>{if(b.dataset.yk)YARDIM.konu=b.dataset.yk;sekmeAc(b.dataset.git)})});$$('main [data-orn]').forEach(b=>{if(b._b)return;b._b=1;b.addEventListener('click',()=>ornekAc(b.dataset.orn))})}

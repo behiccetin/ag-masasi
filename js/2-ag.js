@@ -3,6 +3,8 @@
    Yönsüz ağda G.out = G.inn = G.U. Ağırlıklar G.agirlikli kapalıysa 1 kabul edilir. */
 const EPS=1e-12;
 const topla=a=>{let s=0;for(const x of a)s+=x;return s};
+/* sıralamadan önce: kayan nokta hatasıyla ayrılan eşit değerler (ör. 0,1 ile 0,10000000000000002) yeniden eşitlenir */
+const esitle=v=>Array.from(v,x=>typeof x==='number'&&isFinite(x)?+x.toPrecision(10):x);
 const ortala=a=>a.length?topla(a)/a.length:0;
 function agKur(p=P(),iliskiId=p.aktif){const r=p.iliskiler.find(x=>x.id===iliskiId);if(!r)return null;const n=p.dugumler.length;const ix=new Map(p.dugumler.map((d,i)=>[d.id,i]));
   const tek=new Map();for(const [a,b,w] of r.kenarlar){let i=ix.get(a),j=ix.get(b);if(i==null||j==null||i===j)continue;if(!p.yonlu&&i>j)[i,j]=[j,i];const k=i*n+j;const v=p.agirlikli?(+w||1):1;tek.set(k,p.agirlikli?(tek.get(k)||0)+v:1)}

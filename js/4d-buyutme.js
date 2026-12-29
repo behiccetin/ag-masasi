@@ -18,7 +18,7 @@ function kutuDort(k,Y,G){if(k.b){if(!Y.olc)return null;const [o,ox,oy]=Y.olc;ret
 /* kutunun içindeki düğümler: haritada gerçek coğrafi yere (elle taşındıysa taşındığı yere), öteki yerleşimlerde çizimdeki yere göre */
 function kutuUye(r,Y){const X=Y.hx||Y.x,Z=Y.hy||Y.y,o=new Set();for(let i=0;i<X.length;i++)if(X[i]!=null&&X[i]>=r[0]&&X[i]<=r[2]&&Z[i]>=r[1]&&Z[i]<=r[3])o.add(i);return o}
 /* panellerin yeri: aynı yükseklikte, yan yana; genişlikler dörtgenlerin oranına göre */
-function kutuPanel(L){const n=L.length,ar=20,a=L.map(k=>(k.r[2]-k.r[0])/(k.r[3]-k.r[1])),ta=a.reduce((x,y)=>x+y,0),yer=CW-40-ar*(n-1);const h=Math.min(n===1?520:430,yer/ta);
+function kutuPanel(L,enH=0){const n=L.length,ar=20,a=L.map(k=>(k.r[2]-k.r[0])/(k.r[3]-k.r[1])),ta=a.reduce((x,y)=>x+y,0),yer=CW-40-ar*(n-1);const h=Math.min(enH||(n===1?520:430),yer/ta);
   let x=(CW-(h*ta+ar*(n-1)))/2;return a.map((o,i)=>{const w=h*o,p={x,w,h,oran:w/(L[i].r[2]-L[i].r[0])};x+=w+ar;return p})}
 function kutuSatir(m,gen,px){const o=[];let s='';for(const k of m.split(/\s+/)){const d=s?s+' '+k:k;if(s&&yaziGen(d,px,1)>gen){o.push(s);s=k}else s=d}o.push(s);return o}
 

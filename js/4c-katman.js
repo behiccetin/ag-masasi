@@ -71,7 +71,7 @@ function katmanAyarHtml(secim){const p=P(),G=agG(),A=katmanAyar(p),B=katmanBilgi
     <p class="text-xs text-base-content/60 leading-relaxed">${esc(t('layerAssignNote'))}</p>`}
   return h+'</div>'}
 function katmanAyarBagla(){const p=P(),g=p.gorsel;const A=katmanAyar(p);
-  const kay=(fn)=>islem(()=>{fn();g.konum=null;GORUNUM.konum=null});
+  const kay=(fn)=>islem(()=>{fn();konumSil(g,x=>x.y==='katman');GORUNUM.konum=null});
   const ks=$('#kKaynak');if(ks)ks.onchange=()=>kay(()=>{const oz=ks.value;g.katman={...A,oz,sira:oz?katmanBilgi({...p,gorsel:{...g,katman:{oz,sira:[],yon:A.yon}}},agG()).adlar.filter(a=>a!==t('layerNone')):[]}});
   const ky=$('#kYon');if(ky)ky.onchange=()=>kay(()=>{g.katman={...A,yon:ky.value}});
   const ko=$('#kOlustur');if(ko)ko.onclick=()=>{const G=agG(),B=katmanBilgi(p,G);kay(()=>{let o=p.ozellikler.find(x=>adAnahtar(x.ad)===adAnahtar(t('layerAttrName')));if(!o||o.tur==='sayi'){o={k:'o'+uid(),ad:t('layerAttrName'),tur:'kat'};p.ozellikler.push(o)}

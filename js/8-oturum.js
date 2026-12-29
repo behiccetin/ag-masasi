@@ -37,7 +37,7 @@ function oturumYukle(metin){let j;try{j=JSON.parse(metin)}catch(e){return false}
   for(const k of Object.keys(AGIR))delete AGIR[k];if(j.sonuclar&&typeof j.sonuclar==='object')for(const [k,v] of Object.entries(j.sonuclar)){try{const x=agmCoz(v);AGIR[k]={ver:S.ver,v:eskiSurum(j.surum)&&(k==='qap'||k.startsWith('t:'))?eskiPCevir(x):x}}catch(e){}}
   const G=agG();if(a.secili!=null&&G){const i=G.ids.indexOf(String(a.secili));if(i>=0)GORUNUM.secili=i}
   kaydet();gecmisDugme();
-  const sk=['giris','veri','ag','olcu','grup','yapi','test','rapor','yardim'].includes(a.sekme)?a.sekme:(P().dugumler.length?'ag':'veri');sekmeAc(sk);return true}
+  const sk=['giris','veri','ag','olcu','grup','yapi','kars','test','rapor','yardim'].includes(a.sekme)?a.sekme:(P().dugumler.length?'ag':'veri');sekmeAc(sk);return true}
 async function oturumAc(dosya){const f=dosya||await dosyaOku(AGM_UZANTI+',.json,application/json');if(!f)return;
   if(P().dugumler.length&&!(await sor(t('openSessionQ',P().ad),t('openProject'))))return;
   let ok=false;try{ok=oturumYukle(await f.text())}catch(e){console.error(e);ok=false}tost(ok?t('sessionLoaded',f.name):t('badProject'),ok?'success':'error')}

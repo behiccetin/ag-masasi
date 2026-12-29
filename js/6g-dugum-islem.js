@@ -6,7 +6,7 @@ const DUGUM_PANEL={duzenle:false};
 /* bağ yapısını değiştiren bir işlemi, ekrandaki konumları koruyarak uygular */
 function konumKoruyarak(fn,haric=[]){const p=P(),Y=GORUNUM.konum,G0=agG();
   const poz=Y&&G0&&Y.x&&Y.x.length===G0.n?Object.fromEntries(G0.ids.map((id,i)=>[id,[+Y.x[i].toFixed(1),+Y.y[i].toFixed(1)]])):null,tasi=Y&&Y.tasi;
-  return islem(()=>{const r=fn();if(poz&&p.aktif){const G=agKur(p);if(G&&G.n){const kal={};G.ids.forEach(id=>{if(poz[id]&&!haric.includes(id))kal[id]=poz[id]});p.gorsel.konum={anahtar:yerlesimAnahtar(p,G),poz:kal,elle:Object.keys(kal).filter(id=>tasi&&tasi.has(id))}}}return r})}
+  return islem(()=>{const r=fn();if(poz&&p.aktif){const G=agKur(p);if(G&&G.n){const kal={};G.ids.forEach(id=>{if(poz[id]&&!haric.includes(id))kal[id]=poz[id]});const an=yerlesimAnahtar(p,G);konumYaz(p.gorsel,Y.olc?{anahtar:an,poz:kal,ortak:true}:{anahtar:an,poz:kal,elle:Object.keys(kal).filter(id=>tasi&&tasi.has(id))})}}return r})}
 function dugumOzelAl(id){const D=P().gorsel.dugum;return (D&&D[id])||{}}
 function dugumOzelKoy(id,anahtar,deger){const g=P().gorsel;islem(()=>{if(!g.dugum)g.dugum={};const x={...(g.dugum[id]||{})};if(deger==null||deger===''||deger===1)delete x[anahtar];else x[anahtar]=deger;
   if(Object.keys(x).length)g.dugum[id]=x;else delete g.dugum[id];if(!Object.keys(g.dugum).length)delete g.dugum})}

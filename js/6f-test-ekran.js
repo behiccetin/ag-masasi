@@ -1,8 +1,8 @@
 /* ====================== TESTLER SEKMESİ ======================
-   Beş test: QAP/MRQAP, rastgele ağla karşılaştırma (CUG), özellik ve konum, asortativite, topluluk yapısının anlamlılığı.
+   Altı bölüm: sonuçların sağlamlığı, QAP/MRQAP, rastgele ağla karşılaştırma (CUG), özellik ve konum, asortativite, topluluk yapısının anlamlılığı.
    Her testin formülü MathML ile yazılır; tarayıcı dışında bir kitaplık gerekmez. */
-const TEST_SEC=['qap','cug','dugum','asort','mod'];
-const TA={cug:{model:'um',perm:500},dugum:{y:'',x:'',perm:2000},asort:{x:'',perm:2000},mod:{perm:100,yontem:'grup',agirlik:true}};
+const TEST_SEC=['qap','cug','dugum','asort','mod','saglam'];
+const TA={cug:{model:'um',perm:500},dugum:{y:'',x:'',perm:2000},asort:{x:'',perm:2000},mod:{perm:100,yontem:'grup',agirlik:true},saglam:{perm:50}};
 /* Topluluk testinin ayarı. 'grup': yöntem Gruplar sekmesinden gelir (varsayılan); çözünürlük her zaman oradan alınır. Infomap modülerlik aramaz, yerine Leiden kullanılır. */
 const modGrupMu=G=>TA.mod.yontem==='grup'||(TA.mod.yontem==='dlouvain'&&!(G&&G.yonlu));/* yönsüz ağda yönlü Louvain yoktur, Gruplar ayarına dönülür */
 const modSecim=(G=agG())=>{const T=P().topluluk,grup=modGrupMu(G);let y=grup?T.yontem:TA.mod.yontem;const im=grup&&y==='infomap';if(im)y='leiden';if(!['louvain','dlouvain','leiden'].includes(y)||(y==='dlouvain'&&!(G&&G.yonlu)))y='louvain';
@@ -30,12 +30,13 @@ function formul(k){const {i,n,o,tx,r,fr,sub,sup,kok,top,bar,par,kos,say}=M;const
     +mat(sub(i('a'),i('i')),o('='),top(i('j')),sub(i('e'),ij),o(','),sub(i('b'),i('j')),o('='),top(i('i')),sub(i('e'),ij));
   if(k==='mod')return mat(i('Q'),o('='),fr(n(1),r(n(2),i('m'))),top(ij),kos(r(sub(i('A'),ij),o('−'),fr(r(sub(i('k'),i('i')),sub(i('k'),i('j'))),r(n(2),i('m'))))),i('δ'),par(r(sub(i('c'),i('i')),o(','),sub(i('c'),i('j')))))
     +mat(i('z'),o('='),fr(r(i('Q'),o('−'),sub(bar(i('Q')),tx(t('fRand')))),sub(i('σ'),tx(t('fRand')))),o(','),sub(i('p'),o('≥')),o('='),fr(arti(say(r(sup(i('Q'),o('*')),o('≥'),i('Q')))),R1));
+  if(k==='saglam')return mat(i('ρ'),o('='),fr(r(tx('cov'),par(r(i('R'),par(i('x')),o(','),i('R'),par(sup(i('x'),o('*')))))),r(sub(i('σ'),r(i('R'),par(i('x')))),sub(i('σ'),r(i('R'),par(sup(i('x'),o('*'))))))),o(','),i('J'),o('='),fr(r(o('|'),i('A'),o('∩'),i('B'),o('|')),r(o('|'),i('A'),o('∪'),i('B'),o('|'))));
   if(k==='modYonlu')return mat(i('Q'),o('='),fr(n(1),i('m')),top(ij),kos(r(sub(i('A'),ij),o('−'),fr(r(M.ss(i('k'),i('i'),tx(t('fOut'))),M.ss(i('k'),i('j'),tx(t('fIn')))),i('m')))),i('δ'),par(r(sub(i('c'),i('i')),o(','),sub(i('c'),i('j')))))
     +mat(i('z'),o('='),fr(r(i('Q'),o('−'),sub(bar(i('Q')),tx(t('fRand')))),sub(i('σ'),tx(t('fRand')))),o(','),sub(i('p'),o('≥')),o('='),fr(arti(say(r(sup(i('Q'),o('*')),o('≥'),i('Q')))),R1));
   return ''}
 function formulKutu(k){return `<details class="border border-base-300 rounded-box bg-base-200/40" open><summary class="cursor-pointer px-4 py-2 font-semibold flex items-center gap-1">${esc(t('formula'))}</summary>
   <div class="px-4 pb-4 overflow-x-auto formul">${formul(k)}<div class="text-sm text-base-content/75 mt-3 space-y-1 max-w-3xl">${ga('formul',k)||''}</div></div></details>`}
-const permSec=(id,L,v)=>`<label class="flex items-center justify-between gap-2"><span class="flex items-center gap-1">${esc(t('permutations'))}${ip('permSay')}</span><select class="select select-sm w-28" id="${id}">${L.map(x=>`<option value="${x}" ${x===v?'selected':''}>${sayi(x)}</option>`).join('')}</select></label>`;
+const permSec=(id,L,v,ad='permutations',ipk='permSay')=>`<label class="flex items-center justify-between gap-2"><span class="flex items-center gap-1">${esc(t(ad))}${ip(ipk)}</span><select class="select select-sm w-28" id="${id}">${L.map(x=>`<option value="${x}" ${x===v?'selected':''}>${sayi(x)}</option>`).join('')}</select></label>`;
 const calisBtn=(dis)=>`<button class="btn btn-primary btn-block" id="tCalis2" ${dis||QAP_CALISIYOR?'disabled':''}>${esc(t('runTests'))}</button>`;
 const pYon=(a,b)=>`<td class="n">${a==null?'-':pYaz(a)}</td><td class="n">${b==null?'-':pYaz(b)}</td>`;
 function ozAdaylar(turler){const p=P();return p.ozellikler.filter(o=>turler.includes(o.tur)&&(o.tur==='sayi'||new Set(p.dugumler.map(d=>d.oz[o.k]).filter(v=>v!=null&&v!=='')).size<p.dugumler.length))}
@@ -89,10 +90,31 @@ function modYorum(V){return t(V.pUst<0.05?'modSig':'modNone',sayi(V.gozlenen,3),
 const intro=k=>`<div class="text-sm text-base-content/70 space-y-3 max-w-2xl">${ga('testGiris',k)||''}</div>`;
 /* ---------- sekme ---------- */
 function cizTest(){const p=P();const k=$('#s-test');if(!p.dugumler.length||!p.iliskiler.length){k.innerHTML=`<div class="max-w-5xl mx-auto px-4 sm:px-8 py-8 w-full">${bolumBas('tabTests','testSekme',t('testsLead'))}${agYok()}</div>`;bagla();return}
-  if(!TEST_SEC.includes(S.testSec))S.testSec='qap';const s=S.testSec;const P_={qap:qapPanel,cug:cugPanel,dugum:dugumPanel,asort:asortPanel,mod:modPanel}[s]();
+  if(!TEST_SEC.includes(S.testSec))S.testSec='qap';const s=S.testSec;const P_={qap:qapPanel,cug:cugPanel,dugum:dugumPanel,asort:asortPanel,mod:modPanel,saglam:saglamPanel}[s]();
   k.innerHTML=`<div class="max-w-6xl mx-auto px-4 sm:px-8 py-8 w-full space-y-6">${bolumBas('tabTests','testSekme',t('testsLead'))}
     <div class="flex flex-wrap gap-1" role="tablist">${TEST_SEC.map(x=>`<button role="tab" class="btn btn-sm ${x===s?'btn-primary':'btn-ghost border-base-300'}" aria-selected="${x===s}" data-tsec="${x}"><span>${esc(t('test_'+x))}</span></button>`).join('')}</div>
     <p class="text-sm text-base-content/75 max-w-3xl -mt-2">${esc(t('testQ_'+s))}</p>
     <section class="grid lg:grid-cols-[22rem_minmax(0,1fr)] gap-8"><div class="space-y-4 text-sm">${P_.sol}<progress class="progress progress-primary w-full ${QAP_CALISIYOR?'':'hidden'}" id="tIl" value="0" max="1"></progress></div>
       <div class="space-y-6 min-w-0">${formulKutu(s==='mod'&&agG().yonlu&&modSecim().yontem!=='louvain'?'modYonlu':s)}${P_.sag}</div></section></div>`;
   bagla();P_.bagla();$$('[data-tsec]').forEach(b=>b.onclick=()=>{S.testSec=b.dataset.tsec;ciz()})}
+/* ---------- sonuçların sağlamlığı ---------- */
+const cpHesap=G=>{const c=P().cekirdek;return c.yontem==='yuruyus'?cekirdekYuruyus(G,{alfa:c.alfa,kapsam:c.kapsam,tekrar:1}):cekirdekCevre(G,{cpYoksay:c.cpYoksay,baslangic:G.n<=300?25:10})};
+const SAGLAM_CUMLE=[.95,.8];/* "çok az", "bir ölçüde", "belirgin" ayrımının sınırları (yalnız anlatım için) */
+function saglamPanel(){const G=agG(),a=TA.saglam,V=agir('t:saglam');const az=G.m<10||G.n<5;
+  const sol=`${permSec('tsP',[20,50,100,200],a.perm,'robRuns','saglamSay')}${calisBtn(az)}<p class="text-xs text-base-content/65">${esc(az?t('robSmall'):t('robNote',sayi(a.perm)))}</p>`;
+  const h=x=>x==null?'-':`<b>${sayi(x.ort,2)}</b> <span class="text-base-content/60 text-xs">${sayi(x.alt,2)}</span>`,h1=x=>x==null?'-':sayi(x,2);
+  const satirlar=(L,f)=>[...V.olc.flatMap(k=>[[olcuAd(k),t('robRank'),'saglamSira',L.map(x=>f(x.rho[k]))],['',t('robTop',sayi(V.K)),'saglamIlk',L.map(x=>f(x.ust[k]))]]),[t('core'),'Jaccard','saglamCek',L.map(x=>f(x.cek))],[t('communities'),'NMI','nmi',L.map(x=>f(x.top))]];
+  const tablo=(L,bas,f)=>`<div class="overflow-x-auto"><table class="stablo"><thead><tr><th></th><th></th>${bas.map(b=>`<th class="n">${b}</th>`).join('')}</tr></thead><tbody>${satirlar(L,f).map(([a,b,k,h_])=>`<tr><td class="font-medium">${esc(a)}</td><td class="text-xs text-base-content/70"><span class="inline-flex items-center gap-0.5">${esc(b)}${a||!V.olc.length?ip(k):''}</span></td>${h_.map(x=>`<td class="n">${x}</td>`).join('')}</tr>`).join('')}</tbody></table></div>`;
+  let sag=intro('saglam');if(V){sag=`<p class="text-base max-w-3xl">${esc(saglamYorum(V))}</p><div><h3 class="font-bold flex items-center gap-1">${esc(t('robRandom'))}${ip('saglamRastgele')}</h3><p class="text-xs text-base-content/65 mb-2">${esc(t('robCell'))}</p>${tablo(V.rastgele,V.rastgele.map(x=>esc(t('robMissing',yuzde0(x.oran),sayi(x.silinen)))),h)}</div>
+    <div><div class="flex items-center mb-1"><h3 class="font-bold mr-auto">${esc(t('robChart'))}</h3><button class="btn btn-xs" id="tsPng">PNG</button></div><div class="grafik max-w-2xl">${saglamSvg(V)||''}</div></div>
+    ${V.esik.length?`<div><h3 class="font-bold flex items-center gap-1 mb-2">${esc(t('robThreshold'))}${ip('saglamEsik')}</h3>${tablo(V.esik,V.esik.map(x=>esc(t('robDropped',yuzde0(x.oran)))+`<br><span class="font-normal text-xs">${esc(t('robWeight',sayi(x.esik,Number.isInteger(x.esik)?0:2)))}</span>`),h1)}</div>`:''}
+    ${V.siklik?`<div><h3 class="font-bold flex items-center gap-1 mb-2">${esc(t('robCoreFreq'))}${ip('saglamSiklik')}</h3>${saglamSiklikHtml(V,G)}</div>`:''}<p class="text-sm text-base-content/70">${esc(t('robRuns'))}: ${sayi(V.R)}; n = ${sayi(V.n)}, m = ${sayi(V.m)}</p>`}
+  return {sol,sag,bagla:()=>{$('#tsP').onchange=e=>{TA.saglam.perm=+e.target.value;ciz()};const b=$('#tsPng');if(b)b.onclick=()=>grafikPng(saglamSvg(V),'saglamlik');
+    $('#tCalis2').onclick=()=>testCalistir('saglam',il=>{const T=P().topluluk;return saglamlikTesti(agG(),{c0:agCp()?.cekirdek,t0:agTop()?.c,perm:TA.saglam.perm,yolAgirlik:P().yolAgirlik,cekirdek:G=>{const C=cpHesap(G);return C?C.cekirdek:null},topluluk:G=>toplulukBul(G,{gamma:T.cozunurluk,tekrar:5,yontem:T.yontem}).c,ilerleme:il})})}}}
+const yuzde0=v=>S.dil==='tr'?'%'+sayi(v*100):sayi(v*100)+'%';
+function saglamSvg(V){const pal=STILLER.dergi.palet;return grafikSvg({seriler:V.olc.map((k,z)=>({ad:olcuAd(k),noktalar:[[0,1],...V.rastgele.filter(x=>x.rho[k]).map(x=>[x.oran*100,x.rho[k].ort])],tur:'cizgi',renk:pal[z%8],kesik:z>3})),xAd:t('robX'),yAd:'Spearman ρ',aciklamaSag:true,W:720,H:400,x0:0,y1:1,sayiYaz:v=>sayi(v,2)})}
+/* çekirdek üyeliği: çekirdekte olanlar ve denemelerin en az onda birinde çekirdeğe girenler */
+const saglamSiklik=V=>V.siklik.map((x,i)=>({i,x,c:V.cekirdek[i]===1})).filter(z=>z.c||z.x>=.1).sort((a,b)=>b.x-a.x||b.c-a.c);
+function saglamSiklikHtml(V,G){const L=saglamSiklik(V);return `<div class="overflow-x-auto max-h-80"><table class="stablo"><thead><tr><th>${esc(t('nodeName'))}</th><th>${esc(t('robNow'))}</th><th class="n">${esc(t('robShare'))}</th></tr></thead><tbody>${L.slice(0,60).map(z=>`<tr><td>${esc(G.ad[z.i])}</td><td>${esc(z.c?t('core'):t('periphery'))}</td><td class="n">${yuzde0(z.x)}</td></tr>`).join('')}</tbody></table></div>`}
+function saglamYorum(V){const x=V.rastgele.find(z=>z.oran===.1);const d=v=>v==null?null:v>=SAGLAM_CUMLE[0]?0:v>=SAGLAM_CUMLE[1]?1:2;const L=V.olc.filter(k=>x.rho[k]);if(!L.length)return '';const s=L.slice().sort((a,b)=>x.rho[a].ort-x.rho[b].ort),en=s[0],iyi=s[s.length-1];
+  const C=[t('robY'+d(x.rho[en].ort),sayi(V.R),olcuAd(en),sayi(x.rho[en].ort,2),olcuAd(iyi),sayi(x.rho[iyi].ort,2))];if(x.cek)C.push(t('robYc',yuzde0(x.cek.ort)));if(x.top)C.push(t('robYt',sayi(x.top.ort,2)));return C.join(' ')}
