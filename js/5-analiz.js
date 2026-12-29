@@ -49,7 +49,7 @@ function boyutDeger(kaynak=P().gorsel.boyut){const G=agG(),p=P();if(!G)return []
 function boyutAd(kaynak=P().gorsel.boyut){if(kaynak==='esit')return '';if(kaynak&&kaynak.startsWith('oz:')){const o=P().ozellikler.find(x=>x.k===kaynak.slice(3));return o?o.ad:''}return olcuAd(kaynak)}
 
 /* ---------- Görünüm durumu (kaydedilmez) ---------- */
-const GORUNUM={konum:null,anahtar:'',donusum:{k:1,x:0,y:0},secili:null,seciliKenar:null,arama:'',kalite:null};
+const GORUNUM={konum:null,anahtar:'',donusum:{k:1,x:0,y:0},secili:null,seciliKenar:null,seciliKutu:null,arama:'',kalite:null};
 const ALAN_AG={x0:40,y0:56,x1:910,y1:770},ALAN_TAM={x0:40,y0:56,x1:1160,y1:770};
 function yerlesimAnahtar(){const p=P(),g=p.gorsel;return [S.ver_yapi??'',p.aktif,g.yerlesim,g.tohum,g.aciklama,g.renk,agG()?.m].join('|')}
 /* yerleşimin önbellek anahtarı; G verilmezse etkin ağ kullanılır */

@@ -118,6 +118,10 @@
 #tuval.kutuciz,#tuval.kutuciz svg *{cursor:crosshair!important}
 #kutuTaslak{fill:var(--color-primary);fill-opacity:.1;stroke:var(--color-primary);stroke-width:1.5;stroke-dasharray:6 4;pointer-events:none}
 #tuval svg .bkt{cursor:move}
+#tuval svg .bks{cursor:pointer}
+#tuval svg .bks:hover circle{fill:#b42318;stroke:#b42318}
+#tuval svg .bks:hover path{stroke:#fff}
+#tuval svg .bk.secili .bkc,#tuval svg .bkc.secili{stroke:var(--color-primary);stroke-opacity:1;stroke-width:3}
 #tuval svg .bkk[data-kt="0"],#tuval svg .bkk[data-kt="2"]{cursor:nwse-resize}
 #tuval svg .bkk[data-kt="1"],#tuval svg .bkk[data-kt="3"]{cursor:nesw-resize}
 #tuval svg .bkb{cursor:text}
