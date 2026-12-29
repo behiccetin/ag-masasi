@@ -48,12 +48,12 @@ function tuvalBagla(){const tv=$('#tuval');let sur=null;
       if(!sur.kayit){sur.kayit=true;once()}sur.yeni=r;if(!sur.raf)sur.raf=requestAnimationFrame(()=>{if(!sur||!sur.yeni)return;sur.raf=0;const k=P().gorsel.kutu.liste.find(x=>x.id===sur.id);kutuYaz(k,sur.yeni,GORUNUM.konum,agG());agCiz()});return}
     if(sur.tur==='kaydir'){D.x=sur.dx+(q.x-sur.x0);D.y=sur.dy+(q.y-sur.y0);donusumUygula()}
     else if(sur.tur==='grupAd'){sur.nx=sur.gx+(q.x-sur.x0)/D.k;sur.ny=sur.gy+(q.y-sur.y0)/D.k;sur.el.setAttribute('x',sur.nx.toFixed(1));sur.el.setAttribute('y',sur.ny.toFixed(1))}
-    else{const Y=GORUNUM.konum;Y.x[sur.i]=(q.x-D.x)/D.k;Y.y[sur.i]=(q.y-D.y)/D.k;if(!sur.raf){sur.raf=requestAnimationFrame(()=>{sur&&(sur.raf=0);agCiz();vurgula(sur?sur.i:null)})}}});
+    else{const Y=GORUNUM.konum;Y.x[sur.i]=(q.x-D.x)/D.k;Y.y[sur.i]=(q.y-D.y)/D.k;elleTasindi(Y,sur.i,agG().ids[sur.i]);if(!sur.raf){sur.raf=requestAnimationFrame(()=>{sur&&(sur.raf=0);agCiz();vurgula(sur?sur.i:null)})}}});
   const bitir=e=>{if(!sur)return;tv.classList.remove('surukle');const s=sur;sur=null;GORUNUM.sabit=null;
     if(s.tur==='kutuYeni'){const g=$('#kutuTaslak');if(g)g.remove();if(e.type==='pointercancel')return;if(s.r)kutuEkle(s.r);else tost(t('boxTooSmall'),'info');return}
     if(s.tur==='kutu'){if(s.yeni){const k=P().gorsel.kutu.liste.find(x=>x.id===s.id),h=kutuDene(s.yeni,AGSVG.kutu.liste.filter(x=>x.id!==s.id));if(h){kutuYaz(k,s.r,GORUNUM.konum,agG());tost(t(h),'info')}else kutuYaz(k,kutuOran(s.yeni),GORUNUM.konum,agG());kaydet();agCiz();agAyarCiz()}return}
     if(s.panel&&s.oynadi)return;
-    if(s.tur==='dugum'&&s.oynadi){/* elle düzenlenen konumu projeye yaz (geri alma kaydı tutmadan) */const p=P(),G=agG(),Y=GORUNUM.konum;p.gorsel.konum={anahtar:GORUNUM.anahtar,poz:Object.fromEntries(G.ids.map((id,i)=>[id,[+Y.x[i].toFixed(1),+Y.y[i].toFixed(1)]]))};kaydet();agCiz()}
+    if(s.tur==='dugum'&&s.oynadi){/* elle düzenlenen konumu projeye yaz (geri alma kaydı tutmadan) */const p=P(),G=agG(),Y=GORUNUM.konum;p.gorsel.konum=konumKaydi(GORUNUM.anahtar,G,Y,Y.tasi);kaydet();agCiz()}
     else if(s.tur==='grupAd'&&s.nx!=null){grupKonumKoy(s.g,s.nx-s.ax,s.ny-s.ay);kaydet();agCiz();agAyarCiz()}
     else if(!s.oynadi){GORUNUM.secili=s.tur==='dugum'?(GORUNUM.secili===s.i?null:s.i):null;{const E=AGSVG&&AGSVG.E,G=agG(),e=s.tur!=='dugum'&&s.kenar!=null&&E?E[s.kenar]:null;const yeni=e?{a:G.ids[e.s],b:G.ids[e.t]}:null;const ayni=yeni&&GORUNUM.seciliKenar&&GORUNUM.seciliKenar.a===yeni.a&&GORUNUM.seciliKenar.b===yeni.b;GORUNUM.seciliKenar=ayni?null:yeni}agCiz()}};
   tv.addEventListener('pointerup',bitir);tv.addEventListener('pointercancel',bitir);tv.addEventListener('pointerleave',()=>{if(!sur)vurgula(null)});
@@ -147,7 +147,7 @@ function agAyarBagla(){kutuAyarBagla();const p=P(),g=p.gorsel;const yaz=(fn,yeni
   $('#gAyir').onclick=()=>{const Y=GORUNUM.konum,G=agG();if(!Y||!G)return;const st=STILLER[g.stil]||STILLER.dergi;const bay=g.bayrak&&COG.d?bayraklar(G,g.yerlesim==='harita'?g.harita.eslesme:'ad').some(Boolean):false;
     const r=yaricaplar(boyutDeger(),st,bay,g.dugumAralik).map((v,i)=>{const d=dugumOzelDizi(G);return v*(g.olcek||1)*(d&&d[i]&&d[i].boyut?d[i].boyut:1)});const Q={x:Y.x.slice(),y:Y.y.slice()};
     const once_=Q.x.map((v,i)=>v+','+Q.y[i]).join('|');cakismaGider(Q,r,{x0:-1e6,y0:-1e6,x1:1e6,y1:1e6},g.bosluk||0);if(Q.x.map((v,i)=>v+','+Q.y[i]).join('|')===once_){tost(t('noOverlaps'));return}
-    const an=yerlesimAnahtar();islem(()=>{GORUNUM.konum=null;g.konum={anahtar:an,poz:Object.fromEntries(G.ids.map((id,i)=>[id,[+Q.x[i].toFixed(1),+Q.y[i].toFixed(1)]]))}});tost(t('overlapsSeparated'))};
+    const an=yerlesimAnahtar(),tasi=Y.tasi;islem(()=>{GORUNUM.konum=null;g.konum=konumKaydi(an,G,Q,tasi)});tost(t('overlapsSeparated'))};
   const es=$('#gEs');if(es)es.oninput=()=>{g.esik=+es.value;$('#gEsY').textContent=sayi(g.esik,Number.isInteger(g.esik)?0:2);clearTimeout(es._z);es._z=setTimeout(()=>{kaydet();agCiz()},60)};
   const om=$('#gOm');if(om)om.onchange=()=>{p.omurga.acik=om.checked;S.ver++;yaz(()=>{})};const oa=$('#gOmA');if(oa)oa.onchange=()=>{p.omurga.alfa=+oa.value;S.ver++;yaz(()=>{})};
   $$('[data-skop]').forEach(b=>b.onclick=()=>kopyala(SEKIL_KAYNAK[b.dataset.skop]));$$('[data-png]').forEach(b=>b.onclick=()=>agPng(+b.dataset.png));$('#gSvg').onclick=()=>{indir(dosyaAd(P().ad)+'-ag.svg',new Blob([svgDisa(agDisaSvg(),false)],{type:'image/svg+xml'}));tost(t('downloaded'))};

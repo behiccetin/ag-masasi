@@ -15,7 +15,7 @@ function kutuDort(k,Y,G){if(k.b){if(!Y.olc)return null;const [o,ox,oy]=Y.olc;ret
   if(k.r&&k.anahtar===GORUNUM.anahtar)return kutuOran(k.r);const S1=new Set(k.uye||[]),ix=[];G.ids.forEach((id,i)=>{if(S1.has(id))ix.push(i)});if(!ix.length)return null;
   const x=ix.map(i=>Y.x[i]),y=ix.map(i=>Y.y[i]);const r=kutuOran([Math.min(...x)-28,Math.min(...y)-28,Math.max(...x)+28,Math.max(...y)+28]);
   const X0=Math.min(...Y.x),X1=Math.max(...Y.x),Y0=Math.min(...Y.y),Y1=Math.max(...Y.y);return (r[2]-r[0])*(r[3]-r[1])>.5*(X1-X0)*(Y1-Y0)?null:r}
-/* kutunun içindeki düğümler: haritada gerçek coğrafi yere, öteki yerleşimlerde çizimdeki yere göre */
+/* kutunun içindeki düğümler: haritada gerçek coğrafi yere (elle taşındıysa taşındığı yere), öteki yerleşimlerde çizimdeki yere göre */
 function kutuUye(r,Y){const X=Y.hx||Y.x,Z=Y.hy||Y.y,o=new Set();for(let i=0;i<X.length;i++)if(X[i]!=null&&X[i]>=r[0]&&X[i]<=r[2]&&Z[i]>=r[1]&&Z[i]<=r[3])o.add(i);return o}
 /* panellerin yeri: aynı yükseklikte, yan yana; genişlikler dörtgenlerin oranına göre */
 function kutuPanel(L){const n=L.length,ar=20,a=L.map(k=>(k.r[2]-k.r[0])/(k.r[3]-k.r[1])),ta=a.reduce((x,y)=>x+y,0),yer=CW-40-ar*(n-1);const h=Math.min(n===1?520:430,yer/ta);

@@ -54,12 +54,18 @@ const ALAN_AG={x0:40,y0:56,x1:910,y1:770},ALAN_TAM={x0:40,y0:56,x1:1160,y1:770};
 function yerlesimAnahtar(){const p=P(),g=p.gorsel;return [S.ver_yapi??'',p.aktif,g.yerlesim,g.tohum,g.aciklama,g.renk,agG()?.m].join('|')}
 /* yerleşimin önbellek anahtarı; G verilmezse etkin ağ kullanılır */
 function yerlesimAnahtar(p=P(),G=agG()){const g=p.gorsel;const hk=g.yerlesim==='harita'?JSON.stringify({...g.harita,geo:g.harita.geo?(g.harita.geo.features||[]).length:0}):'';return [p.aktif,G.n,G.m,g.yerlesim,g.tohum,g.aciklama?1:0,hk,g.yerlesim==='grup'||g.yerlesim==='daire'||g.yerlesim==='halka'?g.renk+g.boyut:'',yapiParmakIzi()].join('|')+(g.yerlesim==='katman'?'|K'+katmanParmakIzi(p,G)+'|'+g.stil+g.boyut+(g.olcek||1)+'|'+(g.bosluk||0)+'|'+(g.dugumAralik||''):'')}
+/* Elle taşınan düğümler (Y.tasi: kimlikler). Haritadaki büyütme kutuları gerçek coğrafi yeri kullanır, elle taşınanlarda ise bırakıldıkları yeri. */
+function elleTasindi(Y,i,id){(Y.tasi=Y.tasi||new Set()).add(id);if(Y.hx){Y.hx[i]=Y.x[i];Y.hy[i]=Y.y[i]}}
+/* ekrandaki yerleşimi projeye yazılacak biçime çevirir */
+const konumKaydi=(anahtar,G,Q,tasi)=>({anahtar,poz:Object.fromEntries(G.ids.map((id,i)=>[id,[+Q.x[i].toFixed(1),+Q.y[i].toFixed(1)]])),elle:G.ids.filter(id=>tasi&&tasi.has(id))});
 function yerlesimAl(){const p=P(),g=p.gorsel,G=agG();if(!G)return null;const k=yerlesimAnahtar(p,G);
   const yc=()=>{const st=STILLER[g.stil]||STILLER.dergi;const bay=g.bayrak&&COG.d?bayraklar(G,g.yerlesim==='harita'?g.harita.eslesme:'ad').some(Boolean):false;return {st,bay,imza:g.stil+'|'+bay+'|'+g.boyut+'|'+(g.olcek||1)+'|'+(g.bosluk||0)+'|'+(g.dugumAralik||'')}};
   const rd=c=>{const r=yaricaplar(boyutDeger(),c.st,c.bay,g.dugumAralik);const o=g.olcek||1;return o===1?r:r.map(v=>v*o)};
   if(GORUNUM.konum&&GORUNUM.anahtar===k){const Y=GORUNUM.konum;if(!Y.elle&&['kuvvet','harita','grup'].includes(g.yerlesim)){const c=yc();if(Y.imza!==c.imza){cakismaGider(Y,rd(c),g.aciklama?ALAN_AG:ALAN_TAM,g.bosluk||0);Y.imza=c.imza}}return Y}const RG=renkGrubu();const alan=g.aciklama?ALAN_AG:ALAN_TAM;
   const Y=g.yerlesim==='katman'?katmanYerlesim(G,alan,katmanBilgi(p,G),rd(yc()),g.bosluk||0):g.yerlesim==='harita'&&COG.d?(haritaYerlesim(G,g.harita,alan)||yerlesimHesap(G,'kuvvet',g.tohum,null,boyutDeger(),alan)):yerlesimHesap(G,g.yerlesim==='harita'?'kuvvet':g.yerlesim,g.tohum,RG?RG.grup.map(x=>x??'~'):null,boyutDeger(),alan);
-  /* kaydedilmiş elle düzenlemeler */const kay=p.gorsel.konum;if(kay&&kay.anahtar===k&&kay.poz){G.ids.forEach((id,i)=>{const q=kay.poz[id];if(q){Y.x[i]=q[0];Y.y[i]=q[1]}});Y.elle=true}
+  /* kaydedilmiş elle düzenlemeler */const kay=p.gorsel.konum;if(kay&&kay.anahtar===k&&kay.poz){let tasi;if(Array.isArray(kay.elle))tasi=new Set(kay.elle);
+    else{/* 1.5.2 öncesi dosyada taşınanların listesi yok: kendiliğinden konan yerden belirgin uzak olanlar taşınmış sayılır */tasi=new Set();if(Y.hx){const Q={x:Y.x.slice(),y:Y.y.slice()};cakismaGider(Q,rd(yc()),alan,g.bosluk||0);G.ids.forEach((id,i)=>{const q=kay.poz[id];if(q&&Math.hypot(q[0]-Q.x[i],q[1]-Q.y[i])>6)tasi.add(id)})}}
+    G.ids.forEach((id,i)=>{const q=kay.poz[id];if(q){Y.x[i]=q[0];Y.y[i]=q[1];if(tasi.has(id))elleTasindi(Y,i,id)}});Y.elle=true}
   else if(['kuvvet','harita','grup'].includes(g.yerlesim)){const c=yc();cakismaGider(Y,rd(c),alan,g.bosluk||0);Y.imza=c.imza}
   GORUNUM.konum=Y;GORUNUM.anahtar=k;return Y}
 /* yalnız bağ yapısı değiştiğinde yerleşim yeniden hesaplanır; ad ya da özellik düzenlemesi konumu bozmaz */

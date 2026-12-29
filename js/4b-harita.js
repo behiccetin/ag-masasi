@@ -58,7 +58,7 @@ function haritaYerlesim(G,h,alan){const p=P();const ad=i=>h.eslesme&&h.eslesme!=
   if(!izd)return null;const K=haritaKatmani(cok,izd,alan,kutuNok);const x=new Array(n),y=new Array(n),eksik=[];let ek=0;
   /* haritada yeri bulunamayanlar: haritanın hemen altında, solda */const ekN=nok.filter(v=>!v).length,ekY=Math.min(alan.y1-4,K.alt+20+14*Math.floor(Math.max(0,ekN-1)/14));
   for(let i=0;i<n;i++){if(nok[i]){const [a,b]=K.don(nok[i][0],nok[i][1]);x[i]=a;y[i]=b}else{eksik.push(i);x[i]=alan.x0+8+(ek%14)*14;y[i]=ekY-Math.floor(ek/14)*14;ek++}}
-  /* çakışma giderilmeden önceki gerçek yerler: büyütme kutuları bunları kullanır */const hx=x.map((v,i)=>nok[i]?v:null),hy=y.map((v,i)=>nok[i]?v:null);
+  /* çakışma giderilmeden önceki gerçek yerler: büyütme kutuları bunları, elle taşınan düğümlerde ise taşındıkları yeri kullanır (elleTasindi) */const hx=x.map((v,i)=>nok[i]?v:null),hy=y.map((v,i)=>nok[i]?v:null);
   /* aynı noktadaki düğümleri biraz aç */const gor=new Map();for(let i=0;i<n;i++){if(!nok[i])continue;const k=Math.round(x[i])+','+Math.round(y[i]);const c=gor.get(k)||0;if(c){const a=c*2.4;x[i]+=Math.cos(a)*6*Math.sqrt(c);y[i]+=Math.sin(a)*6*Math.sqrt(c)}gor.set(k,c+1)}
   return {x,y,kesisim:bagKesisim({x,y},G.E),katman:K.yol,eksik,harita:true,hx,hy,olc:K.olc,sinir:[K.ust,K.alt]}}
 /* kullanıcının GeoJSON'u: çokgenler ve ağırlık merkezleri */
