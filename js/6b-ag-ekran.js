@@ -21,13 +21,13 @@ function cizAg(){const p=P(),G=agG();const kap=$('#s-ag');
     <aside class="overflow-y-auto px-4 py-3 text-sm" id="aAyar"></aside></div>`;tuvalBagla()}
   agCiz();agAyarCiz()}
 function agCiz(){const p=P(),g=p.gorsel;const Y=yerlesimAl();if(!Y)return;const A=agCizimAyar({ipucu:true});const zor=GORUNUM.secili!=null?[GORUNUM.secili]:[];
-  const s=agSvg(A.G,Y,A.deger,A.grup,{...A.ayar,donusum:donusumYaz(),zorunluEtiket:zor,isaret:GORUNUM.secili!=null?new Set([GORUNUM.secili]):null,kenarTik:true,sabit:GORUNUM.sabit||null});AGSVG={olcu:s.olcu||null,kutu:A.ayar.kutu,Y,rad:s.rad,gizli:s.gizliEtiket,E:A.G.E};
+  const s=agSvg(A.G,Y,A.deger,A.grup,{...A.ayar,donusum:donusumYaz(),donK:GORUNUM.donusum.k,zorunluEtiket:zor,isaret:GORUNUM.secili!=null?new Set([GORUNUM.secili]):null,kenarTik:true,sabit:GORUNUM.sabit||null});AGSVG={olcu:s.olcu||null,kutu:A.ayar.kutu,Y,rad:s.rad,gizli:s.gizliEtiket,E:A.G.E};
   const tv=$('#tuval');tv.style.background=STILLER[g.stil].zemin;tv.classList.toggle('kutulu',!!s.olcu);const kay=tv.scrollTop;tv.innerHTML=s.svg.replace('<svg ','<svg preserveAspectRatio="xMidYMid meet" ');if(s.olcu)tv.scrollTop=kay;{const sk=GORUNUM.secili==null?seciliKenarNo():null;if(sk!=null)tv.querySelectorAll(`.e[data-k="${sk}"]`).forEach(e=>e.classList.add('secili'))}
   const G=agG();$('#aDurum').textContent=t('netStatus',sayi(G.n),sayi(A.G.E.length),Y.kesisim==null?'-':sayi(Y.kesisim),sayi(s.gizliEtiket));
   const dl=$('#dl-agdug');if(dl&&dl.childElementCount!==G.n)dl.innerHTML=G.ad.slice(0,3000).map(a=>`<option value="${esc(a)}">`).join('');
   seciliCiz();if(GORUNUM.arama)aramaVurgu(GORUNUM.arama)}
 const donusumYaz=()=>{const d=GORUNUM.donusum;return d.k===1&&!d.x&&!d.y?'':`translate(${d.x.toFixed(1)},${d.y.toFixed(1)}) scale(${d.k.toFixed(3)})`};
-function donusumUygula(){const g=$('#tuval .sah');if(g)g.setAttribute('transform',donusumYaz())}
+function donusumUygula(){const g=$('#tuval .sah');if(g){g.setAttribute('transform',donusumYaz());/* ülke sınırları yakınlaştıkça kalınlaşmasın */const c=haritaCizgi(GORUNUM.donusum.k);g.querySelectorAll('.hs').forEach(e=>e.setAttribute('stroke-width',c.toFixed(4)))}}
 /* ekran koordinatından SVG koordinatına */
 function svgNokta(e){const svg=$('#tuval svg');const pt=svg.createSVGPoint();pt.x=e.clientX;pt.y=e.clientY;const q=pt.matrixTransform((svg.querySelector('.sah')?.parentNode||svg).getScreenCTM().inverse());return {x:q.x,y:q.y}}
 function tuvalBagla(){const tv=$('#tuval');let sur=null;
@@ -171,7 +171,7 @@ function agDisaSvg(o={}){const Y=yerlesimAl();const A=agCizimAyar(o);return agSv
 async function agPng(px){try{const s=svgDisa(agDisaSvg());const r=await svgPng(s,px/CW);const dpi=px===1920?150:600;const b=await pngDpi(r.blob,dpi);indir(dosyaAd(P().ad)+`-ag-${px}px.png`,b);tost(t('downloaded'))}catch(e){tost(t('pngFail'),'error')}}
 function agHtml(){const p=P();const s=agDisaSvg({ipucu:true});const G=agG();const komsu=JSON.stringify(G.U.map(L=>L.map(x=>x[0])));const kenar=JSON.stringify(agCizimAyar().G.E.map(e=>[e.s,e.t]));
   const html=`<!DOCTYPE html><html lang="${S.dil}"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>${esc(p.ad)}</title><style>${yaziSvgStil().replace(/<\/?style>/g,'')}body{margin:0;font-family:"Ag Metin",Helvetica,Arial,sans-serif;background:${STILLER[p.gorsel.stil].zemin}}svg{width:100vw;height:100vh;display:block}svg.v .h,svg.v .e,svg.v .d,svg.v .et,svg.v .ga{opacity:.07}svg.v .on{opacity:1!important}.d{cursor:pointer}p{position:fixed;left:12px;bottom:6px;font-size:12px;color:#6b7280;margin:0}</style></head><body>${s}<p>${esc(t('htmlNote'))}</p>
-<script>(()=>{const K=${komsu},E=${kenar};const svg=document.querySelector('svg'),g=svg.querySelector('.sah');let k=1,x=0,y=0,s=null;const u=()=>g.setAttribute('transform','translate('+x+','+y+') scale('+k+')');
+<script>(()=>{const K=${komsu},E=${kenar};const svg=document.querySelector('svg'),g=svg.querySelector('.sah');let k=1,x=0,y=0,s=null;const u=()=>{g.setAttribute('transform','translate('+x+','+y+') scale('+k+')');g.querySelectorAll('.hs').forEach(e=>e.setAttribute('stroke-width',${HARITA_CIZGI}*Math.pow(Math.max(1,k),-.65)))};
 const nk=e=>{const p=svg.createSVGPoint();p.x=e.clientX;p.y=e.clientY;return p.matrixTransform(g.parentNode.getScreenCTM().inverse())};
 svg.addEventListener('wheel',e=>{e.preventDefault();const q=nk(e),f=Math.exp(-e.deltaY*.0015),n=Math.min(8,Math.max(.4,k*f)),r=n/k;x=q.x-(q.x-x)*r;y=q.y-(q.y-y)*r;k=n;u()},{passive:false});
 svg.addEventListener('pointerdown',e=>{const q=nk(e);s={x:q.x,y:q.y,a:x,b:y}});svg.addEventListener('pointerup',()=>s=null);

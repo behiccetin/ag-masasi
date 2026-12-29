@@ -81,7 +81,7 @@ Web sürümü de verileri yalnızca tarayıcınızda tutar. / The web version al
 
 Ağ Masası'nı kullandıysanız lütfen kaynak gösterin. Araçtaki **Atıf** penceresi APA, İSNAD ve BibTeX biçimlerini verir.
 
-Çetin, B., & Filiz, T. (2026). *Ağ Masası (Ag Masasi)* (Sürüm 1.6.0) [Bilgisayar yazılımı]. Zenodo. https://doi.org/10.5281/zenodo.25758129
+Çetin, B., & Filiz, T. (2026). *Ağ Masası (Ag Masasi)* (Sürüm 1.6.1) [Bilgisayar yazılımı]. Zenodo. https://doi.org/10.5281/zenodo.24262475
 
 Bütün sürümler için / For all versions: https://doi.org/10.5281/zenodo.24262475 (en yeni sürümü açar / resolves to the latest). Sürüm / Version 1.0.0: https://doi.org/10.5281/zenodo.24262476; 1.1.0: https://doi.org/10.5281/zenodo.24288366, 1.5.1: https://doi.org/10.5281/zenodo.25730152, 1.6.0: https://doi.org/10.5281/zenodo.25758129
 
@@ -90,7 +90,7 @@ Bütün sürümler için / For all versions: https://doi.org/10.5281/zenodo.2426
 Kod MIT Lisansı ile dağıtılır. Gömülü bileşenler:
 
 - Yazı yüzleri: TeX Gyre Heros ve TeX Gyre Heros Condensed (GUST Font License, `yazi/GUST-FONT-LICENSE.txt`)
-- Haritalar: Natural Earth 1:50m ülkeler ve 1:10m birinci düzey idari bölümler (kamu malı), sadeleştirilmiş
+- Haritalar: Natural Earth 1:50m ülkeler ve 1:10m birinci düzey idari bölümler (kamu malı), sadeleştirilmiş. Ülke çokgenleri [world-atlas](https://github.com/topojson/world-atlas) paketinden (ISC) `veri/dunya_uret.py` ile üretilir
 - Bayraklar: flag-icons, Panayiotis Lipiridis (MIT, `yazi/FLAG-ICONS-LICENSE.txt`)
 - Örnek veri: NGO Shipbreaking Platform yıllık söküm listeleri (bu örneği kullananların Platform'a ve Filiz ve Çetin, 2026 çalışmasına atıf yapması rica olunur)
 
