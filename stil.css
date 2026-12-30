@@ -181,3 +181,11 @@ abbr.kisa:focus-visible{outline-offset:1px}
 .ag-duzen.panel-gizli>#aAyar{display:none}
 .ayar-bol-ic>.ayar-baslik:first-child,.ayar-bol-ic>.gel:first-child>.ayar-baslik:first-child{margin-top:.2rem}
 #aAyar.temel .gel{display:none}
+
+/* Kart ve bildirim kapatma düğmesi: çarpı açıkça görünür */
+.kapat-dugme{font-size:1.25rem;line-height:1;font-weight:600;flex:none}
+/* Panelde aşağı inilince bölüm başlığı üstte kalır */
+#aAyar{padding-top:0}
+#aAyar>h2{padding-top:.75rem}
+.ayar-bol>summary{position:sticky;top:0;z-index:5;background:var(--color-base-100);box-shadow:0 1px 0 var(--color-base-300)}
+.ayar-bol:not([open])>summary{box-shadow:none}

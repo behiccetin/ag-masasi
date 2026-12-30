@@ -22,7 +22,7 @@ function ucVeri(){const p=P(),G=agG();if(!G||!G.n)return null;
   try{const C=agCp();if(C){const g=cpGrup(C);if(Array.isArray(g)&&g.length===G.n)cekirdek=g.map(x=>x==='a')}}catch(e){}
   return {olcut,cekirdek,ikiMod:ucIkiMod(p),tur:'ag-masasi-3b',surum:1,dil:S.dil,baslik:p.ad||'',yonlu:!!G.yonlu,agirlikli:!!G.agirlikli,dugumler,gruplar,grupBaslik:RG?RG.baslik||'':'',katmanlar,aktif:cok?Math.max(0,U.findIndex(r=>r.id===p.aktif)):0}}
 /* 3B sayfa ayrı bir dosyadır. Ağ Masası tek başına indirilmişse yanında olmayabilir: sayfa "hazırım" demezse düğmenin altında ne yapılacağı yazar. */
-function ucNot(goster){const el=$('#g3bNot');if(!el)return;if(!goster){el.hidden=true;el.innerHTML='';return}
+function ucNot(goster){if(goster&&typeof ayarBolGit==='function'&&$('#aAyar'))ayarBolGit('cikti');const el=$('#g3bNot');if(!el)return;if(!goster){el.hidden=true;el.innerHTML='';return}
   el.innerHTML=`<p class="text-xs leading-snug text-base-content/80">${esc(t('uc3dMissing',UC_DOSYA))}</p><button class="btn btn-xs btn-block mt-1.5" id="g3bCanli">${esc(t('uc3dOnline'))}</button>`;el.hidden=false;
   $('#g3bCanli').onclick=()=>ucAc(UC_CANLI)}
 function ucAc(adres){const v=ucVeri();if(!v||!v.katmanlar.some(L=>L.k.length)){tost(t('uc3dNoTies'),'warning');return}

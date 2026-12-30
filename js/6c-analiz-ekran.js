@@ -2,7 +2,7 @@
 const OLCU_GORUNUM={sirala:'derece',azalan:true,x:'derece',y:'arasindalik'};
 /* Yoğunlaşma ve paylar kutusu (yalnız ağırlıklı ağlarda) */
 const YOG_GORUNUM={sekme:'dugum',sira:'cik',azalan:true,bsira:'w',bazalan:true};
-function yogKutuHtml(G){const Y=yogunlasma(G);if(!Y)return '';const yon=Y.yonlu,h3=x=>x==null?'':sayi(x,3),pay=x=>x==null?'':yuzde(x);
+function yogKutuHtml(G){const Y=yogunlasma(G);if(!Y)return kutu(t('concTitle'),'yogunlasma',`<p class="text-sm text-base-content/70 max-w-3xl">${esc(t('concNeedWeights'))}</p>`,{id:'yogYok'});const yon=Y.yonlu,h3=x=>x==null?'':sayi(x,3),pay=x=>x==null?'':yuzde(x);
   const kart=(ad,ipk,A)=>`<div class="rounded-box border border-base-300 p-3"><p class="text-xs text-base-content/65 flex items-center gap-1">${esc(ad)}${ip(ipk)}</p><p class="text-2xl font-bold rakam mt-1" data-yog="${ipk}">${h3(A.hhi)}</p><p class="text-xs text-base-content/70 mt-1">CR4 ${pay(A.cr4)} · ${esc(t('concEffective'))} ${sayi(A.etkin,1)}</p></div>`;
   const ust=`<div class="grid grid-cols-1 sm:grid-cols-${yon?2:1} gap-3 max-w-2xl">${kart(t(yon?'concNetOut':'concNetAll'),'hhiAgCik',Y.agCik)}${yon?kart(t('concNetIn'),'hhiAgGir',Y.agGir):''}</div>`;
   const bas=(k,ad,ipk,alan,az)=>`<th class="n"><button class="sirala" data-ysira="${k}" data-yalan="${alan}">${esc(ad)}${YOG_GORUNUM[alan]===k?(YOG_GORUNUM[az]?' ↓':' ↑'):''}</button>${ipk?ip(ipk):''}</th>`;
@@ -46,11 +46,11 @@ function cizOlcu(){const p=P(),G=agG(),R=agOlc();const k=$('#s-olcu');if(!G||!G.
   k.innerHTML=`<div class="max-w-7xl mx-auto px-4 sm:px-8 py-8 w-full space-y-8">${bolumBas('tabMeasures','olcuSekme',t('measuresLead',aktifIliski()?.ad||''),`<div class="flex gap-2"><button class="btn btn-sm" id="oCsv">CSV</button><button class="btn btn-sm" data-arac="excel">Excel</button></div>`)}
     <section><div class="flex flex-wrap items-center gap-3 mb-4"><h2 class="text-xl font-bold flex items-center gap-1 mr-auto">${esc(t('netLevel'))}${ip('agDuzeyi')}</h2>${G.agirlikli?`<label class="flex items-center gap-2 text-sm">${esc(t('pathWeights'))}${ip('yolAgirlik')}<input type="checkbox" class="toggle toggle-sm toggle-primary" id="oYol" ${p.yolAgirlik?'checked':''}></label>`:''}</div>${agOzetHtml(R.A,G)}
       <p class="text-sm text-base-content/70 mt-4 max-w-4xl">${esc(agOzetYorum(R.A,G))}</p></section>
+    ${yogKutuHtml(G)}
     ${kutu(t('nodeLevel'),'dugumDuzeyi',tablo,{ic:''})}
     <div class="grid grid-cols-1 lg:grid-cols-2 gap-6">${kutu(t('degreeDist'),'dereceDagilim',`<div class="grafik">${ccdf||''}</div><p class="text-xs text-base-content/60 mt-2">${esc(t('ccdfNote'))}</p>`,{sag:`<button class="btn btn-xs" data-gpng="0">PNG</button>`})}
       ${kutu(t('scatter'),'dagilim',`<div class="flex gap-2 mb-2 text-xs items-center">${msec('oX',ox)}<span>×</span>${msec('oY',oy)}<span class="ml-auto">Spearman ρ = ${sayi(spearman(X,Yv)??0,2)}</span></div><div class="grafik">${dag||''}</div>`,{sag:`<button class="btn btn-xs" data-gpng="1">PNG</button>`})}</div>
-    ${kutu(t('centralityCorr'),'merkezKorelasyon',spT)}
-    ${yogKutuHtml(G)}</div>`;
+    ${kutu(t('centralityCorr'),'merkezKorelasyon',spT)}</div>`;
   bagla();sayfaBagla();kayanOynat();
   $$('[data-osira]').forEach(b=>b.onclick=()=>{const k=b.dataset.osira;if(OLCU_GORUNUM.sirala===k)OLCU_GORUNUM.azalan=!OLCU_GORUNUM.azalan;else{OLCU_GORUNUM.sirala=k;OLCU_GORUNUM.azalan=true}SAYFA.olcu=0;ciz()});
   const oy_=$('#oYol');if(oy_)oy_.onchange=()=>islem(()=>{p.yolAgirlik=oy_.checked});

@@ -9,7 +9,7 @@ const GEMI_YIL=['2014','2017','2020','2023'];
 const GEMI=Object.fromEntries(GEMI_YIL.map(y=>[y,GEMI_TUM[y].filter(e=>e[0]!=='XXX'&&e[1]!=='XXX')]));
 function ornekGemi(){const p=bosProje();const tr=S.dil==='tr';p.ad=t('sample2Name');p.yonlu=true;p.agirlikli=true;
   const iso=[...new Set(Object.values(GEMI).flat().flatMap(e=>[e[0],e[1]]))];
-  p.ozellikler=[{k:'iso',ad:'ISO 3166',tur:'kat'},{k:'kita',ad:t('attrContinent'),tur:'kat'}];
+  p.ozellikler=[{k:'iso',ad:t('attrCountryCode'),tur:'kat'},{k:'kita',ad:t('attrContinent'),tur:'kat'}];
   p.dugumler=iso.map(a=>{const u=COG.ulke&&COG.ulke.get(a);return {id:'u'+a,ad:u?(tr?u.tr:u.en):a,oz:{iso:a,kita:u?(tr?(KITA_TR[u.k]||u.k):u.k):''}}}).sort((a,b)=>a.ad.localeCompare(b.ad,S.dil));
   p.iliskiler=GEMI_YIL.map(y=>({id:'g'+y,ad:t('sample2Rel',y),kenarlar:GEMI[y].map(([a,b,w])=>['u'+a,'u'+b,w])}));p.aktif='g2023';
   p.gorsel={...GORSEL_VARSAYILAN,harita:{...GORSEL_VARSAYILAN.harita,tur:'dunya',eslesme:'oz:iso'},yerlesim:'harita',bayrak:true,renk:'oz:kita',boyut:'dereceGiris',etiket:16};

@@ -3,7 +3,7 @@
 const HURDA_YIL=Object.keys(HURDA).sort();
 function ornekHurda(){const p=bosProje();const tr=S.dil==='tr';p.ad=t('sample4Name');p.yonlu=true;p.agirlikli=true;
   const iso=[...new Set(Object.values(HURDA).flat().flatMap(e=>[e[0],e[1]]))];
-  p.ozellikler=[{k:'iso',ad:'ISO 3166',tur:'kat'},{k:'kita',ad:t('attrContinent'),tur:'kat'}];
+  p.ozellikler=[{k:'iso',ad:t('attrCountryCode'),tur:'kat'},{k:'kita',ad:t('attrContinent'),tur:'kat'}];
   p.dugumler=iso.map(a=>{const u=COG.ulke&&COG.ulke.get(a);return {id:'u'+a,ad:u?(tr?u.tr:u.en):a,oz:{iso:a,kita:u?(tr?(KITA_TR[u.k]||u.k):u.k):''}}}).sort((a,b)=>a.ad.localeCompare(b.ad,S.dil));
   const son=HURDA_YIL[HURDA_YIL.length-1],onc=HURDA_YIL[HURDA_YIL.length-2];
   p.iliskiler=HURDA_YIL.map(y=>({id:'h'+y,ad:t('sample4Rel',y),kenarlar:HURDA[y].map(([a,b,w])=>['u'+a,'u'+b,w])}));p.aktif='h'+son;
