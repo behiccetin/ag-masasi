@@ -14,7 +14,7 @@ with sync_playwright() as p:
   def git(y):ev(f"(()=>{{const s=document.querySelector('#iliskiSec');s.value='{y}';s.onchange({{target:s}})}})()");bekle(500)
   def ornek(y='harita',s='ag'):ev(f"S.P=ornekGemi();P().gorsel.yerlesim='{y}';S.ver++;GORUNUM.konum=null;GECMIS.geri=[];GECMIS.ileri=[];kaydet();sekmeAc('{s}')");bekle(900)
   # ---- ana sayfa
-  o=ev("[...document.querySelectorAll('#s-giris section:nth-of-type(2) .sekil button.buyut')].map(e=>{const r=e.getBoundingClientRect();return [Math.round(r.width),Math.round(r.height)]})");k('Atlasta 12 şekil, hepsi aynı boyda',len(o)==12 and len({tuple(x) for x in o})==1,o)
+  o=ev("[...document.querySelectorAll('#s-giris section:nth-of-type(2) .sekil button.buyut')].map(e=>{const r=e.getBoundingClientRect();return [Math.round(r.width),Math.round(r.height)]})");k('Atlasta 13 şekil, hepsi aynı boyda',len(o)==13 and len({tuple(x) for x in o})==1,o)
   k('Atlas şekilleri boş değil',ev("[...document.querySelectorAll('#s-giris .sekil button.buyut')].every(e=>e.querySelector('svg')&&e.innerHTML.length>800)"))
   pg.locator('[data-buyut=buyutme]').first.click();bekle(500);k('Büyütme şekli tıklayınca açılıyor',ev("!document.querySelector('#buyutme').classList.contains('hidden')"));pg.keyboard.press('Escape');bekle(500)
   # ---- A. haritada ortak yerler

@@ -135,6 +135,7 @@ function agAyarCiz(){const p=P(),g=p.gorsel,G=agG();const ozK=p.ozellikler.filte
     <p class="ayar-baslik flex items-center gap-1">${esc(t('download'))}${ip('agIndir')}</p>
     <div class="grid grid-cols-2 gap-1"><button class="btn btn-sm" data-png="2008">${esc(t('pngSingle'))}</button><button class="btn btn-sm" data-png="4110">${esc(t('pngDouble'))}</button><button class="btn btn-sm" data-png="1920">${esc(t('pngSlides'))}</button><button class="btn btn-sm" id="gSvg">SVG</button></div>
     <button class="btn btn-sm btn-block mt-1" id="gHtml">${esc(t('interactiveHtml'))}</button>
+    <p class="ayar-baslik flex items-center gap-1 mt-3">${esc(t('uc3dTitle'))}${ip('ucBoyut')}</p><button class="btn btn-sm btn-block" id="g3b">${esc(t('uc3dOpen'))}</button><div id="g3bNot" class="mt-2" hidden></div>
     <p class="ayar-baslik flex items-center gap-1 mt-3">${esc(t('figSource'))}${ip('sekilKaynak')}</p><p class="text-xs text-base-content/75 leading-relaxed">${esc(SEKIL_KAYNAK[S.dil==='tr'?'tr':'en'])}</p>
     <div class="grid grid-cols-2 gap-1 mt-1"><button class="btn btn-xs" data-skop="tr">${esc(t('copyTr'))}</button><button class="btn btn-xs" data-skop="en">${esc(t('copyEn'))}</button></div>
     <div class="mt-5 pt-3 border-t border-base-300"><h3 class="font-bold flex items-center gap-1">${esc(t('quality'))}${ip('kalite')}</h3><ul class="mt-1 space-y-1 text-xs">${kal.map(([tur,m])=>`<li class="flex gap-1.5"><span class="${tur==='iyi'?'text-success':'text-warning'}" aria-hidden="true">${tur==='iyi'?'●':'▲'}</span><span>${esc(m)}</span></li>`).join('')}</ul></div>`;
@@ -164,7 +165,7 @@ function agAyarBagla(){kutuAyarBagla();sablonBagla();const p=P(),g=p.gorsel;cons
   const es=$('#gEs');if(es)es.oninput=()=>{g.esik=+es.value;$('#gEsY').textContent=sayi(g.esik,Number.isInteger(g.esik)?0:2);clearTimeout(es._z);es._z=setTimeout(()=>{kaydet();agCiz()},60)};
   const om=$('#gOm');if(om)om.onchange=()=>{p.omurga.acik=om.checked;S.ver++;yaz(()=>{})};const oa=$('#gOmA');if(oa)oa.onchange=()=>{p.omurga.alfa=+oa.value;S.ver++;yaz(()=>{})};
   $$('[data-skop]').forEach(b=>b.onclick=()=>kopyala(SEKIL_KAYNAK[b.dataset.skop]));$$('[data-png]').forEach(b=>b.onclick=()=>agPng(+b.dataset.png));$('#gSvg').onclick=()=>{indir(dosyaAd(P().ad)+'-ag.svg',new Blob([svgDisa(agDisaSvg(),false)],{type:'image/svg+xml'}));tost(t('downloaded'))};
-  $('#gHtml').onclick=agHtml}
+  $('#gHtml').onclick=agHtml;$('#g3b').onclick=()=>ucAc()}
 /* en küçük ve en büyük değer kutuları (düğüm çapı, bağ kalınlığı; piksel). Boşsa biçemin varsayılanı kullanılır. */
 function aralikHtml(id,et,ipHtml,deger,vars,en,ust,adim){const ar=gecerliAralik(deger,en,ust);const ph=x=>sayi(x,Number.isInteger(x)?0:1);
   return `<p class="ayar-baslik flex items-center gap-1">${esc(et)}${ipHtml}${ar?`<button class="btn btn-ghost btn-xs ml-auto" id="${id}S">${esc(t('resetDefault'))}</button>`:''}</p>

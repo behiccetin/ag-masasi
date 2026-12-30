@@ -38,7 +38,7 @@ const VSEKIL={
     const ad=[t('supplier'),t('manufacturer'),t('distributor'),t('retailer')];return vitrinCiz(G,{konum:{x,y},grup:grup.map(k=>'k'+k),grupAd:g=>ad[+g.slice(1)],gad:false,alan:false,deger:G.U.map(L=>L.length),egri:true})},
   araci:()=>{const {G,araci}=VITRIN.araci();const ar=arasindalik(G,false).norm;const grup=G.ad.map((_,i)=>araci.includes(i)?'x':i<18?'a':'b');const G2={...G,ad:G.ad.map((a,i)=>araci.includes(i)?t('brokerN',araci.indexOf(i)+1):a)};
     return vitrinCiz(G2,{deger:ar,grup,alan:false,gad:false,etiket:2,zorunlu:araci,isaret:new Set(araci),tohum:3})},
-  harita:()=>haritaSekil(false),buyutme:()=>kartaSigdir(haritaSekil(true)),yillar:()=>kartaSigdir(yillarSekil()),saglam:saglamSekil,
+  harita:()=>haritaSekil(false),buyutme:()=>kartaSigdir(haritaSekil(true)),uc3b:()=>ucResim('kure'),uc3bG:()=>ucResim('gorunum'),yillar:()=>kartaSigdir(yillarSekil()),saglam:saglamSekil,
   ...Object.fromEntries(['sankey','chord','arc','bundle','donut','hive','ego','pusula','serit','alluvial','cift'].flatMap(k=>[['dg_'+k,()=>dgOrnek(k)],['at_'+k,()=>kartaSigdir(dgOrnek(k))]])),
   matris:()=>{const {G}=VITRIN.topluluk();const T=toplulukBul(G,{tekrar:10});const d=G.U.map(L=>L.length);const sira=G.ad.map((_,i)=>i).sort((a,b)=>T.c[a]-T.c[b]||d[b]-d[a]);const m=matrisSvg(G,sira,T.c);const w=+m.match(/width="(\d+)"/)[1];
     return `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 800" width="1200" height="800"><rect width="1200" height="800" fill="#fff"/><g transform="translate(${(1200-760)/2},20) scale(${760/w})">${m.replace(/<\/?svg[^>]*>/g,'')}</g></svg>`}};

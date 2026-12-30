@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Ağ Masası derleyici: sablon.html + stil.css + yazi/*.woff2 + js/*.js + diller/*.json -> dist/ag-masasi.html ve index.html"""
+"""Ağ Masası derleyici: sablon.html + stil.css + yazi/*.woff2 + js/*.js + diller/*.json -> dist/ag-masasi.html ve index.html, ardından ucboyut/ -> ag-masasi-3b.html"""
 import json,glob,os,subprocess,base64
 K=os.path.dirname(os.path.abspath(__file__))
 def oku(p): return open(os.path.join(K,p),encoding='utf-8').read()
@@ -27,3 +27,5 @@ os.makedirs(os.path.join(K,'dist'),exist_ok=True)
 open(os.path.join(K,'dist','ag-masasi.html'),'w',encoding='utf-8').write(s)
 open(os.path.join(K,'index.html'),'w',encoding='utf-8').write(s)  # GitHub Pages
 print('diller:',','.join(diller),'| boyut:',round(len(s.encode())/1024),'KB')
+# 3B sayfa (ag-masasi-3b.html): ayrı dosya, kaynakları ucboyut/ klasöründe
+subprocess.run(['python3',os.path.join(K,'ucboyut','derle.py')],check=True)

@@ -1,0 +1,50 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; img-src data: blob:; media-src blob:; connect-src blob: data:">
+<title>Ağ Masası 3B</title>
+<style>
+*{box-sizing:border-box}html,body{margin:0;height:100%;overflow:hidden;font-family:system-ui,-apple-system,"Segoe UI",Roboto,Arial,sans-serif}
+body{background:#050a12;color:#f1f5f9;--kart:rgba(13,23,38,.86);--cizgi:rgba(148,163,184,.28);--soluk:#9fb3c8;--vurgu:#4ea8ff;--dugme:rgba(148,163,184,.14);--golge:#050a12}
+body[data-tema=acik]{background:#fff;color:#0f172a;--kart:rgba(255,255,255,.9);--cizgi:rgba(71,85,105,.28);--soluk:#475569;--vurgu:#0072b2;--dugme:rgba(71,85,105,.1);--golge:#fff}
+#tuval{position:fixed;inset:0;width:100%;height:100%;display:block;object-fit:contain;touch-action:none;cursor:grab}#tuval:active{cursor:grabbing}
+#ust{position:fixed;left:24px;top:18px;right:330px;pointer-events:none}
+#ust{text-shadow:0 0 6px var(--golge),0 0 2px var(--golge)}#baslik{font-size:clamp(18px,2.2vw,30px);font-weight:700;margin:0 0 8px}
+#lejant{display:flex;flex-wrap:wrap;gap:6px 18px;font-size:14px}#lejant i{display:inline-block;width:12px;height:12px;border-radius:50%;margin-right:7px;vertical-align:-1px}
+#alt{position:fixed;left:24px;bottom:14px;right:330px;pointer-events:none;font-size:12.5px;line-height:1.5;color:var(--soluk)}#alt p{margin:0}
+#panel{position:fixed;right:14px;top:14px;width:292px;max-height:calc(100% - 28px);overflow:auto;background:var(--kart);border:1px solid var(--cizgi);border-radius:14px;padding:14px 16px;backdrop-filter:blur(8px);font-size:13.5px}
+#panel h1{font-size:16px;margin:0 0 10px}#panel h1 small{font-weight:500;color:var(--soluk);font-size:12px;margin-left:4px}
+.grup{border-top:1px solid var(--cizgi);padding:10px 0}.grup>b{display:block;font-size:11.5px;letter-spacing:.06em;text-transform:uppercase;color:var(--soluk);margin-bottom:8px}
+label{display:block;margin:0 0 9px}label output{float:right;color:var(--soluk);font-variant-numeric:tabular-nums}
+select{width:100%;font:inherit;color:inherit;background:var(--dugme);border:1px solid var(--cizgi);border-radius:8px;padding:7px 8px}select option{color:#0f172a;background:#fff}label.ust{margin-top:9px}#gorNot{margin:8px 0 0;font-size:12px;line-height:1.45;color:var(--soluk)}#gorNot:empty{display:none}input:disabled{opacity:.35}
+input[type=range]{width:100%;margin:5px 0 0;accent-color:var(--vurgu)}label.kutu{display:flex;align-items:center;gap:8px;cursor:pointer}label.kutu input{accent-color:var(--vurgu);width:16px;height:16px;margin:0}
+button{font:inherit;color:inherit;background:var(--dugme);border:1px solid var(--cizgi);border-radius:8px;padding:7px 10px;cursor:pointer}button:hover{border-color:var(--vurgu)}button:focus-visible,input:focus-visible{outline:2px solid var(--vurgu);outline-offset:2px}
+.yil{display:grid;grid-template-columns:repeat(auto-fit,minmax(56px,1fr));gap:6px}.yil.iki{grid-template-columns:1fr 1fr}.yil button{padding:7px 4px;text-align:center;overflow-wrap:anywhere;line-height:1.2}.yil .sec{background:var(--vurgu);border-color:var(--vurgu);color:#fff;font-weight:700}
+.cikti{display:grid;grid-template-columns:1fr 1fr;gap:6px}.cikti .genis{grid-column:1/-1;font-weight:600}.oyn{margin:8px 0 10px}.oyn button{width:100%}
+#kart{position:fixed;left:24px;top:118px;width:290px;max-height:calc(100% - 250px);overflow:auto;background:var(--kart);border:1px solid var(--cizgi);border-radius:12px;padding:12px 14px;backdrop-filter:blur(8px);font-size:13px}
+#kart h3{margin:0 0 6px;font-size:16px;overflow-wrap:anywhere}#kart p{margin:0 0 6px}#kart .gr i{display:inline-block;width:11px;height:11px;border-radius:50%;margin-right:7px;vertical-align:-1px}#kart .sol,#kart small{color:var(--soluk)}
+#kart .st{display:flex;gap:8px;align-items:baseline}#kart .st span{flex:1}#kart .st b{font-variant-numeric:tabular-nums}#kart .bs{margin-top:10px;font-size:11.5px;letter-spacing:.06em;text-transform:uppercase;color:var(--soluk)}
+#kart ul{list-style:none;margin:0 0 10px;padding:0}#kart li{display:flex;gap:8px;justify-content:space-between;padding:2px 0}#kart li span{flex:1;min-width:0;overflow-wrap:break-word}#kart li b{flex:none;font-weight:500;white-space:pre;font-variant-numeric:tabular-nums}#kart button{width:100%}
+#yrd{position:fixed;left:50%;top:50%;transform:translate(-50%,-50%);width:min(640px,calc(100% - 40px));max-height:calc(100% - 60px);overflow:auto;background:var(--kart);border:1px solid var(--cizgi);border-radius:14px;padding:18px 22px;backdrop-filter:blur(10px);font-size:14px;line-height:1.55;z-index:5}
+#yrd h3{margin:0 0 10px;font-size:17px}#yrd ul{margin:0 0 14px;padding-left:20px}#yrd li{margin-bottom:7px}[hidden]{display:none!important}
+body.kayit #kart,body.kayit #yrd{visibility:hidden}#durum{margin:8px 0 0;min-height:1.2em;color:var(--soluk);font-size:12.5px}
+.alt{display:flex;gap:6px;justify-content:space-between;border-top:1px solid var(--cizgi);padding-top:10px}.ip{color:var(--soluk);font-size:12px;margin:10px 0 0}
+#bAc{position:fixed;right:14px;top:14px;display:none;opacity:.35}#bAc:hover{opacity:1}
+body.sunum #panel{display:none}body.sunum #bAc{display:block}body.sunum #ust,body.sunum #alt{right:24px}
+body.kayit #ust,body.kayit #alt{visibility:hidden}
+@media(max-width:760px){#kart{top:auto;bottom:calc(46% + 22px);left:14px;width:calc(100% - 28px);max-height:28%}#panel{width:calc(100% - 28px);top:auto;bottom:14px;max-height:46%}#ust{right:24px}#alt{display:none}}
+</style>
+</head>
+<body>
+<canvas id="tuval" aria-label="Dünya küresi üzerinde ağ"></canvas>
+<div id="ust"><h2 id="baslik"></h2><div id="lejant"></div></div>
+<div id="alt"><p id="aciklama"></p><p id="kaynak"></p></div>
+<div id="kart" hidden></div>
+<div id="panel"></div><button id="bAc"></button>
+<div id="yrd" role="dialog" aria-modal="false" hidden></div>
+<script id="veri" type="application/json">/*VERI*/</script>
+<script>/*KOD*/</script>
+</body>
+</html>

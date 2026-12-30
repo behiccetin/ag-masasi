@@ -32,6 +32,14 @@ Aynı ağ on bir ayrı biçimde gösterilir: Sankey (akış diyagramı), chord d
 
 The same network in eleven other forms: Sankey, chord diagram, arc diagram, hierarchical edge bundling, donut-chart nodes, hive plot, ego network, Pusula (direction and distance), ribbon chart, alluvial diagram and double arc diagram. Each downloads as 600 dpi PNG and SVG. The help topic "Which diagram should I choose?" gives suggestions by question and by field.
 
+## 3B sayfa / 3D page
+
+Sürüm 2.0.0 ile gelen **Ağ Masası 3B** (`ag-masasi-3b.html`), açık olan ağı ayrı bir sayfada üç boyutlu gösterir ve sunum içindir. Yedi görünüm: dünya küresi, multilayer network (katmanlı ağ), merkezilik yüksekliği, two-mode network (iki katlı ağ), çekirdek ve çevre kabukları, grup küreleri ve 3D force-directed layout (3B kuvvet yerleşimi). Yıllar sırayla oynatılır, bir düğüme tıklayınca yalnız onun bağları kalır. Çıktılar: tek tıkla dönen PowerPoint slaytı (.pptx), video, 3B model (.glb), PNG ve internetsiz açılan HTML kopyası. Ağ sekmesindeki **3B sayfada aç** düğmesiyle açılır, veri tarayıcının içinde yalnız o sekmeye iletilir. 1.x sürümleriyle kaydedilen `.agm` dosyaları değişiklik gerekmeden açılır. Dönen slayt Microsoft 365 PowerPoint ile sınandı.
+
+**Ağ Masası 3B** (`ag-masasi-3b.html`), new in version 2.0.0, shows the open network in three dimensions on a separate page meant for presentations. Seven views: globe, multilayer network, centrality height, two-mode network, core and periphery shells, group bubbles and 3D force-directed layout. Years can be played one after another, and clicking a node keeps only its ties. Exports: a rotating PowerPoint slide in one click (.pptx), video, 3D model (.glb), PNG and an HTML copy that opens offline. It opens from the **Open in the 3D page** button in the Network tab, and the data are passed inside the browser to that tab only. `.agm` files saved with 1.x versions open without any change. The rotating slide was tested with PowerPoint for Microsoft 365.
+
+Hazır örnek ağların konuları yazarların yayımlanmış çalışmalarından seçildi (hurda demir, buğday, mermer, sofralık zeytin, gemi söküm). Ticaret örnekleri UN Comtrade verisiyle yeniden kuruldu (`ucboyut/comtrade/`), sayılar makalelerdeki sayılarla birebir aynı değildir. / The topics of the built-in samples come from the authors' published studies. The trade samples were rebuilt from UN Comtrade data and are not identical to the figures in the articles.
+
 ## Ağ üzerinde düzenleme ve kaydetme / Editing on the network and saving
 
 Ağ sekmesinde bir düğüme tıklayınca açılan kartta düğümün adı ve özellikleri düzenlenir, yalnız o düğüme özel renk, boyut ve etiket verilir, bağ eklenir ya da silinir, düğüm silinir (Delete tuşu da çalışır). Bütün değişiklikler geri alınabilir; bağ eklenip silindiğinde öteki düğümler yerinde kalır. **Kaydet** (Ctrl+S) verileri ve çalışma ortamını (açık sekme, yakınlaştırma, seçili düğüm, sekme ayarları, hesaplanmış test sonuçları, son 30 geri alma adımı) tek bir `.agm` dosyasına indirir; dosya açılınca ya da sayfaya sürüklenince kalınan yerden sürülür. Eski `.ag.json` proje dosyaları da açılır.
@@ -69,6 +77,7 @@ The calculations were compared with NetworkX, igraph, SciPy and scikit-learn, or
 
 - **Web'de aç / Open on the web:** https://behiccetin.github.io/ag-masasi/
 - **İndir / Download:** `dist/ag-masasi.html` dosyasını indirip çift tıklayın; internet gerekmez. / Download and double-click; no internet needed.
+- **3B sayfa / 3D page:** `ag-masasi-3b.html` dosyasını da indirip aynı klasöre koyun. / Download `ag-masasi-3b.html` too and keep it in the same folder.
 
 Web sürümü de verileri yalnızca tarayıcınızda tutar. / The web version also keeps data in your browser only.
 
@@ -82,12 +91,13 @@ Web sürümü de verileri yalnızca tarayıcınızda tutar. / The web version al
 | `diller/` | Dil dosyaları (topluluk katkısına açık) |
 | `yazi/` | Gömülü yazı yüzleri (TeX Gyre Heros, GUST Font License) |
 | `build.py` | Hepsini tek HTML dosyasında birleştirir (`dist/` ve `index.html`) |
+| `ucboyut/` | 3B sayfanın kaynakları: `app.js`, `gorunum.js`, `pptx.js`, `derle.py` (three.js ile `ag-masasi-3b.html` dosyasını üretir), örnek veriler |
 
 ## Atıf / Citation
 
 Ağ Masası'nı kullandıysanız lütfen kaynak gösterin. Araçtaki **Atıf** penceresi APA, İSNAD ve BibTeX biçimlerini verir.
 
-Çetin, B., & Filiz, T. (2026). *Ağ Masası (Ag Masasi)* (Sürüm 1.7.0) [Bilgisayar yazılımı]. Zenodo. https://doi.org/10.5281/zenodo.25772636
+Çetin, B., & Filiz, T. (2026). *Ağ Masası (Ag Masasi)* (Sürüm 2.0.0) [Bilgisayar yazılımı]. Zenodo. https://doi.org/10.5281/zenodo.24262475
 
 Bütün sürümler için / For all versions: https://doi.org/10.5281/zenodo.24262475 (en yeni sürümü açar / resolves to the latest). Sürüm / Version 1.0.0: https://doi.org/10.5281/zenodo.24262476; 1.1.0: https://doi.org/10.5281/zenodo.24288366, 1.5.1: https://doi.org/10.5281/zenodo.25730152, 1.6.0: https://doi.org/10.5281/zenodo.25758129, 1.7.0: https://doi.org/10.5281/zenodo.25772636
 
@@ -98,6 +108,7 @@ Kod MIT Lisansı ile dağıtılır. Gömülü bileşenler:
 - Yazı yüzleri: TeX Gyre Heros ve TeX Gyre Heros Condensed (GUST Font License, `yazi/GUST-FONT-LICENSE.txt`)
 - Haritalar: Natural Earth 1:50m ülkeler ve 1:10m birinci düzey idari bölümler (kamu malı), sadeleştirilmiş. Ülke çokgenleri [world-atlas](https://github.com/topojson/world-atlas) paketinden (ISC) `veri/dunya_uret.py` ile üretilir
 - Bayraklar: flag-icons, Panayiotis Lipiridis (MIT, `yazi/FLAG-ICONS-LICENSE.txt`)
+- 3B sayfa: [three.js](https://github.com/mrdoob/three.js) (MIT, `ucboyut/THREE-LICENSE.txt`), yalnız `ag-masasi-3b.html` içinde
 - Örnek veri: NGO Shipbreaking Platform yıllık söküm listeleri (bu örneği kullananların Platform'a ve Filiz ve Çetin, 2026 çalışmasına atıf yapması rica olunur)
 
 Öğr. Gör. Dr. Behiç ÇETİN (sistem mimarı ve geliştirici / system architect and developer) ve Dr. Taner FİLİZ (katkıda bulunan / contributor), Burdur Mehmet Akif Ersoy Üniversitesi.

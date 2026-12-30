@@ -23,12 +23,13 @@ function izdusum(uyelik,yontem){/* uyelik: Map(aktörAd -> Set(olay)) ; olay -> 
   const W=new Map();const ekle=(a,b,v)=>{const k=a<b?a+'\u0001'+b:b+'\u0001'+a;W.set(k,(W.get(k)||0)+v)};
   for(const L of olay.values()){const k=L.length;if(k<2)continue;const v=yontem==='newman'?1/(k-1):1;for(let i=0;i<k;i++)for(let j=i+1;j<k;j++)ekle(L[i],L[j],v)}
   const kenar=[];for(const [k,w] of W){const [a,b]=k.split('\u0001');let v=w;if(yontem==='jaccard'){const A=uyelik.get(a),B=uyelik.get(b);v=w/(A.size+B.size-w)}kenar.push([a,b,+v.toPrecision(12)])}return {kenar,olaySay:olay.size}}
-function ikiModOku(sat,o={}){const L=sat.filter(r=>r.some(h=>hucreMetin(h)!==''));if(L.length<2)return null;const uyelik=new Map();const ad=new Map();
-  const uye=(a,e)=>{const k=adAnahtar(a);if(!k||!e)return;ad.set(k,ad.get(k)||a);if(!uyelik.has(k))uyelik.set(k,new Set());uyelik.get(k).add(adAnahtar(e))};
+function ikiModOku(sat,o={}){const L=sat.filter(r=>r.some(h=>hucreMetin(h)!==''));if(L.length<2)return null;const uyelik=new Map();const ad=new Map();const oad=new Map();
+  const uye=(a,e)=>{const k=adAnahtar(a);if(!k||!e)return;ad.set(k,ad.get(k)||a);if(!uyelik.has(k))uyelik.set(k,new Set());const ek=adAnahtar(e);if(!ek)return;if(!oad.has(ek))oad.set(ek,String(e));uyelik.get(k).add(ek)};
   if(o.bicim==='uzun'){const bas=basliktaMi(L[0])&&o.baslik!==false;(bas?L.slice(1):L).forEach(r=>{let a=hucreMetin(r[0]),e=hucreMetin(r[1]);if(o.yon==='sutun')[a,e]=[e,a];uye(a,e)})}
   else{const olay=L[0].slice(1).map(hucreMetin);if(o.yon==='sutun'){L.slice(1).forEach(r=>{const e=hucreMetin(r[0]);for(let j=1;j<r.length;j++){const x=sayiOku(r[j]);if(x!=null&&x>0)uye(olay[j-1],e)}})}
     else L.slice(1).forEach(r=>{const a=hucreMetin(r[0]);for(let j=1;j<r.length;j++){const x=sayiOku(r[j]);if(x!=null&&x>0)uye(a,olay[j-1])}})}
-  const z=izdusum(uyelik,o.yontem||'sayi');const ka=k=>ad.get(k);return {dugumler:[...ad.values()].map(a=>({ad:a,oz:{}})),kenarlar:z.kenar.map(([a,b,w])=>[ka(a),ka(b),w]),ozellikler:[],uyarilar:[],olaySay:z.olaySay,aktorSay:ad.size}}
+  const z=izdusum(uyelik,o.yontem||'sayi');const ka=k=>ad.get(k);return {dugumler:[...ad.values()].map(a=>({ad:a,oz:{}})),kenarlar:z.kenar.map(([a,b,w])=>[ka(a),ka(b),w]),ozellikler:[],uyarilar:[],olaySay:z.olaySay,aktorSay:ad.size,
+    /* izdüşümden önceki üyelik: 3B sayfadaki iki katlı görünüm için saklanır */ikiMod:(()=>{const os=[...oad.keys()],oi=new Map(os.map((k,i)=>[k,i])),uy=[];for(const [a,S] of uyelik)for(const e of S)uy.push([ka(a),oi.get(e)]);return {olay:os.map(k=>oad.get(k)),uye:uy}})()}}
 /* ---------- Kaynakçadan ortak yazarlık ----------
    Yazar adı "Soyad, Ad" ya da "Ad Soyad" olabilir. Eşleştirme anahtarı: soyadı ve adın ilk harfi. */
 function yazarAnahtar(y){y=String(y||'').replace(/[{}]/g,'').replace(/\s+/g,' ').trim();if(!y)return null;let soy,ad;if(y.includes(',')){[soy,ad]=y.split(',').map(s=>s.trim())}else{const p=y.split(' ');soy=p.pop();ad=p.join(' ')}
@@ -72,13 +73,14 @@ function dlOku(m){const s=m.replace(/\r/g,'');const bas=s.match(/^\s*dl\b([\s\S]
 
 /* ---------- Ara biçimi projeye yazma ----------
    hedef: 'yeni' (yeni ilişki), 'degistir' (bütün projeyi değiştir) ya da var olan ilişki kimliği (bağları ekle). */
-function veriUygula(v,o){const p=P();if(o.hedef==='degistir'){const b=bosProje();b.ad=p.ad;b.gorsel=p.gorsel;Object.assign(p,{dugumler:[],ozellikler:[],iliskiler:[],aktif:null});if(v.yonlu!=null)p.yonlu=v.yonlu}
+function veriUygula(v,o){const p=P();if(o.hedef==='degistir'){const b=bosProje();b.ad=p.ad;b.gorsel=p.gorsel;Object.assign(p,{dugumler:[],ozellikler:[],iliskiler:[],aktif:null});delete p.ikiMod;if(v.yonlu!=null)p.yonlu=v.yonlu}
   if(o.yonlu!=null)p.yonlu=o.yonlu;const ix=new Map(p.dugumler.map(d=>[adAnahtar(d.ad||d.id),d]));let yeniD=0;
   /* özellikleri ada göre birleştir */const ozEs=new Map();for(const oz of v.ozellikler||[]){const var_=p.ozellikler.find(x=>adAnahtar(x.ad)===adAnahtar(oz.ad));if(var_)ozEs.set(oz.k,var_.k);else{p.ozellikler.push({...oz});ozEs.set(oz.k,oz.k)}}
   const dug=a=>{const k=adAnahtar(a);let d=ix.get(k);if(!d){d={id:'d'+uid(),ad:hucreMetin(a),oz:{}};p.dugumler.push(d);ix.set(k,d);yeniD++}return d};
   for(const d of v.dugumler){if(!d.ad)continue;if(o.yalnizVar&&!ix.has(adAnahtar(d.ad)))continue;const x=dug(d.ad);for(const [k,val] of Object.entries(d.oz||{}))if(ozEs.has(k))x.oz[ozEs.get(k)]=val}
   let r=null;if(v.kenarlar.length||o.hedef==='yeni'||o.hedef==='degistir'){if(o.hedef==='yeni'||o.hedef==='degistir'){r={id:'r'+uid(),ad:o.iliskiAd||t('relationN',p.iliskiler.length+1),kenarlar:[]};p.iliskiler.push(r)}else r=p.iliskiler.find(x=>x.id===o.hedef);
-    if(r){for(const [a,b,w] of v.kenarlar)r.kenarlar.push([dug(a).id,dug(b).id,w]);p.aktif=r.id}}
+    if(r){for(const [a,b,w] of v.kenarlar)r.kenarlar.push([dug(a).id,dug(b).id,w]);p.aktif=r.id;
+      if(v.ikiMod&&(o.hedef==='yeni'||o.hedef==='degistir')&&v.ikiMod.uye.length<=20000){if(!p.ikiMod||typeof p.ikiMod!=='object')p.ikiMod={};p.ikiMod[r.id]={olay:v.ikiMod.olay.slice(),uye:v.ikiMod.uye.filter(([a])=>ix.has(adAnahtar(a))).map(([a,e])=>[ix.get(adAnahtar(a)).id,e])}}}}
   if(v.kenarlar.length&&!o.agirlikKoru){const agirlikli=v.kenarlar.some(e=>e[2]!==1);if(agirlikli)p.agirlikli=true}
   return {yeniDugum:yeniD,kenar:v.kenarlar.length,iliski:r}}
 

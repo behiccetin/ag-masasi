@@ -2,7 +2,7 @@ cff-version: 1.2.0
 message: "Bu yazılımı kullandıysanız lütfen aşağıdaki gibi kaynak gösterin. / If you use this software, please cite it as below."
 type: software
 title: "Ağ Masası"
-abstract: "Sosyal ağ analizi için tarayıcıda çalışan, kurulumsuz, ücretsiz araç: merkezilik ölçüleri, Louvain, yönlü Louvain (Leicht-Newman), Leiden ve Infomap toplulukları, çekirdek-çevre, aracılık, triad sayımı, küçük dünya, dayanıklılık, QAP ve MRQAP testleri, yayına hazır ağ çizimi, Word ve Excel raporu, ağ üzerinde düğüm düzenleme, .agm oturum dosyası, katmanlı yerleşim (tedarik zincirleri), bağ düzenleme, ok ve çizgi ayarları, örnek içe aktarma dosyaları, yönlü ve ağırlıklı çekirdek-çevre profili (Della Rossa, Dercole ve Piccardi), yönlü topluluk anlamlılık testi ve haritada ya da ağda sıkışık yerleri aynı şeklin altında gösteren büyütme kutuları, yılların karşılaştırılması (sıra değişimi, çekirdeğe giren ve çıkanlar, ortak ölçekli yan yana şekil, oynatma), sonuçların eksik veriye ve eşik seçimine karşı sağlamlığı, benzer adların birleştirilmesi ve çizim şablonları. / A free, install-free, browser-based tool for social network analysis."
+abstract: "Sosyal ağ analizi için tarayıcıda çalışan, kurulumsuz, ücretsiz araç: merkezilik ölçüleri, Louvain, yönlü Louvain (Leicht-Newman), Leiden ve Infomap toplulukları, çekirdek-çevre, aracılık, triad sayımı, küçük dünya, dayanıklılık, QAP ve MRQAP testleri, yayına hazır ağ çizimi, Word ve Excel raporu, ağ üzerinde düğüm düzenleme, .agm oturum dosyası, katmanlı yerleşim (tedarik zincirleri), bağ düzenleme, ok ve çizgi ayarları, örnek içe aktarma dosyaları, yönlü ve ağırlıklı çekirdek-çevre profili (Della Rossa, Dercole ve Piccardi), yönlü topluluk anlamlılık testi ve haritada ya da ağda sıkışık yerleri aynı şeklin altında gösteren büyütme kutuları, yılların karşılaştırılması (sıra değişimi, çekirdeğe giren ve çıkanlar, ortak ölçekli yan yana şekil, oynatma), sonuçların eksik veriye ve eşik seçimine karşı sağlamlığı, benzer adların birleştirilmesi, çizim şablonları, on bir diyagram ve sunum için üç boyutlu sayfa (Ağ Masası 3B: dünya küresi ve altı görünüm, yılları oynatma, dönen PowerPoint slaytı). / A free, install-free, browser-based tool for social network analysis."
 authors:
   - family-names: "Çetin"
     given-names: "Behiç"
@@ -10,7 +10,7 @@ authors:
   - family-names: "Filiz"
     given-names: "Taner"
     orcid: "https://orcid.org/0000-0002-2888-9695"
-version: "1.7.0"
+version: "2.0.0"
 doi: "10.5281/zenodo.24262475"
 identifiers:
   - type: doi
