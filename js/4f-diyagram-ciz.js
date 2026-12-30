@@ -40,7 +40,7 @@ const dgNo=()=>'d'+Math.random().toString(36).slice(2,8);
 /* ---------- Sankey diagram ---------- */
 function dgSankey(V,o){if(!V.yonlu)return {neden:'dgNeedDirected'};if(!V.E.length)return {neden:'dgNoTies'};
   const go=dgEn(V,o.ust,V.cik),al=dgEn(V,Math.max(5,Math.min(12,Math.round(o.ust/2))),V.gir),gi=new Map(go.map((v,i)=>[v,i])),ai=new Map(al.map((v,i)=>[v,i]));
-  const GS=dgGrupla({...V,top:V.cik},go),gx=new Map(GS.map((v,i)=>[v,i])),sol=GS.length,sag=al.length;/* son sıra: Diğerleri */
+  const GS=go,gx=new Map(GS.map((v,i)=>[v,i])),sol=GS.length,sag=al.length;/* son sıra: Diğerleri */
   const M=new Map();for(const e of V.E){const a=gx.get(e.s)??sol,b=ai.get(e.t)??sag,k=a*1000+b;M.set(k,(M.get(k)||0)+e.w)}void gi;
   const top=(n,f)=>{const T=new Array(n+1).fill(0);M.forEach((w,k)=>{T[f(k)]+=w});return T},ST=top(sol,k=>Math.floor(k/1000)),AT=top(sag,k=>k%1000);
   const bir=Math.max(360,Math.min(560,sol*22))/V.W,kur=T=>{let y=0;const L=T.map(v=>{if(!v)return null;const h=v*bir,sl=Math.max(h+7,17),r=[y+(sl-h)/2,h];y+=sl;return r});return [L,y]};const [SL,sh]=kur(ST),[AL,ah]=kur(AT),H=Math.max(sh,ah),y0=26,ds=y0+(H-sh)/2,da=y0+(H-ah)/2;

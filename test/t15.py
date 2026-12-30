@@ -15,6 +15,7 @@ with sync_playwright() as p:
   T=lambda s:re.findall(r'<text[^>]*>(?:<title>[^<]*</title>)?([^<]*)</text>',s)
   t=T(sv(tur='sankey',renk='oz:kita',ust={'sankey':32})['svg']);bul=lambda L,m:[L[i-1] for i in range(1,len(L)) if L[i]==m]
   ys=sorted(cik,key=lambda i:-cik[i])[:20];ya=sorted(gir,key=lambda i:-gir[i])[:4];k('Sankey yüzdeleri ham veriyle aynı',all(yz(cik[i]/W) in bul(t,A[i]) for i in ys) and all(yz(gir[i]/W) in bul(t,A[i]) for i in ya),[(A[i],yz(cik[i]/W),bul(t,A[i])) for i in ys if yz(cik[i]/W) not in bul(t,A[i])])
+  sr=[t.index(A[i]) for i in ys if cik[i]!=0];k('Sankey gönderenleri büyükten küçüğe (renk grubuna göre değil)',sr==sorted(sr) and len(set(cik[i] for i in ys))>5,sr)
   D=T(sv(tur='serit',pay='gir')['svg']);k('Ribbon yüzdeleri ham veriyle aynı',all(yz(gir[i]/W) in bul(D,A[i]) for i in ya),D[-12:])
   ck=ev("(()=>{const VL=karsAyar().sec.map(karsV);return karsCekirdek(VL).map(L=>[1,0,null].map(v=>L.filter(x=>x===v).length))})()");D=T(sv(tur='alluvial',mod='cekirdek')['svg']);herhangi=len({x for _,L in ham['il'] for e in L if e[0]!=e[1] for x in e[:2]});k('Alluvial kutuları çekirdek ve çevre sayısı',all(f'Çekirdek {a}' in D and f'Çevre {c}' in D and f'Ağda yok {herhangi-a-c}' in D for a,c,_ in ck),(ck,D[:20]))
   # donut: en büyük alıcının halkası
