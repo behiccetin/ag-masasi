@@ -1,4 +1,5 @@
 """1.5.0: büyütme kutuları (tarayıcıda, gerçek fareyle)."""
+import _panel
 from playwright.sync_api import sync_playwright
 import pathlib,zipfile
 u='file://'+str(pathlib.Path('dist/ag-masasi.html').resolve());G=pathlib.Path('test/ekran');G.mkdir(exist_ok=True);I=pathlib.Path('test/indir');I.mkdir(exist_ok=True);ok=[]

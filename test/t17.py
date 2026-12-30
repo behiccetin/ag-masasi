@@ -1,6 +1,7 @@
 # 2.0.0: 3B sayfada odak, yılları oynatma, PowerPoint çıktısı, örnek ağlar; ana araçta yardım, uyarı ve sürüm
 import os,sys,json,shutil,tempfile,zipfile,io,struct,re
 import xml.dom.minidom as dom
+import _panel
 from playwright.sync_api import sync_playwright
 KOK=os.path.dirname(os.path.dirname(os.path.abspath(__file__)));T=tempfile.mkdtemp();T2=tempfile.mkdtemp();IND=tempfile.mkdtemp()
 shutil.copy(os.path.join(KOK,'dist','ag-masasi.html'),os.path.join(T,'index.html'));shutil.copy(os.path.join(KOK,'ag-masasi-3b.html'),T)
@@ -16,7 +17,7 @@ with sync_playwright() as p:
     q=cx.new_page();q.on('pageerror',lambda e:er.append('3b '+e.stack[:400]));q.on('console',lambda m:m.type=='error' and er.append('3b konsol '+m.text[:200]))
     q.goto('file://'+T+'/ag-masasi-3b.html');q.wait_for_function('window.__uc&&__uc.hazir');q.wait_for_timeout(1500);q.evaluate("__uc.A.don=false")
     ids=q.evaluate("__uc.V.setler.map(s=>s.id)");k('ornek aglar',ids==['ticaret','gemi','hurda','bugday','mermer','zeytin','kurgu'],ids)
-    k('surum panelde',q.inner_text('#panel h1').strip().endswith('2.0.2'),q.inner_text('#panel h1'))
+    k('surum panelde',q.inner_text('#panel h1').strip().endswith('2.1.0'),q.inner_text('#panel h1'))
     sec=lambda s,g:(q.click(f'[data-set="{ids.index(s)}"]'),q.select_option('#gor',g),q.wait_for_timeout(450),q.evaluate("__uc.adim(0.01)"))
     # ---- ornek aglar: yil sayilari ve kaynak yazisi
     yil=q.evaluate("Object.fromEntries(__uc.V.setler.map(s=>[s.id,(s.yil||s.tum).map(y=>y.ad)]))")
@@ -106,13 +107,13 @@ with sync_playwright() as p:
     f=os.path.join(IND,d.value.suggested_filename);d.value.save_as(f);k('video: yillar gosterildi, dosya indi',gor=={0,1} and os.path.getsize(f)>100000,(gor,os.path.getsize(f)));k('video sonrasi yil eski yerinde',q.evaluate("__uc.A.yil")==1);q.click('#bOynat');q.close()
     # ---- ana arac: surum, yardim, ana sayfa karti, uyari
     pg=cx.new_page();pg.on('pageerror',lambda e:er.append('ana '+str(e)[:300]));pg.goto('file://'+T+'/index.html');pg.wait_for_timeout(1500);ev=pg.evaluate
-    k('surum 2.0.2',ev("SURUM")=='2.0.2')
+    k('surum 2.1.0',ev("SURUM")=='2.1.0')
     for dil in ('tr','en'):
         ev("d=>{S.dil=d;sekmeAc('yardim')}",dil);pg.wait_for_timeout(300)
         for konu in ('ucBoyutY','ucGorunumY','ucSunumY','ucOrnekY'):
             ev("k=>{YARDIM.konu=k;cizYardim()}",konu);pg.wait_for_timeout(120);r=ev("[document.querySelector('#yIcerik h2').textContent.length,document.querySelector('#yIcerik .yardim-metin').textContent.length,document.querySelectorAll('#yIcerik figure image').length]")
             k(f'yardim konusu {konu} {dil}',r[0]>10 and r[1]>900 and (r[2]==1 if konu in('ucBoyutY','ucGorunumY') else True),r)
-        ev("YARDIM.konu='yeniliklerY';cizYardim()");m=pg.inner_text('#yIcerik .yardim-metin');i2=m.index('\n2.0\n');k('yenilikler 2.0.1, ardindan 2.0 '+dil,m.index('2.0.2')<m.index('2.0.1')<i2<m.index('1.7') and ('.agm' in m[i2:i2+200]) and 'Sankey' in m[:i2],m[:400])
+        ev("YARDIM.konu='yeniliklerY';cizYardim()");m=pg.inner_text('#yIcerik .yardim-metin');i2=m.index('\n2.0\n');k('yenilikler 2.0.1, ardindan 2.0 '+dil,m.index('\n2.1\n')<m.index('2.0.2')<m.index('2.0.1')<i2<m.index('1.7') and ('.agm' in m[i2:i2+200]) and 'Sankey' in m[:i2],m[:400])
         ev("sekmeAc('giris')") if ev("typeof SEKME_AD.giris") !='undefined' else ev("(()=>{S.sekme='giris';ciz&&ciz()})()")
     ev("S.dil='tr'");ev("(()=>{S.P=ornekGemi();S.ver++;sekmeAc('ag')})()");pg.wait_for_timeout(900)
     k('ipucu guncel',('PowerPoint' in ev("tAlt('ipucu','ucBoyut')")))

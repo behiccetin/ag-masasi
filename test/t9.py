@@ -1,4 +1,5 @@
 """1.5.1: yardım konuları ve bilgi düğmeleri."""
+import _panel
 from playwright.sync_api import sync_playwright
 import pathlib
 u='file://'+str(pathlib.Path('dist/ag-masasi.html').resolve());G=pathlib.Path('test/ekran');ok=[]

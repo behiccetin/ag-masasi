@@ -1,4 +1,5 @@
 """1.7.0: diyagram sayılarının ham veriyle karşılaştırılması, Diyagramlar sekmesinin arayüzü ve çok bağlı ağda akıcı görüntü."""
+import _panel
 from playwright.sync_api import sync_playwright
 import pathlib,re,json
 K=pathlib.Path(__file__).resolve().parent.parent;ok=[]

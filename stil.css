@@ -161,3 +161,23 @@ abbr.kisa:focus-visible{outline-offset:1px}
 /* seçili bağ ve bağ tıklama alanı (Ağ sekmesi) */
 #tuval svg .eh{cursor:pointer}
 #tuval svg .e.secili{stroke-opacity:1!important;fill-opacity:1!important;filter:drop-shadow(0 0 2.5px var(--color-primary))}
+
+/* Ağ sekmesi ayar paneli: açılır kapanır bölümler, Temel görünümde ince ayarlar gizli */
+.ayar-bol{border-top:1px solid var(--color-base-300);margin-top:.6rem}
+.ayar-bol>summary{cursor:pointer;list-style:none;display:flex;align-items:center;justify-content:space-between;font-weight:700;font-size:.9rem;padding:.55rem 0 .35rem}
+.ayar-bol>summary::-webkit-details-marker{display:none}
+.ayar-bol>summary::after{content:"";width:.5rem;height:.5rem;border-right:2px solid currentColor;border-bottom:2px solid currentColor;transform:rotate(-45deg);opacity:.55;margin-right:.25rem;transition:transform .12s}
+.ayar-bol[open]>summary::after{transform:rotate(45deg)}
+.ayar-bol>summary:focus-visible{outline:2px solid var(--color-primary);outline-offset:2px;border-radius:.25rem}
+.ayar-bol-ic{padding-bottom:.5rem}
+.ayar-bol>summary .bol-ad{display:flex;align-items:center;gap:.25rem;flex:none}
+.ayar-bol>summary .bol-oz{flex:1;min-width:0;margin:0 .5rem;text-align:right;font-weight:400;font-size:.75rem;color:color-mix(in oklab,var(--color-base-content) 62%,transparent);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.ayar-bol[open]>summary .bol-oz{visibility:hidden}
+@keyframes bolVurgu{0%{background:color-mix(in oklab,var(--color-primary) 18%,transparent)}100%{background:transparent}}
+.ayar-bol.bol-vurgu{animation:bolVurgu 1.6s ease-out}
+#aAyar .ipucu-btn{opacity:.35;transition:opacity .12s}
+#aAyar p:hover>.ipucu-btn,#aAyar label:hover .ipucu-btn,#aAyar span:hover>.ipucu-btn,#aAyar h2:hover>.ipucu-btn,#aAyar h3:hover>.ipucu-btn,#aAyar div:hover>.ipucu-btn,#aAyar summary:hover .ipucu-btn,#aAyar .ipucu-btn:focus-visible,#aAyar .ipucu-btn[aria-expanded="true"]{opacity:1}
+.ag-duzen.panel-gizli{grid-template-columns:minmax(0,1fr)}
+.ag-duzen.panel-gizli>#aAyar{display:none}
+.ayar-bol-ic>.ayar-baslik:first-child,.ayar-bol-ic>.gel:first-child>.ayar-baslik:first-child{margin-top:.2rem}
+#aAyar.temel .gel{display:none}

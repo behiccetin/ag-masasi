@@ -1,7 +1,7 @@
 /* ====================== ÇİZİM ŞABLONU ======================
    Ağ sekmesindeki görünüm ayarları adla saklanır ve başka projede tek seçimle uygulanır. Tarayıcıda tutulur (proje dosyasına yazılmaz).
    Veriye bağlı ayarlar (yerleşim, harita, elle taşınan yerler, düğüme ve bağa özel görünüm) şablona girmez. */
-const SABLON_ALAN=['stil','sb','etiket','egri','gri','alan','gad','aciklama','ok','okBicim','okBoy','okYer','okTers','bagCizgi','bagRenk','dugumAralik','kenarAralik','bosluk','olcek','bayrak','imzaAcik'],SABLON_EN=30;
+const SABLON_ALAN=['stil','sb','etiket','egri','gri','alan','gad','aciklama','ok','okBicim','okBoy','okYer','okTers','bagCizgi','bagRenk','dugumAralik','kenarAralik','bosluk','olcek','bayrak','imzaAcik','yazi'],SABLON_EN=30;
 let SABLON_SON='';
 function sablonListe(){try{const L=JSON.parse(ls.al(KAYIT+'.sablon')||'[]');return Array.isArray(L)?L.filter(x=>x&&typeof x.ad==='string'&&x.ad&&x.ayar&&STILLER[x.ayar.stil]):[]}catch(e){return []}}
 const sablonYaz=L=>ls.koy(KAYIT+'.sablon',JSON.stringify(L));

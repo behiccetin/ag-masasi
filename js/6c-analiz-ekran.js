@@ -1,5 +1,27 @@
 /* ====================== ÖLÇÜLER SEKMESİ ====================== */
 const OLCU_GORUNUM={sirala:'derece',azalan:true,x:'derece',y:'arasindalik'};
+/* Yoğunlaşma ve paylar kutusu (yalnız ağırlıklı ağlarda) */
+const YOG_GORUNUM={sekme:'dugum',sira:'cik',azalan:true,bsira:'w',bazalan:true};
+function yogKutuHtml(G){const Y=yogunlasma(G);if(!Y)return '';const yon=Y.yonlu,h3=x=>x==null?'':sayi(x,3),pay=x=>x==null?'':yuzde(x);
+  const kart=(ad,ipk,A)=>`<div class="rounded-box border border-base-300 p-3"><p class="text-xs text-base-content/65 flex items-center gap-1">${esc(ad)}${ip(ipk)}</p><p class="text-2xl font-bold rakam mt-1" data-yog="${ipk}">${h3(A.hhi)}</p><p class="text-xs text-base-content/70 mt-1">CR4 ${pay(A.cr4)} · ${esc(t('concEffective'))} ${sayi(A.etkin,1)}</p></div>`;
+  const ust=`<div class="grid grid-cols-1 sm:grid-cols-${yon?2:1} gap-3 max-w-2xl">${kart(t(yon?'concNetOut':'concNetAll'),'hhiAgCik',Y.agCik)}${yon?kart(t('concNetIn'),'hhiAgGir',Y.agGir):''}</div>`;
+  const bas=(k,ad,ipk,alan,az)=>`<th class="n"><button class="sirala" data-ysira="${k}" data-yalan="${alan}">${esc(ad)}${YOG_GORUNUM[alan]===k?(YOG_GORUNUM[az]?' ↓':' ↑'):''}</button>${ipk?ip(ipk):''}</th>`;
+  let govde;
+  if(YOG_GORUNUM.sekme==='dugum'){const K=yon?[['cik',t('concSent')],['hhiCik',t('concHhiBuyers'),'hhiAlici'],['ustCik',t('concTopBuyer')],['gir',t('concReceived')],['hhiGir',t('concHhiSuppliers'),'hhiTedarikci'],['ustGir',t('concTopSupplier')]]:[['cik',olcuAd('guc')],['hhiCik',t('concHhiPartners'),'hhiAlici'],['ustCik',t('concTopPartner')]];
+    if(!K.some(x=>x[0]===YOG_GORUNUM.sira))YOG_GORUNUM.sira='cik';const s=YOG_GORUNUM.sira,dz=YOG_GORUNUM.azalan?-1:1,dg=d=>s.startsWith('ust')?(d[s]?d[s].pay:-1):(d[s]??-1);
+    const L=Y.D.filter(d=>d.cik>0||d.gir>0).sort((a,b)=>dz*(dg(a)-dg(b))||G.ad[a.i].localeCompare(G.ad[b.i],S.dil));
+    const hucre=(d,k)=>k.startsWith('ust')?(d[k]?`${esc(kisalt(G.ad[d[k].i],22))} <span class="text-base-content/60">${pay(d[k].pay)}</span>`:''):k.startsWith('hhi')?h3(d[k]):sayi(d[k],Number.isInteger(d[k])?0:2);
+    govde=`<div class="overflow-x-auto max-h-[30rem]"><table class="stablo" id="yogDugum"><thead><tr><th>${esc(t('nodeName'))}</th>${K.map(x=>bas(x[0],x[1],x[2],'sira','azalan')).join('')}</tr></thead><tbody>${L.map(d=>`<tr><td class="font-medium">${esc(G.ad[d.i])}</td>${K.map(x=>`<td class="n">${hucre(d,x[0])}</td>`).join('')}</tr>`).join('')}</tbody></table></div>`}
+  else{const K=[['w',t('weight')],['alici',t(yon?'concBuyerShare':'concShareFirst'),'payAlici'],['tedarikci',t(yon?'concSupplierShare':'concShareSecond'),'payTedarikci']];const s=YOG_GORUNUM.bsira,dz=YOG_GORUNUM.bazalan?-1:1;
+    const L=Y.B.slice().sort((a,b)=>dz*(a[s]-b[s])||G.ad[a.s].localeCompare(G.ad[b.s],S.dil)||G.ad[a.t].localeCompare(G.ad[b.t],S.dil)),EN=200;
+    govde=`<div class="overflow-x-auto max-h-[30rem]"><table class="stablo" id="yogBag"><thead><tr><th>${esc(t(yon?'dgFrom':'concFirst'))}</th><th>${esc(t(yon?'dgTo':'concSecond'))}</th>${K.map(x=>bas(x[0],x[1],x[2],'bsira','bazalan')).join('')}</tr></thead><tbody>${L.slice(0,EN).map(b=>`<tr><td class="font-medium">${esc(G.ad[b.s])}</td><td class="font-medium">${esc(G.ad[b.t])}</td><td class="n">${sayi(b.w,Number.isInteger(b.w)?0:2)}</td><td class="n">${pay(b.alici)}</td><td class="n">${pay(b.tedarikci)}</td></tr>`).join('')}</tbody></table></div>${L.length>EN?`<p class="text-xs text-base-content/60 mt-2">${esc(t('concFirstN',sayi(EN),sayi(L.length)))}</p>`:''}`}
+  const sek=`<div class="join mt-4 mb-2" role="tablist">${[['dugum','concTabNodes'],['bag','concTabTies']].map(([k,a])=>`<button class="btn btn-sm join-item ${YOG_GORUNUM.sekme===k?'btn-primary':''}" role="tab" aria-selected="${YOG_GORUNUM.sekme===k}" data-ysek="${k}">${esc(t(a))}</button>`).join('')}</div>`;
+  return kutu(t('concTitle'),'yogunlasma',`${ust}${sek}${govde}<p class="text-xs text-base-content/65 mt-3 max-w-4xl">${esc(t(yon?'concNote':'concNoteUndirected'))}</p>`,{id:'yogKutu',sag:`<button class="btn btn-xs" id="yogCsvD">CSV: ${esc(t('concTabNodes'))}</button><button class="btn btn-xs" id="yogCsvB">CSV: ${esc(t('concTabTies'))}</button>`})}
+function yogBagla(G){if(!$('#yogKutu'))return;$$('[data-ysek]').forEach(b=>b.onclick=()=>{YOG_GORUNUM.sekme=b.dataset.ysek;ciz()});
+  $$('[data-ysira]').forEach(b=>b.onclick=()=>{const a=b.dataset.yalan,z=a==='sira'?'azalan':'bazalan',k=b.dataset.ysira;if(YOG_GORUNUM[a]===k)YOG_GORUNUM[z]=!YOG_GORUNUM[z];else{YOG_GORUNUM[a]=k;YOG_GORUNUM[z]=true}ciz()});
+  const Y=yogunlasma(G),yon=Y.yonlu,n6=x=>x==null?'':sayi(x,6);
+  $('#yogCsvD').onclick=()=>{indir(dosyaAd(P().ad)+'-yogunlasma-dugum.csv',csv([yon?[t('nodeName'),t('concSent'),t('concHhiBuyers'),t('concTopBuyer'),t('concShare'),t('concReceived'),t('concHhiSuppliers'),t('concTopSupplier'),t('concShare')]:[t('nodeName'),olcuAd('guc'),t('concHhiPartners'),t('concTopPartner'),t('concShare')],...Y.D.filter(d=>d.cik>0||d.gir>0).map(d=>yon?[G.ad[d.i],n6(d.cik),n6(d.hhiCik),d.ustCik?G.ad[d.ustCik.i]:'',d.ustCik?n6(d.ustCik.pay):'',n6(d.gir),n6(d.hhiGir),d.ustGir?G.ad[d.ustGir.i]:'',d.ustGir?n6(d.ustGir.pay):'']:[G.ad[d.i],n6(d.cik),n6(d.hhiCik),d.ustCik?G.ad[d.ustCik.i]:'',d.ustCik?n6(d.ustCik.pay):''])]));tost(t('downloaded'))};
+  $('#yogCsvB').onclick=()=>{indir(dosyaAd(P().ad)+'-yogunlasma-bag.csv',csv([[t(yon?'dgFrom':'concFirst'),t(yon?'dgTo':'concSecond'),t('weight'),t(yon?'concBuyerShare':'concShareFirst'),t(yon?'concSupplierShare':'concShareSecond')],...Y.B.map(b=>[G.ad[b.s],G.ad[b.t],n6(b.w),n6(b.alici),n6(b.tedarikci)])]));tost(t('downloaded'))}}
 const AG_OZET=[['n','tam'],['m','tam'],['yogunluk'],['ortDerece'],['bilesenSay','tam'],['enBuyukOran','yuzde'],['ortUzaklik'],['cap','tam'],['gecislilik'],['ortKumelenme'],['karsiliklilik',null,1],['dereceUyumu'],['merkDerece'],['merkArasindalik']];
 function siraDizi(v){v=esitle(v);const ix=v.map((x,i)=>i).sort((a,b)=>v[a]-v[b]);const r=new Array(v.length);let i=0;while(i<ix.length){let j=i;while(j+1<ix.length&&v[ix[j+1]]===v[ix[i]])j++;const o=(i+j)/2+1;for(let k=i;k<=j;k++)r[ix[k]]=o;i=j+1}return r}
 const spearman=(a,b)=>korelasyon(siraDizi(a),siraDizi(b));
@@ -27,13 +49,14 @@ function cizOlcu(){const p=P(),G=agG(),R=agOlc();const k=$('#s-olcu');if(!G||!G.
     ${kutu(t('nodeLevel'),'dugumDuzeyi',tablo,{ic:''})}
     <div class="grid grid-cols-1 lg:grid-cols-2 gap-6">${kutu(t('degreeDist'),'dereceDagilim',`<div class="grafik">${ccdf||''}</div><p class="text-xs text-base-content/60 mt-2">${esc(t('ccdfNote'))}</p>`,{sag:`<button class="btn btn-xs" data-gpng="0">PNG</button>`})}
       ${kutu(t('scatter'),'dagilim',`<div class="flex gap-2 mb-2 text-xs items-center">${msec('oX',ox)}<span>×</span>${msec('oY',oy)}<span class="ml-auto">Spearman ρ = ${sayi(spearman(X,Yv)??0,2)}</span></div><div class="grafik">${dag||''}</div>`,{sag:`<button class="btn btn-xs" data-gpng="1">PNG</button>`})}</div>
-    ${kutu(t('centralityCorr'),'merkezKorelasyon',spT)}</div>`;
+    ${kutu(t('centralityCorr'),'merkezKorelasyon',spT)}
+    ${yogKutuHtml(G)}</div>`;
   bagla();sayfaBagla();kayanOynat();
   $$('[data-osira]').forEach(b=>b.onclick=()=>{const k=b.dataset.osira;if(OLCU_GORUNUM.sirala===k)OLCU_GORUNUM.azalan=!OLCU_GORUNUM.azalan;else{OLCU_GORUNUM.sirala=k;OLCU_GORUNUM.azalan=true}SAYFA.olcu=0;ciz()});
   const oy_=$('#oYol');if(oy_)oy_.onchange=()=>islem(()=>{p.yolAgirlik=oy_.checked});
   $('#oX').onchange=e=>{OLCU_GORUNUM.x=e.target.value;ciz()};$('#oY').onchange=e=>{OLCU_GORUNUM.y=e.target.value;ciz()};
   $('#oCsv').onclick=()=>{indir(dosyaAd(p.ad)+'-olculer.csv',csv([[t('nodeName'),...p.ozellikler.map(o=>o.ad),...L.map(o=>olcuAd(o.k))],...G.ad.map((a,i)=>[a,...p.ozellikler.map(o=>p.dugumler[i].oz[o.k]??''),...L.map(o=>sayi(R.D[o.k][i],6))])]));tost(t('downloaded'))};
-  const gr=[ccdf,dag];$$('[data-gpng]').forEach(b=>b.onclick=()=>grafikPng(gr[+b.dataset.gpng],'grafik'))}
+  yogBagla(G);const gr=[ccdf,dag];$$('[data-gpng]').forEach(b=>b.onclick=()=>grafikPng(gr[+b.dataset.gpng],'grafik'))}
 async function grafikPng(svg,ad){if(!svg)return;try{const r=await svgPng(svgDisa(svg),4);indir(dosyaAd(P().ad)+'-'+ad+'.png',await pngDpi(r.blob,600));tost(t('downloaded'))}catch(e){tost(t('pngFail'),'error')}}
 function agOzetYorum(A,G){const L=[];L.push(t('sumDensity',sayi(A.yogunluk*100,1)));if(A.bilesenSay>1)L.push(t('sumComponents',sayi(A.bilesenSay),yuzde(A.enBuyukOran)));else L.push(t('sumConnected'));
   if(A.ortUzaklik)L.push(t('sumPath',sayi(A.ortUzaklik,2),sayi(A.cap)));if(A.dereceUyumu!=null)L.push(A.dereceUyumu>0.1?t('sumAssortPos'):A.dereceUyumu<-0.1?t('sumAssortNeg'):t('sumAssortZero'));return L.join(' ')}

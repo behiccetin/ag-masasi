@@ -1,3 +1,4 @@
+import _panel
 from playwright.sync_api import sync_playwright
 import pathlib,sys
 TAM="document.querySelector('.h-screen').style.height='auto';document.querySelector('#ana').style.overflow='visible'"

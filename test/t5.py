@@ -1,3 +1,4 @@
+import _panel
 from playwright.sync_api import sync_playwright
 import pathlib,zipfile
 u='file://'+str(pathlib.Path('dist/ag-masasi.html').resolve());G=pathlib.Path('test/ekran');I=pathlib.Path('test/indir');ok=[]

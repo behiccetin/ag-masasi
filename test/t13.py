@@ -1,4 +1,5 @@
 """1.6.2 tarayıcı sınaması: büyütme kutusunu seçmek ve silmek."""
+import _panel
 from playwright.sync_api import sync_playwright
 import pathlib
 K=pathlib.Path(__file__).resolve().parent.parent;ok=[]

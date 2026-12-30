@@ -9,7 +9,9 @@ def yazi(ad,dosya,kalin,bicem='normal'):
     return '@font-face{font-family:"%s";font-weight:%d;font-style:%s;font-display:swap;src:url(data:font/woff2;base64,%s) format("woff2")}'%(ad,kalin,bicem,b)
 # TeX Gyre Heros ve Heros Condensed: GUST Font License (yazi/GUST-FONT-LICENSE.txt)
 css=''.join([yazi('Ag Dar','heroscn-regular.woff2',400),yazi('Ag Dar','heroscn-bold.woff2',700),
-    yazi('Ag Metin','heros-regular.woff2',400),yazi('Ag Metin','heros-bold.woff2',700),yazi('Ag Metin','heros-italic.woff2',400,'italic')])+oku('dist/stil.css')
+    yazi('Ag Metin','heros-regular.woff2',400),yazi('Ag Metin','heros-bold.woff2',700),yazi('Ag Metin','heros-italic.woff2',400,'italic'),
+    # TeX Gyre Termes: şekillerde seçilebilen Times benzeri yazı tipi (aynı lisans)
+    yazi('Ag Serif','termes-regular.woff2',400),yazi('Ag Serif','termes-bold.woff2',700)])+oku('dist/stil.css')
 diller={}
 for f in sorted(glob.glob(os.path.join(K,'diller','*.json'))):
     d=json.load(open(f,encoding='utf-8'))

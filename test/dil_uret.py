@@ -27,9 +27,9 @@ from dil_j import D7,IPUCU7,YARDIM7,SIRA7,ATLAS7,YENI7
 _c=(set(D)&set(D7))|(set(IPUCU)&set(IPUCU7))|(set(YARDIM)&set(YARDIM7));assert not _c,_c
 D.update(D7);IPUCU.update(IPUCU7);YARDIM.update(YARDIM7);YARDIM_SONRA.update({k:(SIRA7[i-1] if i else 'disaAktarY') for i,k in enumerate(SIRA7)})
 _m=YARDIM['yeniliklerY']['m'];YARDIM['yeniliklerY']['m']=[YENI7[i]+_m[i] if _m[i].startswith('<p><b>1.6') else _m[i].replace('<p><b>1.6.2</b></p>',YENI7[i]+'<p><b>1.6.2</b></p>',1) for i in (0,1)];assert all(YENI7[i] in YARDIM['yeniliklerY']['m'][i] for i in (0,1))
-from dil_k import D8,IPUCU8,YARDIM8,SIRA8,ATLAS8,YENI8
+from dil_k import D8,IPUCU8,YARDIM8,SIRA8,ATLAS8,YENI8,YARDIM9,YARDIM_SONRA9
 _c=(set(D)&set(D8))|(set(YARDIM)&set(YARDIM8));assert not _c,_c
-D.update(D8);IPUCU.update(IPUCU8);YARDIM.update(YARDIM8);YARDIM_SONRA.update({k:(SIRA8[i-1] if i else SIRA7[-1]) for i,k in enumerate(SIRA8)})
+D.update(D8);IPUCU.update(IPUCU8);YARDIM.update(YARDIM8);YARDIM.update(YARDIM9);YARDIM_SONRA.update(YARDIM_SONRA9);YARDIM_SONRA.update({k:(SIRA8[i-1] if i else SIRA7[-1]) for i,k in enumerate(SIRA8)})
 _m=YARDIM['yeniliklerY']['m'];assert all(_m[i].count('<p><b>1.7</b></p>')==1 for i in (0,1));YARDIM['yeniliklerY']['m']=[_m[i].replace('<p><b>1.7</b></p>',YENI8[i]+'<p><b>1.7</b></p>',1) for i in (0,1)]
 for yeni,once in YARDIM_SONRA.items():
     for L in YARDIM['_sira']:

@@ -80,3 +80,8 @@ function kisaGizle(){if(!kisaAcik)return;kisaAcik=null;if(!ipAcik)$('#ipucuKutu'
 document.addEventListener('mouseover',e=>{const a=e.target.closest&&e.target.closest('abbr.kisa');if(a&&a!==kisaAcik)kisaGoster(a);else if(!a&&kisaAcik)kisaGizle()});
 document.addEventListener('focusin',e=>{const a=e.target.closest&&e.target.closest('abbr.kisa');if(a)kisaGoster(a);else kisaGizle()});
 document.addEventListener('click',e=>{const a=e.target.closest&&e.target.closest('abbr.kisa');if(a){e.stopPropagation();kisaAcik===a?kisaGizle():kisaGoster(a)}});
+
+/* Times benzeri yazı tipi (Ag Serif) sayfada başka yerde kullanılmadığı için tarayıcı onu ilk kullanımda yükler.
+   Ölçümler yanlış yazı tipiyle yapılmasın diye başta yüklenir, proje bu yazı tipini kullanıyorsa yüklenince yeniden çizilir. */
+let YAZI_HAZIR=false;
+try{Promise.all([document.fonts.load('400 12px "Ag Serif"'),document.fonts.load('600 12px "Ag Serif"')]).then(()=>{YAZI_HAZIR=true;if(yaziTur()==='serif')ciz()}).catch(()=>{YAZI_HAZIR=true})}catch(e){YAZI_HAZIR=true}

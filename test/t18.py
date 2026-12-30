@@ -1,4 +1,5 @@
 # 2.0.2: küresel hurda demir örneği, gemi söküm örneğinde Bilinmeyen düğümü yok
+import _panel
 from playwright.sync_api import sync_playwright
 import pathlib,json
 u='file://'+str(pathlib.Path('dist/ag-masasi.html').resolve());ok=[]

@@ -1,5 +1,6 @@
 """1.7.0 bozulma sınaması: on bir diyagram, rastgele ve uç durumdaki yüzlerce ağla çizilir.
 Her çizimde: hata yok, SVG geçerli, sayılar geçerli, kimlikler tekil, hiçbir yazı ya da çizgi çizimin dışına taşmıyor, proje değişmiyor."""
+import _panel
 from playwright.sync_api import sync_playwright
 import pathlib,sys
 K=pathlib.Path(__file__).resolve().parent.parent;TUR=int(sys.argv[1]) if len(sys.argv)>1 else 60

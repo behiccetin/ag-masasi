@@ -1,6 +1,6 @@
 {
   "name": "ag-masasi",
-  "version": "2.0.2",
+  "version": "2.1.0",
   "description": "Sosyal ağ analizi için ücretsiz, kurulumsuz araç",
   "main": "index.js",
   "scripts": {

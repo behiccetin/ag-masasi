@@ -1,4 +1,5 @@
 """1.5.2: haritada elle taşınan ülke büyütme kutusunda da taşındığı yerde."""
+import _panel
 from playwright.sync_api import sync_playwright
 import pathlib
 u='file://'+str(pathlib.Path('dist/ag-masasi.html').resolve());G=pathlib.Path('test/ekran');ok=[]

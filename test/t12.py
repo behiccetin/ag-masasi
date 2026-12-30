@@ -1,4 +1,5 @@
 """1.6.1 tarayıcı sınaması: haritada yakınlaştırma ve Karşılaştırma sekmesinde sıralama ölçütü."""
+import _panel
 from playwright.sync_api import sync_playwright
 import pathlib
 K=pathlib.Path(__file__).resolve().parent.parent;ok=[]

@@ -20,11 +20,15 @@ A free, install-free, browser-based tool for social network analysis. It reads e
 
 **Karşılaştırma / Comparison:** yılların ya da başka ilişkilerin düğüm sıraları, ağ düzeyi göstergeleri, çekirdeğe giren ve çıkan düğümler, ortak yerleşimli ve ortak ölçekli yan yana şekil (en çok altı bölüm), sıra değişimi grafiği, yılların oynatılması ve tek dosyalık HTML çıktısı. Node ranks, whole-network indicators, entries to and exits from the core, a side-by-side figure with common layout and scales, a rank chart, and playback of years with a single-file HTML export.
 
+**Yoğunlaşma ve paylar / Concentration and shares:** ağırlıklı ağlarda Herfindahl-Hirschman endeksi (HHI), CR4 ve etkin sayı (ağ düzeyi), her düğümün alıcı ve tedarikçi yoğunlaşması, her bağın alıcı payı (buyer share) ve tedarikçi payı (supplier share). HHI, CR4 and the effective number at network level, buyer and supplier concentration of each node, and the buyer share and supplier share of each tie, for weighted networks.
+
 **Veri temizleme / Data cleaning:** farklı yazılmış aynı adları (iki dilde ülke adları, harf ve noktalama farkı, sözcük sırası, baş harf) bulur ve onayla birleştirir. Finds differently spelled names of the same node and merges them with your approval.
 
 ## Çizim / Drawing
 
 ForceAtlas2 ailesinden LinLog kuvvet yerleşimi (büyük ağlarda Barnes-Hut), çakışmayan etiket yerleşimi, grup alanları, sürüklenerek taşınabilen grup adları, sıkışık yerleri aynı şeklin altında büyüten büyütme kutuları, renk körlüğüne uygun palet, siyah-beyaz baskı için şekiller, dergi, sunum, poster ve koyu biçemler, kaydedilip başka projede kullanılabilen çizim şablonları, 600 dpi PNG, SVG ve etkileşimli HTML.
+
+Şekillerdeki yazı tipi Arial benzeri (TeX Gyre Heros) ya da Times benzeri (TeX Gyre Termes) seçilebilir. Ayar paneli bölümlere ayrılmıştır, Temel görünüm en çok kullanılan ayarları gösterir, Ne için düğmeleri biçemi ve indirme boyutunu birlikte seçer. The typeface in figures can be Arial-like or Times-like. The settings panel is in sections, the basic view shows the settings used most, and the What for buttons choose the style and download size together.
 
 ## Diyagramlar / Diagrams
 
@@ -91,7 +95,7 @@ Web sürümü de verileri yalnızca tarayıcınızda tutar. / The web version al
 | `stil.css` | daisyUI 5 ve Tailwind 4 tema tanımları |
 | `js/` | Uygulama kodu (`2-ag.js` hesap çekirdeği, `4-ciz.js` çizim motoru) |
 | `diller/` | Dil dosyaları (topluluk katkısına açık) |
-| `yazi/` | Gömülü yazı yüzleri (TeX Gyre Heros, GUST Font License) |
+| `yazi/` | Gömülü yazı yüzleri (TeX Gyre Heros ve TeX Gyre Termes, GUST Font License) |
 | `build.py` | Hepsini tek HTML dosyasında birleştirir (`dist/` ve `index.html`) |
 | `ucboyut/` | 3B sayfanın kaynakları: `app.js`, `gorunum.js`, `pptx.js`, `derle.py` (three.js ile `ag-masasi-3b.html` dosyasını üretir), örnek veriler |
 
@@ -99,7 +103,7 @@ Web sürümü de verileri yalnızca tarayıcınızda tutar. / The web version al
 
 Ağ Masası'nı kullandıysanız lütfen kaynak gösterin. Araçtaki **Atıf** penceresi APA, İSNAD ve BibTeX biçimlerini verir.
 
-Çetin, B., & Filiz, T. (2026). *Ağ Masası (Ag Masasi)* (Sürüm 2.0.2) [Bilgisayar yazılımı]. Zenodo. https://doi.org/10.5281/zenodo.25801198
+Çetin, B., & Filiz, T. (2026). *Ağ Masası (Ag Masasi)* (Sürüm 2.1.0) [Bilgisayar yazılımı]. Zenodo. https://doi.org/10.5281/zenodo.24262475
 
 Bütün sürümler için / For all versions: https://doi.org/10.5281/zenodo.24262475 (en yeni sürümü açar / resolves to the latest). Sürüm / Version 1.0.0: https://doi.org/10.5281/zenodo.24262476; 1.1.0: https://doi.org/10.5281/zenodo.24288366, 1.5.1: https://doi.org/10.5281/zenodo.25730152, 1.6.0: https://doi.org/10.5281/zenodo.25758129, 1.7.0: https://doi.org/10.5281/zenodo.25772636, 2.0.0: https://doi.org/10.5281/zenodo.25796141, 2.0.2: https://doi.org/10.5281/zenodo.25801198
 
@@ -107,7 +111,7 @@ Bütün sürümler için / For all versions: https://doi.org/10.5281/zenodo.2426
 
 Kod MIT Lisansı ile dağıtılır. Gömülü bileşenler:
 
-- Yazı yüzleri: TeX Gyre Heros ve TeX Gyre Heros Condensed (GUST Font License, `yazi/GUST-FONT-LICENSE.txt`)
+- Yazı yüzleri: TeX Gyre Heros, TeX Gyre Heros Condensed ve TeX Gyre Termes (GUST Font License, `yazi/GUST-FONT-LICENSE.txt`)
 - Haritalar: Natural Earth 1:50m ülkeler ve 1:10m birinci düzey idari bölümler (kamu malı), sadeleştirilmiş. Ülke çokgenleri [world-atlas](https://github.com/topojson/world-atlas) paketinden (ISC) `veri/dunya_uret.py` ile üretilir
 - Bayraklar: flag-icons, Panayiotis Lipiridis (MIT, `yazi/FLAG-ICONS-LICENSE.txt`)
 - 3B sayfa: [three.js](https://github.com/mrdoob/three.js) (MIT, `ucboyut/THREE-LICENSE.txt`), yalnız `ag-masasi-3b.html` içinde

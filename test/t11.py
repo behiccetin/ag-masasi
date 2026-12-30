@@ -1,4 +1,5 @@
 """1.6.0 tarayıcı sınaması: ortak yerler, ad temizleme, karşılaştırma, sağlamlık, şablon, yardım, ana sayfa, iki dil, dar ekran."""
+import _panel
 from playwright.sync_api import sync_playwright
 import pathlib,re,io,zipfile,json
 u='file://'+str(pathlib.Path('dist/ag-masasi.html').resolve());G=pathlib.Path('test/ekran');G.mkdir(exist_ok=True);ok=[]

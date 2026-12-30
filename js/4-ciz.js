@@ -82,7 +82,11 @@ function sekilYolu(tur,x,y,r){const nok=(k,a0,rr=r)=>Array.from({length:k},(_,i)
   switch(tur%8){case 1:return yol(nok(4,Math.PI/4,r*1.22));case 2:return yol(nok(3,-Math.PI/2,r*1.35));case 3:return yol(nok(4,0,r*1.3));case 4:return yol(nok(5,-Math.PI/2,r*1.18));case 5:return yol(nok(6,0,r*1.12));
     case 6:{const L=[];for(let i=0;i<10;i++){const a=-Math.PI/2+i*Math.PI/5,rr=i%2?r*.6:r*1.35;L.push([x+rr*Math.cos(a),y+rr*Math.sin(a)])}return yol(L)}case 7:return yol(nok(8,Math.PI/8,r*1.08));default:return null}}
 const olcCanvas=document.createElement('canvas').getContext('2d');
-function yaziGen(m,px,kalin){olcCanvas.font=`${kalin?600:400} ${px}px "Ag Metin",Helvetica,Arial,sans-serif`;return olcCanvas.measureText(m).width}
+/* Şekillerdeki yazı tipi: P().gorsel.yazi 'serif' ise Times benzeri (TeX Gyre Termes), değilse Arial benzeri (TeX Gyre Heros). */
+const YAZI={sans:{ad:'Ag Metin',aile:'Ag Metin, Helvetica, Arial, sans-serif'},serif:{ad:'Ag Serif',aile:"Ag Serif, 'Times New Roman', Times, serif"}};
+function yaziTur(){let y;try{y=P().gorsel.yazi}catch(e){}return YAZI[y]?y:'sans'}
+function yaziAile(){return YAZI[yaziTur()].aile}
+function yaziGen(m,px,kalin){olcCanvas.font=`${kalin?600:400} ${px}px ${yaziAile()}`;return olcCanvas.measureText(m).width}
 /* büyük sayıları eksen ve ölçekte kısa yazar: 12.582.146.055 -> "12,6 Mr" (Türkçe), "12.6B" (İngilizce) */
 function kisaSayi(v){if(!isFinite(v))return String(v);try{return new Intl.NumberFormat(S.dil,{notation:'compact',maximumFractionDigits:1}).format(v)}catch(e){return Number(v).toLocaleString(S.dil)}}
 
@@ -95,7 +99,7 @@ function agSvg(G,P,deger,grup,o){/* IC: yalnız büyütülmüş panelin içi çi
   if(o.ozelRenk&&!sb){const pal=st.palet.slice();if(grup)gruplar.slice(0,8).forEach((g,k)=>{if(o.ozelRenk[g])pal[k]=o.ozelRenk[g]});else if(o.ozelRenk.__tek)pal[0]=o.ozelRenk.__tek;st={...st,palet:pal}}
   const SBD=sbDolgu(st);const renk=i=>{if(DO&&DO[i]&&DO[i].renk&&!sb)return DO[i].renk;if(!grup)return sb?SBD[5]:st.palet[0];const k=grIx.get(grup[i]);if(k==null)return sb?'#a0a0a0':DIGER_RENK;return sb?SBD[k]:st.palet[k]};
   const grRenk=k=>sb?'#555':st.palet[k];const alanSag=acikla?930:CW-30;
-  let bas=`<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 ${CW} ${CH}" width="${CW}" height="${CH}" font-family="Ag Metin, Helvetica, Arial, sans-serif"><rect width="${CW}" height="${CH}" fill="${st.zemin}"/>`;
+  let bas=`<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 ${CW} ${CH}" width="${CW}" height="${CH}" font-family="${yaziAile()}"><rect width="${CW}" height="${CH}" fill="${st.zemin}"/>`;
   if(o.baslik)bas+=`<text x="40" y="34" font-size="18" font-weight="700" fill="${st.yazi}">${esc(o.baslik)}</text>`;
   let s=IC?'':`<g class="sah" transform="${o.donusum||''}">`;if(IC){if(IC.harita)s+=IC.harita(st)}else if(BK&&o.harita)s+=`<defs>${haritaDefs(on+'hy',o.harita)}</defs><clipPath id="${on}hk"><rect x="20" y="40" width="${(acikla?915:CW-40)}" height="${CH-56}"/></clipPath><g clip-path="url(#${on}hk)">${haritaKullan('#'+on+'hy',st,haritaCizgi(o.donK))}</g>`;else if(o.haritaHref)s+=haritaKullan(o.haritaHref,st,1.2);else if(o.harita)s+=`<defs>${haritaDefs(on+'hy',o.harita)}</defs><clipPath id="${on}hk"><rect x="20" y="40" width="${(acikla?915:CW-40)}" height="${CH-56}"/></clipPath><g clip-path="url(#${on}hk)">${haritaKullan('#'+on+'hy',st,haritaCizgi(o.donK))}</g>`;
   /* katman başlıkları (katmanlı yerleşim) */
@@ -182,7 +186,7 @@ function aciklamaKutusu(st,sb,gruplar,grIx,o,mn,mx,wmx,n,m,wmn=1,cik=null){const
 /* ---------- Matris görünümü ---------- */
 function matrisSvg(G,sira,grup,o={}){const n=G.n;if(n>400)return null;const st=STILLER[o.stil]||STILLER.dergi;const ust=o.etiket&&n<=60?110:20,sol=ust;const hc=Math.max(2,Math.min(16,Math.floor(680/n)));const W=sol+n*hc+20,H=ust+n*hc+20;
   const pos=new Map(sira.map((v,k)=>[v,k]));const gruplar=[...new Set(grup||[])];const gIx=new Map(gruplar.map((g,k)=>[g,k]));const wmx=Math.max(1,...G.E.map(e=>e.w));
-  let s=`<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 ${W} ${H}" width="${W}" height="${H}" font-family="Ag Metin, Helvetica, Arial, sans-serif"><rect width="${W}" height="${H}" fill="${st.zemin}"/><rect x="${sol}" y="${ust}" width="${n*hc}" height="${n*hc}" fill="none" stroke="${st.gri}" stroke-width=".6"/>`;
+  let s=`<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 ${W} ${H}" width="${W}" height="${H}" font-family="${yaziAile()}"><rect width="${W}" height="${H}" fill="${st.zemin}"/><rect x="${sol}" y="${ust}" width="${n*hc}" height="${n*hc}" fill="none" stroke="${st.gri}" stroke-width=".6"/>`;
   for(const e of G.E){const a=pos.get(e.s),b=pos.get(e.t);const ic=grup&&grup[e.s]===grup[e.t];const k=ic?gIx.get(grup[e.s]):null;const c=ic&&k<8?st.palet[k]:st.yazi;const op=(0.35+0.65*Math.sqrt(e.w/wmx)).toFixed(2);
     s+=`<rect x="${sol+b*hc}" y="${ust+a*hc}" width="${hc}" height="${hc}" fill="${c}" fill-opacity="${op}"/>`;if(!G.yonlu)s+=`<rect x="${sol+a*hc}" y="${ust+b*hc}" width="${hc}" height="${hc}" fill="${c}" fill-opacity="${op}"/>`}
   if(grup){let k=0;while(k<n){let z=k;while(z<n&&grup[sira[z]]===grup[sira[k]])z++;s+=`<rect x="${sol+k*hc}" y="${ust+k*hc}" width="${(z-k)*hc}" height="${(z-k)*hc}" fill="none" stroke="${st.yazi}" stroke-opacity=".55" stroke-width="1"/>`;k=z}}
@@ -203,7 +207,7 @@ function grafikSvg(o){/* o: {seriler:[{ad,renk,noktalar:[[x,y]],tur:'cizgi'|'nok
   const xT=izler(x0,x1,o.logX,o.tamX),xL=xT.map(v=>yaz(v,o.logX,buyukX));const xW=Math.max(0,...xL.map(m=>yaziGen(m,11)));
   if(xL.length)sag=Math.max(20,Math.ceil(yaziGen(xL[xL.length-1],11)/2)+6);
   const X=v=>sol+(tx(v)-x0)/(x1-x0)*(W-sol-sag),Y=v=>H-alt-(ty(v)-y0)/(y1-y0)*(H-alt-ust);
-  let s=`<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 ${W} ${H}" width="${W}" height="${H}" font-family="Ag Metin, Helvetica, Arial, sans-serif" font-size="11"><rect width="${W}" height="${H}" fill="${st.zemin}"/>`;
+  let s=`<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 ${W} ${H}" width="${W}" height="${H}" font-family="${yaziAile()}" font-size="11"><rect width="${W}" height="${H}" fill="${st.zemin}"/>`;
   if(o.baslik)s+=`<text x="${sol}" y="22" font-size="14" font-weight="700" fill="${st.yazi}">${esc(o.baslik)}</text>`;
   yT.forEach((v,i)=>{const yy=H-alt-(v-y0)/(y1-y0)*(H-alt-ust);s+=`<line x1="${sol}" x2="${W-sag}" y1="${yy.toFixed(1)}" y2="${yy.toFixed(1)}" stroke="${st.gri}" stroke-opacity=".35"/><text x="${sol-6}" y="${(yy+4).toFixed(1)}" text-anchor="end" fill="${st.soluk}">${esc(yL[i])}</text>`});
   /* x rakamları birbirine değecekse biri atlanarak yazılır (çizgi işaretleri kalır) */

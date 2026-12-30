@@ -28,7 +28,7 @@ function dgCerceve(V,ic,H,o={}){let s='',y=H+18;const K=o.renkler||(V.renkli&&o.
     sat.forEach(L=>{let x=(DW-L.reduce((a,z)=>a+z[2],0)+16)/2;L.forEach(([c,m,w])=>{s+=`<circle cx="${dgF(x+5)}" cy="${dgF(y-4)}" r="5" fill="${c}"/>`+dgYaz(x+16,y,m);x+=w});y+=20});y+=4}
   const not=(o.not||[]).filter(Boolean).join(' ');if(not){let b='';const bas=[];for(const k0 of not.split(' ')){const k=dgSig(k0,11,0,DW-80),d=b?b+' '+k:k;if(b&&yaziGen(d,11,0)>DW-60){bas.push(b);b=k}else b=d}bas.push(b);bas.forEach(m=>{s+=dgYaz(30,y,m,{px:11,r:DSOLUK});y+=15})}
   if(o.imza){s+=dgYaz(DW-30,y,o.imza,{px:10,r:DSOLUK,a:'end'});y+=14}
-  const h=Math.ceil(y);return `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 ${DW} ${h}" width="${DW}" height="${h}" font-family="Ag Metin, Helvetica, Arial, sans-serif"><rect width="${DW}" height="${h}" fill="#fff"/>${ic}${s}</svg>`}
+  const h=Math.ceil(y);return `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 ${DW} ${h}" width="${DW}" height="${h}" font-family="${yaziAile()}"><rect width="${DW}" height="${h}" fill="#fff"/>${ic}${s}</svg>`}
 /* kaç düğüm ve bağ gösterildi */
 function dgKapsam(V,say,w,ek=''){const tum=V.top.filter(x=>x>0).length;return say<tum||w<V.W*.9995?t('dgCover',sayi(say),sayi(tum),dgYuz(V.W?w/V.W:0))+ek:''}
 /* çakışmadan ad yerleştirme */

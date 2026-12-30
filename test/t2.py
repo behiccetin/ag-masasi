@@ -1,3 +1,4 @@
+import _panel
 from playwright.sync_api import sync_playwright
 import pathlib,json,zipfile,io,re,subprocess
 u='file://'+str(pathlib.Path('dist/ag-masasi.html').resolve())

@@ -1,5 +1,6 @@
 # 3B sayfa: Ağ Masası'ndan veri aktarımı, iki türlü ağın üyeliği, yedi görünüm, çıktılar, bozuk ve büyük veri
 import os,sys,json,shutil,tempfile,random
+import _panel
 from playwright.sync_api import sync_playwright
 KOK=os.path.dirname(os.path.dirname(os.path.abspath(__file__)));T=tempfile.mkdtemp()
 shutil.copy(os.path.join(KOK,'dist','ag-masasi.html'),os.path.join(T,'index.html'));shutil.copy(os.path.join(KOK,'ag-masasi-3b.html'),T)
