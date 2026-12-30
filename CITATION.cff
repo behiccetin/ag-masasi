@@ -46,6 +46,9 @@ identifiers:
   - type: doi
     value: "10.5281/zenodo.25796141"
     description: "Sürüm / version 2.0.0"
+  - type: doi
+    value: "10.5281/zenodo.25801198"
+    description: "Sürüm / version 2.0.2"
 date-released: "2026-12-30"
 license: MIT
 repository-code: "https://github.com/behiccetin/ag-masasi"
