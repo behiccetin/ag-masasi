@@ -76,6 +76,7 @@ const doldur=(m,o)=>String(m||'').replace(/\{(\w+)\}/g,(_,k)=>o[k]??'');
 function liste(L){if(L.length<2)return L.join('');const ve=ga('yontem','ve');return L.slice(0,-1).join(', ')+' '+ve+' '+L[L.length-1]}
 function yontemMetni(){const p=P(),G=agG(),R=agOlc();const g=k=>ga('yontem',k);if(!G||!R)return {par:[],kay:new Set()};const kay=new Set(['wasserman1994']);const o=[];const A=R.A,r=aktifIliski();
   if(p.kaynak==='gemi'){o.push(doldur(g('gemiVeri'),{a1:atf('ngosbp'),a2:atf('filiz2026')}));kay.add('ngosbp');kay.add('filiz2026')}
+  if(p.kaynak==='hurda'){o.push(doldur(g('hurdaVeri'),{a1:atf('comtrade'),a2:atf('cetin2023')}));kay.add('comtrade');kay.add('cetin2023')}
   o.push(doldur(g(A.bilesenSay===1?'veriBagli':'veri'),{n:sayi(G.n),m:sayi(G.m),iliski:r.ad,tur:G.yonlu?g('yonlu'):g('yonsuz'),agirlik:G.agirlikli?g('agirlikli'):g('agirliksiz'),yog:sayi(A.yogunluk,3),bil:sayi(A.bilesenSay),oran:yuzde(A.enBuyukOran),atif:atf('wasserman1994')}));
   const L=olcuListesi(G).map(x=>x.k);const ka=k=>olcuAd(k).toLocaleLowerCase(S.dil);const ml=[`${ka('derece')} ${atf('freeman1978')}`,`${ka('arasindalik')} ${atf('freeman1978','brandes2001')}`,`${ka('yakinlik')}`,`${ka('harmonik')} ${atf('marchiori2000')}`,`${ka('ozvektor')} ${atf('bonacich1972')}`,`PageRank ${atf('page1999')}`];
   kay.add('freeman1978');kay.add('brandes2001');kay.add('marchiori2000');kay.add('bonacich1972');kay.add('page1999');if(L.includes('hub')){ml.push(`${ka('hub')} / ${ka('otorite')} ${atf('kleinberg1999')}`);kay.add('kleinberg1999')}

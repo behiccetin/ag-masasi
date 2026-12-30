@@ -64,8 +64,10 @@ Nodes can be placed on a world or continent map (countries), on the first-level 
 
 ## Örnek projeler / Sample projects
 
-- **Küresel gemi söküm ağı / Global shipbreaking network:** NGO Shipbreaking Platform yıllık söküm listeleri (https://shipbreakingplatform.org/annual-lists/), 2014, 2017, 2020 ve 2023. Bağ, geminin asıl sahibinin ülkesinden söküldüğü ülkeye yönelir; ağırlık toplam gros tonajdır. Kurgu Filiz ve Çetin (2026, https://doi.org/10.1504/IJSTL.2026.151953) çalışmasından alınmıştır. 2014 ve 2017 ağlarının düğüm, bağ ve derece değerleri makaledeki Tablo 1 ve 2 ile örtüşür; 2020'de bir bağ fazladır, 2023'te makale ABD'yi iki farklı yazımla iki düğüm saymıştır.
+- **Küresel gemi söküm ağı / Global shipbreaking network:** NGO Shipbreaking Platform yıllık söküm listeleri (https://shipbreakingplatform.org/annual-lists/), 2014, 2017, 2020 ve 2023. Bağ, geminin asıl sahibinin ülkesinden söküldüğü ülkeye yönelir; ağırlık toplam gros tonajdır. Kurgu Filiz ve Çetin (2026, https://doi.org/10.1504/IJSTL.2026.151953) çalışmasından alınmıştır. Ülkesi bilinmeyen gemiler örnek ağa alınmaz, makaleyle karşılaştırma tablosunda ise makaledeki gibi sayılır. Bu tabloda 2014 ve 2017 ağlarının düğüm, bağ ve derece değerleri makaledeki Tablo 1 ve 2 ile örtüşür; 2020'de bir bağ fazladır, 2023'te makale ABD'yi iki farklı yazımla iki düğüm saymıştır.
+- **Küresel hurda demir ticareti / Global scrap iron trade:** UN Comtrade, HS 7204, 2014, 2017, 2020 ve 2023, 100 milyon ABD doları ve üzeri ihracat akışları, ağırlık milyon ABD doları. Konu ve yöntem Çetin ve Filiz (2023, https://doi.org/10.30798/makuiibf.1097376) çalışmasındandır. Rusya 2023 için bildirim yapmadığından onun ihracatı alıcı ülkelerin ithalat bildirimlerinden alınmıştır. Veri 30.12.2026 tarihinde alınmıştır, sayılar makaledekilerle aynı değildir.
 - **Bölümler arası akademik işbirliği:** kurgusal veri.
+- **Makarna tedarik zinciri / Pasta supply chain:** kurgusal veri.
 
 ## Doğrulama / Verification
 
@@ -97,7 +99,7 @@ Web sürümü de verileri yalnızca tarayıcınızda tutar. / The web version al
 
 Ağ Masası'nı kullandıysanız lütfen kaynak gösterin. Araçtaki **Atıf** penceresi APA, İSNAD ve BibTeX biçimlerini verir.
 
-Çetin, B., & Filiz, T. (2026). *Ağ Masası (Ag Masasi)* (Sürüm 2.0.1) [Bilgisayar yazılımı]. Zenodo. https://doi.org/10.5281/zenodo.24262475
+Çetin, B., & Filiz, T. (2026). *Ağ Masası (Ag Masasi)* (Sürüm 2.0.2) [Bilgisayar yazılımı]. Zenodo. https://doi.org/10.5281/zenodo.24262475
 
 Bütün sürümler için / For all versions: https://doi.org/10.5281/zenodo.24262475 (en yeni sürümü açar / resolves to the latest). Sürüm / Version 1.0.0: https://doi.org/10.5281/zenodo.24262476; 1.1.0: https://doi.org/10.5281/zenodo.24288366, 1.5.1: https://doi.org/10.5281/zenodo.25730152, 1.6.0: https://doi.org/10.5281/zenodo.25758129, 1.7.0: https://doi.org/10.5281/zenodo.25772636, 2.0.0: https://doi.org/10.5281/zenodo.25796141
 

@@ -64,7 +64,7 @@ function cizVeri(){const p=P(),r=aktifIliski();const G=agG();
       <tbody>${K.slice(k0,k0+KB).map(({e,k})=>`<tr><td>${esc(ad.get(e[0]))}</td><td>${esc(ad.get(e[1]))}</td><td class="p-0 w-28"><input class="hucre text-right rakam" data-kw="${k}" value="${esc(sayi(e[2],Number.isInteger(e[2])?0:3))}"></td><td><button class="btn btn-ghost btn-xs btn-square" data-ksil="${k}" aria-label="${esc(t('deleteTie'))}" title="${esc(t('deleteTie'))}">${IK.sil}</button></td></tr>`).join('')}</tbody></table></div>${sayfaDugme('kenar',K.length,KB)}`}
   $('#s-veri').innerHTML=`<div class="max-w-7xl mx-auto px-4 sm:px-8 py-8 w-full space-y-6">${bolumBas('tabData','veri',ozet,sag)}
     <div class="grid grid-cols-1 lg:grid-cols-[minmax(0,1fr)_20rem] gap-6">${kutu(t('relations'),'iliskiler',iliski)}${kutu(t('networkType'),'agTuru',tur)}</div>
-    ${p.kaynak==='gemi'?kutu(t('dataSource'),'veriKaynagi',kaynakKutusu()):''}
+    ${p.kaynak==='gemi'?kutu(t('dataSource'),'veriKaynagi',kaynakKutusu()):p.kaynak==='hurda'?kutu(t('dataSource'),'veriKaynagiH',hurdaKaynakKutusu()):''}
     ${kutu(t('nodes'),'dugumler',dTablo,{ic:''})}
     ${r?kutu(t('tiesOf',r.ad),'baglar',kTablo,{ic:''}):''}</div>`;
   bagla();veriBagla()}

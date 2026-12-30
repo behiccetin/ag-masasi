@@ -8,7 +8,7 @@ with sync_playwright() as p:
   pg.goto(u);pg.wait_for_timeout(2000);ev=pg.evaluate
   pg.click('[data-garac="ornek"] >> nth=0');pg.wait_for_timeout(300);pg.click('[data-orn="gemi"]');pg.wait_for_timeout(1500)
   k('Gemi: düğüm ve 2023 bağları',ev('P().dugumler.length')==ev("new Set(Object.values(GEMI).flat().flatMap(e=>[e[0],e[1]])).size") and ev('agG().m')==ev("GEMI['2023'].filter(e=>e[0]!==e[1]).length"),[ev('P().dugumler.length'),ev('agG().m')])
-  k('Bilinmeyen düğümü dışında bütün ülkeler haritada',ev('GORUNUM.konum.eksik.length')==1,ev('GORUNUM.konum.eksik'))
+  k('Bütün ülkeler haritada, Bilinmeyen düğümü yok',ev('GORUNUM.konum.eksik.length')==0 and not ev("P().dugumler.some(d=>!d.oz.iso)"),ev('GORUNUM.konum.eksik'))
   k('Bayraklar çizildi',ev("document.querySelectorAll('#tuval image').length")>=40)
   with pg.expect_download() as d: pg.click('[data-png="2008"]')
   d.value.save_as(str(I/'harita.png'));from PIL import Image;im=Image.open(I/'harita.png');k('Harita PNG',im.size[0]==2008)

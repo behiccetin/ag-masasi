@@ -20,7 +20,7 @@ with sync_playwright() as p:
     ev("(()=>{S.P=ornekGemi();S.ver++;P().gorsel.renk='oz:kita';sekmeAc('ag')})()");pg.wait_for_timeout(1200)
     v=ev("ucVeri()");G=ev("(()=>{const G=agG();return {n:G.n,E:G.E.filter(e=>e.s!==e.t).length,yonlu:G.yonlu}})()")
     k('veri: dugum sayisi',len(v['dugumler'])==G['n']);k('veri: dort katman',len(v['katmanlar'])==4);k('veri: aktif katman bag sayisi',len(v['katmanlar'][v['aktif']]['k'])==G['E'],(len(v['katmanlar'][v['aktif']]['k']),G['E']))
-    k('veri: yerler',sum(1 for d in v['dugumler'] if d['yer'])==112);k('veri: alti grup',len(v['gruplar'])==6);k('veri: olcutler',{'derece','arasindalik','pagerank','dereceGiris'}<= {o['k'] for o in v['olcut']})
+    k('veri: yerler',sum(1 for d in v['dugumler'] if d['yer'])==111==len(v['dugumler']));k('veri: alti grup',len(v['gruplar'])==6);k('veri: olcutler',{'derece','arasindalik','pagerank','dereceGiris'}<= {o['k'] for o in v['olcut']})
     k('veri: cekirdek',v['cekirdek'] and 0<sum(v['cekirdek'])<G['n']);k('veri: iki mod yok',v['ikiMod'] is None);k('veri: yonlu',v['yonlu'] is True)
     q=ac();s=q.evaluate("(()=>{const s=__uc.V.setler[0];return {id:s.id,gor:__uc.A.gor,n:s.dug.length,kat:s.tum.length,yil:__uc.A.yil,acik:[...document.querySelectorAll('#gor option')].filter(o=>!o.disabled).map(o=>o.value),dil:__uc.A.dil}})()")
     k('3b: ag geldi',s['id']=='ag' and s['n']==G['n'] and s['kat']==4 and s['yil']==3,s);k('3b: kure ile acildi',s['gor']=='kure');k('3b: iki kat pasif',s['acik']==['kure','katman','yukseklik','kabuk','balon','kuvvet'],s['acik']);k('3b: dil',s['dil']=='tr')
