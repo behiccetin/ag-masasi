@@ -103,9 +103,9 @@ Web sürümü de verileri yalnızca tarayıcınızda tutar. / The web version al
 
 Ağ Masası'nı kullandıysanız lütfen kaynak gösterin. Araçtaki **Atıf** penceresi APA, İSNAD ve BibTeX biçimlerini verir.
 
-Çetin, B., & Filiz, T. (2026). *Ağ Masası (Ag Masasi)* (Sürüm 2.1.0) [Bilgisayar yazılımı]. Zenodo. https://doi.org/10.5281/zenodo.24262475
+Çetin, B., & Filiz, T. (2026). *Ağ Masası (Ag Masasi)* (Sürüm 2.1.0) [Bilgisayar yazılımı]. Zenodo. https://doi.org/10.5281/zenodo.25809136
 
-Bütün sürümler için / For all versions: https://doi.org/10.5281/zenodo.24262475 (en yeni sürümü açar / resolves to the latest). Sürüm / Version 1.0.0: https://doi.org/10.5281/zenodo.24262476; 1.1.0: https://doi.org/10.5281/zenodo.24288366, 1.5.1: https://doi.org/10.5281/zenodo.25730152, 1.6.0: https://doi.org/10.5281/zenodo.25758129, 1.7.0: https://doi.org/10.5281/zenodo.25772636, 2.0.0: https://doi.org/10.5281/zenodo.25796141, 2.0.2: https://doi.org/10.5281/zenodo.25801198
+Bütün sürümler için / For all versions: https://doi.org/10.5281/zenodo.24262475 (en yeni sürümü açar / resolves to the latest). Sürüm / Version 1.0.0: https://doi.org/10.5281/zenodo.24262476; 1.1.0: https://doi.org/10.5281/zenodo.24288366, 1.5.1: https://doi.org/10.5281/zenodo.25730152, 1.6.0: https://doi.org/10.5281/zenodo.25758129, 1.7.0: https://doi.org/10.5281/zenodo.25772636, 2.0.0: https://doi.org/10.5281/zenodo.25796141, 2.0.2: https://doi.org/10.5281/zenodo.25801198, 2.1.0: https://doi.org/10.5281/zenodo.25809136
 
 ## Lisans / License
 
